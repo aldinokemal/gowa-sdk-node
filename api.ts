@@ -786,12 +786,56 @@ export const AppApiFactory = function (configuration?: Configuration, basePath?:
 };
 
 /**
+ * AppApi - interface
+ * @export
+ * @interface AppApi
+ */
+export interface AppApiInterface {
+    /**
+     * 
+     * @summary Get list connected devices
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AppApiInterface
+     */
+    appDevices(options?: AxiosRequestConfig): AxiosPromise<DeviceResponse>;
+
+    /**
+     * 
+     * @summary Login to whatsapp server
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AppApiInterface
+     */
+    appLogin(options?: AxiosRequestConfig): AxiosPromise<LoginResponse>;
+
+    /**
+     * 
+     * @summary Remove database and logout
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AppApiInterface
+     */
+    appLogout(options?: AxiosRequestConfig): AxiosPromise<GenericResponse>;
+
+    /**
+     * 
+     * @summary Reconnecting to whatsapp server
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AppApiInterface
+     */
+    appReconnect(options?: AxiosRequestConfig): AxiosPromise<GenericResponse>;
+
+}
+
+/**
  * AppApi - object-oriented interface
  * @export
  * @class AppApi
  * @extends {BaseAPI}
  */
-export class AppApi extends BaseAPI {
+export class AppApi extends BaseAPI implements AppApiInterface {
     /**
      * 
      * @summary Get list connected devices
@@ -1474,12 +1518,118 @@ export const MessageApiFactory = function (configuration?: Configuration, basePa
 };
 
 /**
+ * MessageApi - interface
+ * @export
+ * @interface MessageApi
+ */
+export interface MessageApiInterface {
+    /**
+     * 
+     * @summary Send Link
+     * @param {string} [phone] Phone number with country code
+     * @param {string} [messageId] Message ID
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MessageApiInterface
+     */
+    revokeMessage(phone?: string, messageId?: string, options?: AxiosRequestConfig): AxiosPromise<SendResponse>;
+
+    /**
+     * 
+     * @summary Send Contact
+     * @param {string} [phone] Phone number with country code
+     * @param {string} [contactName] Contact name
+     * @param {string} [contactPhone] Contact phone number
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MessageApiInterface
+     */
+    sendContact(phone?: string, contactName?: string, contactPhone?: string, options?: AxiosRequestConfig): AxiosPromise<SendResponse>;
+
+    /**
+     * 
+     * @summary Send File
+     * @param {string} [phone] Phone number with country code
+     * @param {string} [caption] Caption to send
+     * @param {File} [file] File to send
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MessageApiInterface
+     */
+    sendFile(phone?: string, caption?: string, file?: File, options?: AxiosRequestConfig): AxiosPromise<SendResponse>;
+
+    /**
+     * 
+     * @summary Send Image
+     * @param {string} [phone] Phone number with country code
+     * @param {string} [caption] Caption to send
+     * @param {boolean} [viewOnce] View once
+     * @param {File} [image] Image to send
+     * @param {boolean} [compress] Compress image
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MessageApiInterface
+     */
+    sendImage(phone?: string, caption?: string, viewOnce?: boolean, image?: File, compress?: boolean, options?: AxiosRequestConfig): AxiosPromise<SendResponse>;
+
+    /**
+     * 
+     * @summary Send Link
+     * @param {string} [phone] Phone number with country code
+     * @param {string} [link] Link to send
+     * @param {string} [caption] Caption to send
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MessageApiInterface
+     */
+    sendLink(phone?: string, link?: string, caption?: string, options?: AxiosRequestConfig): AxiosPromise<SendResponse>;
+
+    /**
+     * 
+     * @summary Send Location
+     * @param {string} [phone] Phone number with country code
+     * @param {string} [latitude] Latitude coordinate
+     * @param {string} [longitude] Longitude coordinate
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MessageApiInterface
+     */
+    sendLocation(phone?: string, latitude?: string, longitude?: string, options?: AxiosRequestConfig): AxiosPromise<SendResponse>;
+
+    /**
+     * 
+     * @summary Send Message
+     * @param {string} [phone] Phone number with country code
+     * @param {string} [message] Message to send
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MessageApiInterface
+     */
+    sendMessage(phone?: string, message?: string, options?: AxiosRequestConfig): AxiosPromise<SendResponse>;
+
+    /**
+     * 
+     * @summary Send Video
+     * @param {string} [phone] Phone number with country code
+     * @param {string} [caption] Caption to send
+     * @param {boolean} [viewOnce] View once
+     * @param {File} [video] Video to send
+     * @param {boolean} [compress] Compress video
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MessageApiInterface
+     */
+    sendVideo(phone?: string, caption?: string, viewOnce?: boolean, video?: File, compress?: boolean, options?: AxiosRequestConfig): AxiosPromise<SendResponse>;
+
+}
+
+/**
  * MessageApi - object-oriented interface
  * @export
  * @class MessageApi
  * @extends {BaseAPI}
  */
-export class MessageApi extends BaseAPI {
+export class MessageApi extends BaseAPI implements MessageApiInterface {
     /**
      * 
      * @summary Send Link
@@ -1843,12 +1993,59 @@ export const UserApiFactory = function (configuration?: Configuration, basePath?
 };
 
 /**
+ * UserApi - interface
+ * @export
+ * @interface UserApi
+ */
+export interface UserApiInterface {
+    /**
+     * 
+     * @summary User Avatar
+     * @param {number} [phone] 
+     * @param {boolean} [isPreview] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof UserApiInterface
+     */
+    userAvatar(phone?: number, isPreview?: boolean, options?: AxiosRequestConfig): AxiosPromise<UserAvatarResponse>;
+
+    /**
+     * 
+     * @summary User Info
+     * @param {number} [phone] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof UserApiInterface
+     */
+    userInfo(phone?: number, options?: AxiosRequestConfig): AxiosPromise<UserInfoResponse>;
+
+    /**
+     * 
+     * @summary User My List Groups
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof UserApiInterface
+     */
+    userMyGroups(options?: AxiosRequestConfig): AxiosPromise<void>;
+
+    /**
+     * 
+     * @summary User My Privacy Setting
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof UserApiInterface
+     */
+    userMyPrivacy(options?: AxiosRequestConfig): AxiosPromise<UserPrivacyResponse>;
+
+}
+
+/**
  * UserApi - object-oriented interface
  * @export
  * @class UserApi
  * @extends {BaseAPI}
  */
-export class UserApi extends BaseAPI {
+export class UserApi extends BaseAPI implements UserApiInterface {
     /**
      * 
      * @summary User Avatar
