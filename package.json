@@ -1,6 +1,6 @@
 {
   "name": "@aldinokemal/sdk-node-whatsapp-web-multidevice",
-  "version": "3.4.0",
+  "version": "4.2.0",
   "description": "OpenAPI client for @aldinokemal/sdk-node-whatsapp-web-multidevice",
   "author": "OpenAPI-Generator Contributors",
   "repository": {
@@ -24,11 +24,11 @@
     "prepare": "npm run build"
   },
   "dependencies": {
-    "axios": "^0.27.2"
+    "axios": "^1.6.1"
   },
   "devDependencies": {
-    "@types/node": "^12.11.5",
-    "typescript": "^4.0"
+    "@types/node": "12.11.5 - 12.20.42",
+    "typescript": "^4.0 || ^5.0"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
