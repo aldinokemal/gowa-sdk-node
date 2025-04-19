@@ -1,0 +1,579 @@
+# SendApi
+
+All URIs are relative to *http://localhost:3000*
+
+|Method | HTTP request | Description|
+|------------- | ------------- | -------------|
+|[**sendAudio**](#sendaudio) | **POST** /send/audio | Send Audio|
+|[**sendContact**](#sendcontact) | **POST** /send/contact | Send Contact|
+|[**sendFile**](#sendfile) | **POST** /send/file | Send File|
+|[**sendImage**](#sendimage) | **POST** /send/image | Send Image|
+|[**sendLink**](#sendlink) | **POST** /send/link | Send Link|
+|[**sendLocation**](#sendlocation) | **POST** /send/location | Send Location|
+|[**sendMessage**](#sendmessage) | **POST** /send/message | Send Message|
+|[**sendPoll**](#sendpoll) | **POST** /send/poll | Send Poll / Vote|
+|[**sendPresence**](#sendpresence) | **POST** /send/presence | Send presence status|
+|[**sendVideo**](#sendvideo) | **POST** /send/video | Send Video|
+
+# **sendAudio**
+> SendResponse sendAudio()
+
+
+### Example
+
+```typescript
+import {
+    SendApi,
+    Configuration
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new SendApi(configuration);
+
+let phone: string; //Phone number with country code (optional) (default to undefined)
+let audio: File; //Audio to send (optional) (default to undefined)
+
+const { status, data } = await apiInstance.sendAudio(
+    phone,
+    audio
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
+| **audio** | [**File**] | Audio to send | (optional) defaults to undefined|
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: multipart/form-data
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **sendContact**
+> SendResponse sendContact()
+
+
+### Example
+
+```typescript
+import {
+    SendApi,
+    Configuration,
+    SendContactRequest
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new SendApi(configuration);
+
+let sendContactRequest: SendContactRequest; // (optional)
+
+const { status, data } = await apiInstance.sendContact(
+    sendContactRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **sendContactRequest** | **SendContactRequest**|  | |
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **sendFile**
+> SendResponse sendFile()
+
+
+### Example
+
+```typescript
+import {
+    SendApi,
+    Configuration
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new SendApi(configuration);
+
+let phone: string; //Phone number with country code (optional) (default to undefined)
+let caption: string; //Caption to send (optional) (default to undefined)
+let file: File; //File to send (optional) (default to undefined)
+
+const { status, data } = await apiInstance.sendFile(
+    phone,
+    caption,
+    file
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
+| **caption** | [**string**] | Caption to send | (optional) defaults to undefined|
+| **file** | [**File**] | File to send | (optional) defaults to undefined|
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: multipart/form-data
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **sendImage**
+> SendResponse sendImage()
+
+
+### Example
+
+```typescript
+import {
+    SendApi,
+    Configuration
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new SendApi(configuration);
+
+let phone: string; //Phone number with country code (optional) (default to undefined)
+let caption: string; //Caption to send (optional) (default to undefined)
+let viewOnce: boolean; //View once (optional) (default to undefined)
+let image: File; //Image to send (optional) (default to undefined)
+let imageUrl: string; //Image URL to send (optional) (default to undefined)
+let compress: boolean; //Compress image (optional) (default to undefined)
+
+const { status, data } = await apiInstance.sendImage(
+    phone,
+    caption,
+    viewOnce,
+    image,
+    imageUrl,
+    compress
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
+| **caption** | [**string**] | Caption to send | (optional) defaults to undefined|
+| **viewOnce** | [**boolean**] | View once | (optional) defaults to undefined|
+| **image** | [**File**] | Image to send | (optional) defaults to undefined|
+| **imageUrl** | [**string**] | Image URL to send | (optional) defaults to undefined|
+| **compress** | [**boolean**] | Compress image | (optional) defaults to undefined|
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: multipart/form-data
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **sendLink**
+> SendResponse sendLink()
+
+
+### Example
+
+```typescript
+import {
+    SendApi,
+    Configuration,
+    SendLinkRequest
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new SendApi(configuration);
+
+let sendLinkRequest: SendLinkRequest; // (optional)
+
+const { status, data } = await apiInstance.sendLink(
+    sendLinkRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **sendLinkRequest** | **SendLinkRequest**|  | |
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **sendLocation**
+> SendResponse sendLocation()
+
+
+### Example
+
+```typescript
+import {
+    SendApi,
+    Configuration,
+    SendLocationRequest
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new SendApi(configuration);
+
+let sendLocationRequest: SendLocationRequest; // (optional)
+
+const { status, data } = await apiInstance.sendLocation(
+    sendLocationRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **sendLocationRequest** | **SendLocationRequest**|  | |
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **sendMessage**
+> SendResponse sendMessage()
+
+
+### Example
+
+```typescript
+import {
+    SendApi,
+    Configuration,
+    SendMessageRequest
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new SendApi(configuration);
+
+let sendMessageRequest: SendMessageRequest; // (optional)
+
+const { status, data } = await apiInstance.sendMessage(
+    sendMessageRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **sendMessageRequest** | **SendMessageRequest**|  | |
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **sendPoll**
+> SendResponse sendPoll(sendPollRequest)
+
+
+### Example
+
+```typescript
+import {
+    SendApi,
+    Configuration,
+    SendPollRequest
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new SendApi(configuration);
+
+let sendPollRequest: SendPollRequest; //
+
+const { status, data } = await apiInstance.sendPoll(
+    sendPollRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **sendPollRequest** | **SendPollRequest**|  | |
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **sendPresence**
+> SendResponse sendPresence(sendPresenceRequest)
+
+
+### Example
+
+```typescript
+import {
+    SendApi,
+    Configuration,
+    SendPresenceRequest
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new SendApi(configuration);
+
+let sendPresenceRequest: SendPresenceRequest; //
+
+const { status, data } = await apiInstance.sendPresence(
+    sendPresenceRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **sendPresenceRequest** | **SendPresenceRequest**|  | |
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **sendVideo**
+> SendResponse sendVideo()
+
+
+### Example
+
+```typescript
+import {
+    SendApi,
+    Configuration
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new SendApi(configuration);
+
+let phone: string; //Phone number with country code (optional) (default to undefined)
+let caption: string; //Caption to send (optional) (default to undefined)
+let viewOnce: boolean; //View once (optional) (default to undefined)
+let video: File; //Video to send (optional) (default to undefined)
+let compress: boolean; //Compress video (optional) (default to undefined)
+
+const { status, data } = await apiInstance.sendVideo(
+    phone,
+    caption,
+    viewOnce,
+    video,
+    compress
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
+| **caption** | [**string**] | Caption to send | (optional) defaults to undefined|
+| **viewOnce** | [**boolean**] | View once | (optional) defaults to undefined|
+| **video** | [**File**] | Video to send | (optional) defaults to undefined|
+| **compress** | [**boolean**] | Compress video | (optional) defaults to undefined|
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: multipart/form-data
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+

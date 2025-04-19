@@ -1,4 +1,4 @@
-## @aldinokemal/sdk-node-whatsapp-web-multidevice@5.2.0
+## @aldinokemal/sdk-node-whatsapp-web-multidevice@5.4.0
 
 This generator creates TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios). The generated Node module can be used in the following environments:
 
@@ -36,7 +36,7 @@ navigate to the folder of your consuming project and run one of the following co
 _published:_
 
 ```
-npm install @aldinokemal/sdk-node-whatsapp-web-multidevice@5.2.0 --save
+npm install @aldinokemal/sdk-node-whatsapp-web-multidevice@5.4.0 --save
 ```
 
 _unPublished (not recommended):_
@@ -44,3 +44,131 @@ _unPublished (not recommended):_
 ```
 npm install PATH_TO_GENERATED_PACKAGE --save
 ```
+
+### Documentation for API Endpoints
+
+All URIs are relative to *http://localhost:3000*
+
+Class | Method | HTTP request | Description
+------------ | ------------- | ------------- | -------------
+*AppApi* | [**appDevices**](docs/AppApi.md#appdevices) | **GET** /app/devices | Get list connected devices
+*AppApi* | [**appLogin**](docs/AppApi.md#applogin) | **GET** /app/login | Login to whatsapp server
+*AppApi* | [**appLoginWithCode**](docs/AppApi.md#apploginwithcode) | **GET** /app/login-with-code | Login with pairing code
+*AppApi* | [**appLogout**](docs/AppApi.md#applogout) | **GET** /app/logout | Remove database and logout
+*AppApi* | [**appReconnect**](docs/AppApi.md#appreconnect) | **GET** /app/reconnect | Reconnecting to whatsapp server
+*GroupApi* | [**addParticipantToGroup**](docs/GroupApi.md#addparticipanttogroup) | **POST** /group/participants | Adding more participants to group
+*GroupApi* | [**approveGroupParticipantRequest**](docs/GroupApi.md#approvegroupparticipantrequest) | **POST** /group/participant-requests/approve | Approve participant request to join group
+*GroupApi* | [**createGroup**](docs/GroupApi.md#creategroup) | **POST** /group | Create group and add participant
+*GroupApi* | [**demoteParticipantToMember**](docs/GroupApi.md#demoteparticipanttomember) | **POST** /group/participants/demote | Demote participants to member
+*GroupApi* | [**getGroupParticipantRequests**](docs/GroupApi.md#getgroupparticipantrequests) | **GET** /group/participant-requests | Get list of participant requests to join group
+*GroupApi* | [**joinGroupWithLink**](docs/GroupApi.md#joingroupwithlink) | **POST** /group/join-with-link | Join group with link
+*GroupApi* | [**leaveGroup**](docs/GroupApi.md#leavegroup) | **POST** /group/leave | Leave group
+*GroupApi* | [**promoteParticipantToAdmin**](docs/GroupApi.md#promoteparticipanttoadmin) | **POST** /group/participants/promote | Promote participants to admin
+*GroupApi* | [**rejectGroupParticipantRequest**](docs/GroupApi.md#rejectgroupparticipantrequest) | **POST** /group/participant-requests/reject | Reject participant request to join group
+*GroupApi* | [**removeParticipantFromGroup**](docs/GroupApi.md#removeparticipantfromgroup) | **POST** /group/participants/remove | Remove participants from group
+*MessageApi* | [**deleteMessage**](docs/MessageApi.md#deletemessage) | **POST** /message/{message_id}/delete | Delete Message
+*MessageApi* | [**reactMessage**](docs/MessageApi.md#reactmessage) | **POST** /message/{message_id}/reaction | Send reaction to message
+*MessageApi* | [**readMessage**](docs/MessageApi.md#readmessage) | **POST** /message/{message_id}/read | Mark as read message
+*MessageApi* | [**revokeMessage**](docs/MessageApi.md#revokemessage) | **POST** /message/{message_id}/revoke | Revoke Message
+*MessageApi* | [**updateMessage**](docs/MessageApi.md#updatemessage) | **POST** /message/{message_id}/update | Edit message by message ID before 15 minutes
+*NewsletterApi* | [**unfollowNewsletter**](docs/NewsletterApi.md#unfollownewsletter) | **POST** /newsletter/unfollow | Unfollow newsletter
+*SendApi* | [**sendAudio**](docs/SendApi.md#sendaudio) | **POST** /send/audio | Send Audio
+*SendApi* | [**sendContact**](docs/SendApi.md#sendcontact) | **POST** /send/contact | Send Contact
+*SendApi* | [**sendFile**](docs/SendApi.md#sendfile) | **POST** /send/file | Send File
+*SendApi* | [**sendImage**](docs/SendApi.md#sendimage) | **POST** /send/image | Send Image
+*SendApi* | [**sendLink**](docs/SendApi.md#sendlink) | **POST** /send/link | Send Link
+*SendApi* | [**sendLocation**](docs/SendApi.md#sendlocation) | **POST** /send/location | Send Location
+*SendApi* | [**sendMessage**](docs/SendApi.md#sendmessage) | **POST** /send/message | Send Message
+*SendApi* | [**sendPoll**](docs/SendApi.md#sendpoll) | **POST** /send/poll | Send Poll / Vote
+*SendApi* | [**sendPresence**](docs/SendApi.md#sendpresence) | **POST** /send/presence | Send presence status
+*SendApi* | [**sendVideo**](docs/SendApi.md#sendvideo) | **POST** /send/video | Send Video
+*UserApi* | [**userAvatar**](docs/UserApi.md#useravatar) | **GET** /user/avatar | User Avatar
+*UserApi* | [**userChangeAvatar**](docs/UserApi.md#userchangeavatar) | **POST** /user/avatar | User Change Avatar
+*UserApi* | [**userChangePushName**](docs/UserApi.md#userchangepushname) | **POST** /user/pushname | User Change Push Name
+*UserApi* | [**userInfo**](docs/UserApi.md#userinfo) | **GET** /user/info | User Info
+*UserApi* | [**userMyContacts**](docs/UserApi.md#usermycontacts) | **GET** /user/my/contacts | Get list of user contacts
+*UserApi* | [**userMyGroups**](docs/UserApi.md#usermygroups) | **GET** /user/my/groups | User My List Groups
+*UserApi* | [**userMyNewsletter**](docs/UserApi.md#usermynewsletter) | **GET** /user/my/newsletters | User My List Groups
+*UserApi* | [**userMyPrivacy**](docs/UserApi.md#usermyprivacy) | **GET** /user/my/privacy | User My Privacy Setting
+
+
+### Documentation For Models
+
+ - [ApproveGroupParticipantRequestRequest](docs/ApproveGroupParticipantRequestRequest.md)
+ - [CreateGroupRequest](docs/CreateGroupRequest.md)
+ - [CreateGroupResponse](docs/CreateGroupResponse.md)
+ - [CreateGroupResponseResults](docs/CreateGroupResponseResults.md)
+ - [DeviceResponse](docs/DeviceResponse.md)
+ - [DeviceResponseResultsInner](docs/DeviceResponseResultsInner.md)
+ - [ErrorBadRequest](docs/ErrorBadRequest.md)
+ - [ErrorInternalServer](docs/ErrorInternalServer.md)
+ - [GenericResponse](docs/GenericResponse.md)
+ - [Group](docs/Group.md)
+ - [GroupParticipantRequestListResponse](docs/GroupParticipantRequestListResponse.md)
+ - [GroupParticipantRequestListResponseResults](docs/GroupParticipantRequestListResponseResults.md)
+ - [GroupParticipantRequestListResponseResultsDataInner](docs/GroupParticipantRequestListResponseResultsDataInner.md)
+ - [GroupResponse](docs/GroupResponse.md)
+ - [GroupResponseResults](docs/GroupResponseResults.md)
+ - [JoinGroupWithLinkRequest](docs/JoinGroupWithLinkRequest.md)
+ - [LeaveGroupRequest](docs/LeaveGroupRequest.md)
+ - [LoginResponse](docs/LoginResponse.md)
+ - [LoginResponseResults](docs/LoginResponseResults.md)
+ - [LoginWithCodeResponse](docs/LoginWithCodeResponse.md)
+ - [LoginWithCodeResponseResults](docs/LoginWithCodeResponseResults.md)
+ - [ManageParticipantRequest](docs/ManageParticipantRequest.md)
+ - [ManageParticipantResponse](docs/ManageParticipantResponse.md)
+ - [ManageParticipantResponseResultsInner](docs/ManageParticipantResponseResultsInner.md)
+ - [MyListContacts](docs/MyListContacts.md)
+ - [MyListContactsResponse](docs/MyListContactsResponse.md)
+ - [MyListContactsResponseResults](docs/MyListContactsResponseResults.md)
+ - [Newsletter](docs/Newsletter.md)
+ - [NewsletterResponse](docs/NewsletterResponse.md)
+ - [NewsletterResponseResults](docs/NewsletterResponseResults.md)
+ - [NewsletterState](docs/NewsletterState.md)
+ - [NewsletterThreadMetadata](docs/NewsletterThreadMetadata.md)
+ - [NewsletterThreadMetadataDescription](docs/NewsletterThreadMetadataDescription.md)
+ - [NewsletterThreadMetadataName](docs/NewsletterThreadMetadataName.md)
+ - [NewsletterThreadMetadataPicture](docs/NewsletterThreadMetadataPicture.md)
+ - [NewsletterThreadMetadataPreview](docs/NewsletterThreadMetadataPreview.md)
+ - [NewsletterThreadMetadataSettings](docs/NewsletterThreadMetadataSettings.md)
+ - [NewsletterThreadMetadataSettingsReactionCodes](docs/NewsletterThreadMetadataSettingsReactionCodes.md)
+ - [NewsletterViewerMetadata](docs/NewsletterViewerMetadata.md)
+ - [Participant](docs/Participant.md)
+ - [ReactMessageRequest](docs/ReactMessageRequest.md)
+ - [ReadMessageRequest](docs/ReadMessageRequest.md)
+ - [RejectGroupParticipantRequestRequest](docs/RejectGroupParticipantRequestRequest.md)
+ - [RevokeMessageRequest](docs/RevokeMessageRequest.md)
+ - [SendContactRequest](docs/SendContactRequest.md)
+ - [SendLinkRequest](docs/SendLinkRequest.md)
+ - [SendLocationRequest](docs/SendLocationRequest.md)
+ - [SendMessageRequest](docs/SendMessageRequest.md)
+ - [SendPollRequest](docs/SendPollRequest.md)
+ - [SendPresenceRequest](docs/SendPresenceRequest.md)
+ - [SendResponse](docs/SendResponse.md)
+ - [SendResponseResults](docs/SendResponseResults.md)
+ - [UnfollowNewsletterRequest](docs/UnfollowNewsletterRequest.md)
+ - [UpdateMessageRequest](docs/UpdateMessageRequest.md)
+ - [UserAvatarResponse](docs/UserAvatarResponse.md)
+ - [UserAvatarResponseResults](docs/UserAvatarResponseResults.md)
+ - [UserChangePushNameRequest](docs/UserChangePushNameRequest.md)
+ - [UserGroupResponse](docs/UserGroupResponse.md)
+ - [UserGroupResponseResults](docs/UserGroupResponseResults.md)
+ - [UserGroupResponseResultsDataInner](docs/UserGroupResponseResultsDataInner.md)
+ - [UserGroupResponseResultsDataInnerParticipantsInner](docs/UserGroupResponseResultsDataInnerParticipantsInner.md)
+ - [UserInfoResponse](docs/UserInfoResponse.md)
+ - [UserInfoResponseResults](docs/UserInfoResponseResults.md)
+ - [UserInfoResponseResultsDevicesInner](docs/UserInfoResponseResultsDevicesInner.md)
+ - [UserPrivacyResponse](docs/UserPrivacyResponse.md)
+ - [UserPrivacyResponseResults](docs/UserPrivacyResponseResults.md)
+
+
+<a id="documentation-for-authorization"></a>
+## Documentation For Authorization
+
+
+Authentication schemes defined for the API:
+<a id="basicAuth"></a>
+### basicAuth
+
+- **Type**: HTTP basic authentication
+
