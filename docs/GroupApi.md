@@ -8,12 +8,19 @@ All URIs are relative to *http://localhost:3000*
 |[**approveGroupParticipantRequest**](#approvegroupparticipantrequest) | **POST** /group/participant-requests/approve | Approve participant request to join group|
 |[**createGroup**](#creategroup) | **POST** /group | Create group and add participant|
 |[**demoteParticipantToMember**](#demoteparticipanttomember) | **POST** /group/participants/demote | Demote participants to member|
+|[**getGroupInfoFromLink**](#getgroupinfofromlink) | **GET** /group/info-from-link | Get group information from invitation link|
 |[**getGroupParticipantRequests**](#getgroupparticipantrequests) | **GET** /group/participant-requests | Get list of participant requests to join group|
+|[**groupInfo**](#groupinfo) | **GET** /group/info | Group Info|
 |[**joinGroupWithLink**](#joingroupwithlink) | **POST** /group/join-with-link | Join group with link|
 |[**leaveGroup**](#leavegroup) | **POST** /group/leave | Leave group|
 |[**promoteParticipantToAdmin**](#promoteparticipanttoadmin) | **POST** /group/participants/promote | Promote participants to admin|
 |[**rejectGroupParticipantRequest**](#rejectgroupparticipantrequest) | **POST** /group/participant-requests/reject | Reject participant request to join group|
 |[**removeParticipantFromGroup**](#removeparticipantfromgroup) | **POST** /group/participants/remove | Remove participants from group|
+|[**setGroupAnnounce**](#setgroupannounce) | **POST** /group/announce | Set group announce mode|
+|[**setGroupLocked**](#setgrouplocked) | **POST** /group/locked | Set group locked status|
+|[**setGroupName**](#setgroupname) | **POST** /group/name | Set group name|
+|[**setGroupPhoto**](#setgroupphoto) | **POST** /group/photo | Set group photo|
+|[**setGroupTopic**](#setgrouptopic) | **POST** /group/topic | Set group topic|
 
 # **addParticipantToGroup**
 > ManageParticipantResponse addParticipantToGroup()
@@ -227,6 +234,59 @@ const { status, data } = await apiInstance.demoteParticipantToMember(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getGroupInfoFromLink**
+> GroupInfoFromLinkResponse getGroupInfoFromLink()
+
+Retrieve group information without joining the group using its invitation link
+
+### Example
+
+```typescript
+import {
+    GroupApi,
+    Configuration
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new GroupApi(configuration);
+
+let link: string; //WhatsApp group invitation link (default to undefined)
+
+const { status, data } = await apiInstance.getGroupInfoFromLink(
+    link
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **link** | [**string**] | WhatsApp group invitation link | defaults to undefined|
+
+
+### Return type
+
+**GroupInfoFromLinkResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getGroupParticipantRequests**
 > GroupParticipantRequestListResponse getGroupParticipantRequests()
 
@@ -259,6 +319,58 @@ const { status, data } = await apiInstance.getGroupParticipantRequests(
 ### Return type
 
 **GroupParticipantRequestListResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **groupInfo**
+> GroupInfoResponse groupInfo()
+
+
+### Example
+
+```typescript
+import {
+    GroupApi,
+    Configuration
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new GroupApi(configuration);
+
+let groupId: string; //WhatsApp Group ID (optional) (default to undefined)
+
+const { status, data } = await apiInstance.groupInfo(
+    groupId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **groupId** | [**string**] | WhatsApp Group ID | (optional) defaults to undefined|
+
+
+### Return type
+
+**GroupInfoResponse**
 
 ### Authorization
 
@@ -524,6 +636,276 @@ const { status, data } = await apiInstance.removeParticipantFromGroup(
 ### Return type
 
 **ManageParticipantResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setGroupAnnounce**
+> GenericResponse setGroupAnnounce()
+
+Enable/disable announce mode so only admins can send messages
+
+### Example
+
+```typescript
+import {
+    GroupApi,
+    Configuration,
+    SetGroupAnnounceRequest
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new GroupApi(configuration);
+
+let setGroupAnnounceRequest: SetGroupAnnounceRequest; // (optional)
+
+const { status, data } = await apiInstance.setGroupAnnounce(
+    setGroupAnnounceRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **setGroupAnnounceRequest** | **SetGroupAnnounceRequest**|  | |
+
+
+### Return type
+
+**GenericResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setGroupLocked**
+> GenericResponse setGroupLocked()
+
+Lock/unlock group so only admins can modify group info
+
+### Example
+
+```typescript
+import {
+    GroupApi,
+    Configuration,
+    SetGroupLockedRequest
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new GroupApi(configuration);
+
+let setGroupLockedRequest: SetGroupLockedRequest; // (optional)
+
+const { status, data } = await apiInstance.setGroupLocked(
+    setGroupLockedRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **setGroupLockedRequest** | **SetGroupLockedRequest**|  | |
+
+
+### Return type
+
+**GenericResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setGroupName**
+> GenericResponse setGroupName()
+
+
+### Example
+
+```typescript
+import {
+    GroupApi,
+    Configuration,
+    SetGroupNameRequest
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new GroupApi(configuration);
+
+let setGroupNameRequest: SetGroupNameRequest; // (optional)
+
+const { status, data } = await apiInstance.setGroupName(
+    setGroupNameRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **setGroupNameRequest** | **SetGroupNameRequest**|  | |
+
+
+### Return type
+
+**GenericResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setGroupPhoto**
+> SetGroupPhotoResponse setGroupPhoto()
+
+
+### Example
+
+```typescript
+import {
+    GroupApi,
+    Configuration
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new GroupApi(configuration);
+
+let groupId: string; //The group ID (default to undefined)
+let photo: File; //Group photo to upload (JPEG format recommended). Leave empty to remove photo. (optional) (default to undefined)
+
+const { status, data } = await apiInstance.setGroupPhoto(
+    groupId,
+    photo
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **groupId** | [**string**] | The group ID | defaults to undefined|
+| **photo** | [**File**] | Group photo to upload (JPEG format recommended). Leave empty to remove photo. | (optional) defaults to undefined|
+
+
+### Return type
+
+**SetGroupPhotoResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: multipart/form-data
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setGroupTopic**
+> GenericResponse setGroupTopic()
+
+Set or remove group topic/description
+
+### Example
+
+```typescript
+import {
+    GroupApi,
+    Configuration,
+    SetGroupTopicRequest
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new GroupApi(configuration);
+
+let setGroupTopicRequest: SetGroupTopicRequest; // (optional)
+
+const { status, data } = await apiInstance.setGroupTopic(
+    setGroupTopicRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **setGroupTopicRequest** | **SetGroupTopicRequest**|  | |
+
+
+### Return type
+
+**GenericResponse**
 
 ### Authorization
 

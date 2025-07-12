@@ -5,6 +5,7 @@ All URIs are relative to *http://localhost:3000*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**sendAudio**](#sendaudio) | **POST** /send/audio | Send Audio|
+|[**sendChatPresence**](#sendchatpresence) | **POST** /send/chat-presence | Send chat presence (typing indicator)|
 |[**sendContact**](#sendcontact) | **POST** /send/contact | Send Contact|
 |[**sendFile**](#sendfile) | **POST** /send/file | Send File|
 |[**sendImage**](#sendimage) | **POST** /send/image | Send Image|
@@ -32,10 +33,16 @@ const apiInstance = new SendApi(configuration);
 
 let phone: string; //Phone number with country code (optional) (default to undefined)
 let audio: File; //Audio to send (optional) (default to undefined)
+let audioUrl: string; //Audio URL to send (optional) (default to undefined)
+let isForwarded: boolean; //Whether this is a forwarded message (optional) (default to undefined)
+let duration: number; //Disappearing message duration in seconds (optional) (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendAudio(
     phone,
-    audio
+    audio,
+    audioUrl,
+    isForwarded,
+    duration
 );
 ```
 
@@ -45,6 +52,9 @@ const { status, data } = await apiInstance.sendAudio(
 |------------- | ------------- | ------------- | -------------|
 | **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 | **audio** | [**File**] | Audio to send | (optional) defaults to undefined|
+| **audioUrl** | [**string**] | Audio URL to send | (optional) defaults to undefined|
+| **isForwarded** | [**boolean**] | Whether this is a forwarded message | (optional) defaults to undefined|
+| **duration** | [**number**] | Disappearing message duration in seconds (optional) | (optional) defaults to undefined|
 
 
 ### Return type
@@ -58,6 +68,60 @@ const { status, data } = await apiInstance.sendAudio(
 ### HTTP request headers
 
  - **Content-Type**: multipart/form-data
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **sendChatPresence**
+> SendResponse sendChatPresence(sendChatPresenceRequest)
+
+Send typing indicator to start or stop showing that you are composing a message
+
+### Example
+
+```typescript
+import {
+    SendApi,
+    Configuration,
+    SendChatPresenceRequest
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new SendApi(configuration);
+
+let sendChatPresenceRequest: SendChatPresenceRequest; //
+
+const { status, data } = await apiInstance.sendChatPresence(
+    sendChatPresenceRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **sendChatPresenceRequest** | **SendChatPresenceRequest**|  | |
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -141,11 +205,15 @@ const apiInstance = new SendApi(configuration);
 let phone: string; //Phone number with country code (optional) (default to undefined)
 let caption: string; //Caption to send (optional) (default to undefined)
 let file: File; //File to send (optional) (default to undefined)
+let isForwarded: boolean; //Whether this is a forwarded message (optional) (default to undefined)
+let duration: number; //Disappearing message duration in seconds (optional) (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendFile(
     phone,
     caption,
-    file
+    file,
+    isForwarded,
+    duration
 );
 ```
 
@@ -156,6 +224,8 @@ const { status, data } = await apiInstance.sendFile(
 | **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 | **caption** | [**string**] | Caption to send | (optional) defaults to undefined|
 | **file** | [**File**] | File to send | (optional) defaults to undefined|
+| **isForwarded** | [**boolean**] | Whether this is a forwarded message | (optional) defaults to undefined|
+| **duration** | [**number**] | Disappearing message duration in seconds (optional) | (optional) defaults to undefined|
 
 
 ### Return type
@@ -202,6 +272,8 @@ let viewOnce: boolean; //View once (optional) (default to undefined)
 let image: File; //Image to send (optional) (default to undefined)
 let imageUrl: string; //Image URL to send (optional) (default to undefined)
 let compress: boolean; //Compress image (optional) (default to undefined)
+let duration: number; //Disappearing message duration in seconds (optional) (optional) (default to undefined)
+let isForwarded: boolean; //Whether this is a forwarded message (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendImage(
     phone,
@@ -209,7 +281,9 @@ const { status, data } = await apiInstance.sendImage(
     viewOnce,
     image,
     imageUrl,
-    compress
+    compress,
+    duration,
+    isForwarded
 );
 ```
 
@@ -223,6 +297,8 @@ const { status, data } = await apiInstance.sendImage(
 | **image** | [**File**] | Image to send | (optional) defaults to undefined|
 | **imageUrl** | [**string**] | Image URL to send | (optional) defaults to undefined|
 | **compress** | [**boolean**] | Compress image | (optional) defaults to undefined|
+| **duration** | [**number**] | Disappearing message duration in seconds (optional) | (optional) defaults to undefined|
+| **isForwarded** | [**boolean**] | Whether this is a forwarded message | (optional) defaults to undefined|
 
 
 ### Return type
@@ -532,14 +608,20 @@ let phone: string; //Phone number with country code (optional) (default to undef
 let caption: string; //Caption to send (optional) (default to undefined)
 let viewOnce: boolean; //View once (optional) (default to undefined)
 let video: File; //Video to send (optional) (default to undefined)
+let videoUrl: string; //Video URL to send (optional) (default to undefined)
 let compress: boolean; //Compress video (optional) (default to undefined)
+let duration: number; //Disappearing message duration in seconds (optional) (optional) (default to undefined)
+let isForwarded: boolean; //Whether this is a forwarded message (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendVideo(
     phone,
     caption,
     viewOnce,
     video,
-    compress
+    videoUrl,
+    compress,
+    duration,
+    isForwarded
 );
 ```
 
@@ -551,7 +633,10 @@ const { status, data } = await apiInstance.sendVideo(
 | **caption** | [**string**] | Caption to send | (optional) defaults to undefined|
 | **viewOnce** | [**boolean**] | View once | (optional) defaults to undefined|
 | **video** | [**File**] | Video to send | (optional) defaults to undefined|
+| **videoUrl** | [**string**] | Video URL to send | (optional) defaults to undefined|
 | **compress** | [**boolean**] | Compress video | (optional) defaults to undefined|
+| **duration** | [**number**] | Disappearing message duration in seconds (optional) | (optional) defaults to undefined|
+| **isForwarded** | [**boolean**] | Whether this is a forwarded message | (optional) defaults to undefined|
 
 
 ### Return type

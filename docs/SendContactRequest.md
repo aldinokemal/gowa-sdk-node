@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **phone** | **string** | Phone number with country code | [optional] [default to undefined]
 **contact_name** | **string** | Contact name | [optional] [default to undefined]
 **contact_phone** | **string** | Contact phone number | [optional] [default to undefined]
+**is_forwarded** | **boolean** | Whether this is a forwarded message | [optional] [default to undefined]
+**duration** | **number** | Disappearing message duration in seconds (optional) | [optional] [default to undefined]
 
 ## Example
 
@@ -18,6 +20,8 @@ const instance: SendContactRequest = {
     phone,
     contact_name,
     contact_phone,
+    is_forwarded,
+    duration,
 };
 ```
 

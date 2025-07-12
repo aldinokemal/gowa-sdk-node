@@ -5,7 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**presence** | **string** | The presence status to send | [default to undefined]
+**type** | **string** | The presence type to send | [default to undefined]
+**is_forwarded** | **boolean** | Whether this is a forwarded message | [optional] [default to undefined]
 
 ## Example
 
@@ -13,7 +14,8 @@ Name | Type | Description | Notes
 import { SendPresenceRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
 
 const instance: SendPresenceRequest = {
-    presence,
+    type,
+    is_forwarded,
 };
 ```
 

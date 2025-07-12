@@ -5,8 +5,10 @@ All URIs are relative to *http://localhost:3000*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**userAvatar**](#useravatar) | **GET** /user/avatar | User Avatar|
+|[**userBusinessProfile**](#userbusinessprofile) | **GET** /user/business-profile | Get Business Profile Information|
 |[**userChangeAvatar**](#userchangeavatar) | **POST** /user/avatar | User Change Avatar|
 |[**userChangePushName**](#userchangepushname) | **POST** /user/pushname | User Change Push Name|
+|[**userCheck**](#usercheck) | **GET** /user/check | Check if user is on WhatsApp|
 |[**userInfo**](#userinfo) | **GET** /user/info | User Info|
 |[**userMyContacts**](#usermycontacts) | **GET** /user/my/contacts | Get list of user contacts|
 |[**userMyGroups**](#usermygroups) | **GET** /user/my/groups | User My List Groups|
@@ -30,10 +32,12 @@ const apiInstance = new UserApi(configuration);
 
 let phone: string; //Phone number with country code (optional) (default to undefined)
 let isPreview: boolean; //Whether to fetch a preview of the avatar (optional) (default to undefined)
+let isCommunity: boolean; //Whether to fetch a community avatar (optional) (default to undefined)
 
 const { status, data } = await apiInstance.userAvatar(
     phone,
-    isPreview
+    isPreview,
+    isCommunity
 );
 ```
 
@@ -43,11 +47,65 @@ const { status, data } = await apiInstance.userAvatar(
 |------------- | ------------- | ------------- | -------------|
 | **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 | **isPreview** | [**boolean**] | Whether to fetch a preview of the avatar | (optional) defaults to undefined|
+| **isCommunity** | [**boolean**] | Whether to fetch a community avatar | (optional) defaults to undefined|
 
 
 ### Return type
 
 **UserAvatarResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **userBusinessProfile**
+> BusinessProfileResponse userBusinessProfile()
+
+Retrieve detailed business profile information for a WhatsApp business account
+
+### Example
+
+```typescript
+import {
+    UserApi,
+    Configuration
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new UserApi(configuration);
+
+let phone: string; //Phone number with country code of the business account (default to undefined)
+
+const { status, data } = await apiInstance.userBusinessProfile(
+    phone
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **phone** | [**string**] | Phone number with country code of the business account | defaults to undefined|
+
+
+### Return type
+
+**BusinessProfileResponse**
 
 ### Authorization
 
@@ -162,6 +220,58 @@ const { status, data } = await apiInstance.userChangePushName(
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **userCheck**
+> UserCheckResponse userCheck()
+
+
+### Example
+
+```typescript
+import {
+    UserApi,
+    Configuration
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new UserApi(configuration);
+
+let phone: string; //Phone number with country code (optional) (default to undefined)
+
+const { status, data } = await apiInstance.userCheck(
+    phone
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
+
+
+### Return type
+
+**UserCheckResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 

@@ -1,4 +1,4 @@
-## @aldinokemal/sdk-node-whatsapp-web-multidevice@5.4.0
+## @aldinokemal/sdk-node-whatsapp-web-multidevice@6.9.0
 
 This generator creates TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios). The generated Node module can be used in the following environments:
 
@@ -36,7 +36,7 @@ navigate to the folder of your consuming project and run one of the following co
 _published:_
 
 ```
-npm install @aldinokemal/sdk-node-whatsapp-web-multidevice@5.4.0 --save
+npm install @aldinokemal/sdk-node-whatsapp-web-multidevice@6.9.0 --save
 ```
 
 _unPublished (not recommended):_
@@ -56,23 +56,37 @@ Class | Method | HTTP request | Description
 *AppApi* | [**appLoginWithCode**](docs/AppApi.md#apploginwithcode) | **GET** /app/login-with-code | Login with pairing code
 *AppApi* | [**appLogout**](docs/AppApi.md#applogout) | **GET** /app/logout | Remove database and logout
 *AppApi* | [**appReconnect**](docs/AppApi.md#appreconnect) | **GET** /app/reconnect | Reconnecting to whatsapp server
+*ChatApi* | [**getChatMessages**](docs/ChatApi.md#getchatmessages) | **GET** /chat/{chat_jid}/messages | Get messages from a specific chat
+*ChatApi* | [**labelChat**](docs/ChatApi.md#labelchat) | **POST** /chat/{chat_jid}/label | Label or unlabel a chat
+*ChatApi* | [**listChats**](docs/ChatApi.md#listchats) | **GET** /chats | Get list of chats
+*ChatApi* | [**pinChat**](docs/ChatApi.md#pinchat) | **POST** /chat/{chat_jid}/pin | Pin or unpin a chat
 *GroupApi* | [**addParticipantToGroup**](docs/GroupApi.md#addparticipanttogroup) | **POST** /group/participants | Adding more participants to group
 *GroupApi* | [**approveGroupParticipantRequest**](docs/GroupApi.md#approvegroupparticipantrequest) | **POST** /group/participant-requests/approve | Approve participant request to join group
 *GroupApi* | [**createGroup**](docs/GroupApi.md#creategroup) | **POST** /group | Create group and add participant
 *GroupApi* | [**demoteParticipantToMember**](docs/GroupApi.md#demoteparticipanttomember) | **POST** /group/participants/demote | Demote participants to member
+*GroupApi* | [**getGroupInfoFromLink**](docs/GroupApi.md#getgroupinfofromlink) | **GET** /group/info-from-link | Get group information from invitation link
 *GroupApi* | [**getGroupParticipantRequests**](docs/GroupApi.md#getgroupparticipantrequests) | **GET** /group/participant-requests | Get list of participant requests to join group
+*GroupApi* | [**groupInfo**](docs/GroupApi.md#groupinfo) | **GET** /group/info | Group Info
 *GroupApi* | [**joinGroupWithLink**](docs/GroupApi.md#joingroupwithlink) | **POST** /group/join-with-link | Join group with link
 *GroupApi* | [**leaveGroup**](docs/GroupApi.md#leavegroup) | **POST** /group/leave | Leave group
 *GroupApi* | [**promoteParticipantToAdmin**](docs/GroupApi.md#promoteparticipanttoadmin) | **POST** /group/participants/promote | Promote participants to admin
 *GroupApi* | [**rejectGroupParticipantRequest**](docs/GroupApi.md#rejectgroupparticipantrequest) | **POST** /group/participant-requests/reject | Reject participant request to join group
 *GroupApi* | [**removeParticipantFromGroup**](docs/GroupApi.md#removeparticipantfromgroup) | **POST** /group/participants/remove | Remove participants from group
+*GroupApi* | [**setGroupAnnounce**](docs/GroupApi.md#setgroupannounce) | **POST** /group/announce | Set group announce mode
+*GroupApi* | [**setGroupLocked**](docs/GroupApi.md#setgrouplocked) | **POST** /group/locked | Set group locked status
+*GroupApi* | [**setGroupName**](docs/GroupApi.md#setgroupname) | **POST** /group/name | Set group name
+*GroupApi* | [**setGroupPhoto**](docs/GroupApi.md#setgroupphoto) | **POST** /group/photo | Set group photo
+*GroupApi* | [**setGroupTopic**](docs/GroupApi.md#setgrouptopic) | **POST** /group/topic | Set group topic
 *MessageApi* | [**deleteMessage**](docs/MessageApi.md#deletemessage) | **POST** /message/{message_id}/delete | Delete Message
 *MessageApi* | [**reactMessage**](docs/MessageApi.md#reactmessage) | **POST** /message/{message_id}/reaction | Send reaction to message
 *MessageApi* | [**readMessage**](docs/MessageApi.md#readmessage) | **POST** /message/{message_id}/read | Mark as read message
 *MessageApi* | [**revokeMessage**](docs/MessageApi.md#revokemessage) | **POST** /message/{message_id}/revoke | Revoke Message
+*MessageApi* | [**starMessage**](docs/MessageApi.md#starmessage) | **POST** /message/{message_id}/star | Star message
+*MessageApi* | [**unstarMessage**](docs/MessageApi.md#unstarmessage) | **POST** /message/{message_id}/unstar | Unstar message
 *MessageApi* | [**updateMessage**](docs/MessageApi.md#updatemessage) | **POST** /message/{message_id}/update | Edit message by message ID before 15 minutes
 *NewsletterApi* | [**unfollowNewsletter**](docs/NewsletterApi.md#unfollownewsletter) | **POST** /newsletter/unfollow | Unfollow newsletter
 *SendApi* | [**sendAudio**](docs/SendApi.md#sendaudio) | **POST** /send/audio | Send Audio
+*SendApi* | [**sendChatPresence**](docs/SendApi.md#sendchatpresence) | **POST** /send/chat-presence | Send chat presence (typing indicator)
 *SendApi* | [**sendContact**](docs/SendApi.md#sendcontact) | **POST** /send/contact | Send Contact
 *SendApi* | [**sendFile**](docs/SendApi.md#sendfile) | **POST** /send/file | Send File
 *SendApi* | [**sendImage**](docs/SendApi.md#sendimage) | **POST** /send/image | Send Image
@@ -83,8 +97,10 @@ Class | Method | HTTP request | Description
 *SendApi* | [**sendPresence**](docs/SendApi.md#sendpresence) | **POST** /send/presence | Send presence status
 *SendApi* | [**sendVideo**](docs/SendApi.md#sendvideo) | **POST** /send/video | Send Video
 *UserApi* | [**userAvatar**](docs/UserApi.md#useravatar) | **GET** /user/avatar | User Avatar
+*UserApi* | [**userBusinessProfile**](docs/UserApi.md#userbusinessprofile) | **GET** /user/business-profile | Get Business Profile Information
 *UserApi* | [**userChangeAvatar**](docs/UserApi.md#userchangeavatar) | **POST** /user/avatar | User Change Avatar
 *UserApi* | [**userChangePushName**](docs/UserApi.md#userchangepushname) | **POST** /user/pushname | User Change Push Name
+*UserApi* | [**userCheck**](docs/UserApi.md#usercheck) | **GET** /user/check | Check if user is on WhatsApp
 *UserApi* | [**userInfo**](docs/UserApi.md#userinfo) | **GET** /user/info | User Info
 *UserApi* | [**userMyContacts**](docs/UserApi.md#usermycontacts) | **GET** /user/my/contacts | Get list of user contacts
 *UserApi* | [**userMyGroups**](docs/UserApi.md#usermygroups) | **GET** /user/my/groups | User My List Groups
@@ -95,6 +111,18 @@ Class | Method | HTTP request | Description
 ### Documentation For Models
 
  - [ApproveGroupParticipantRequestRequest](docs/ApproveGroupParticipantRequestRequest.md)
+ - [BusinessProfileResponse](docs/BusinessProfileResponse.md)
+ - [BusinessProfileResponseResults](docs/BusinessProfileResponseResults.md)
+ - [BusinessProfileResponseResultsBusinessHoursInner](docs/BusinessProfileResponseResultsBusinessHoursInner.md)
+ - [BusinessProfileResponseResultsCategoriesInner](docs/BusinessProfileResponseResultsCategoriesInner.md)
+ - [Chat](docs/Chat.md)
+ - [ChatListResponse](docs/ChatListResponse.md)
+ - [ChatListResponseResults](docs/ChatListResponseResults.md)
+ - [ChatListResponseResultsPagination](docs/ChatListResponseResultsPagination.md)
+ - [ChatMessage](docs/ChatMessage.md)
+ - [ChatMessagesResponse](docs/ChatMessagesResponse.md)
+ - [ChatMessagesResponseResults](docs/ChatMessagesResponseResults.md)
+ - [ChatMessagesResponseResultsPagination](docs/ChatMessagesResponseResultsPagination.md)
  - [CreateGroupRequest](docs/CreateGroupRequest.md)
  - [CreateGroupResponse](docs/CreateGroupResponse.md)
  - [CreateGroupResponseResults](docs/CreateGroupResponseResults.md)
@@ -102,14 +130,22 @@ Class | Method | HTTP request | Description
  - [DeviceResponseResultsInner](docs/DeviceResponseResultsInner.md)
  - [ErrorBadRequest](docs/ErrorBadRequest.md)
  - [ErrorInternalServer](docs/ErrorInternalServer.md)
+ - [ErrorNotFound](docs/ErrorNotFound.md)
+ - [ErrorUnauthorized](docs/ErrorUnauthorized.md)
  - [GenericResponse](docs/GenericResponse.md)
  - [Group](docs/Group.md)
+ - [GroupInfoFromLinkResponse](docs/GroupInfoFromLinkResponse.md)
+ - [GroupInfoFromLinkResponseResults](docs/GroupInfoFromLinkResponseResults.md)
+ - [GroupInfoResponse](docs/GroupInfoResponse.md)
  - [GroupParticipantRequestListResponse](docs/GroupParticipantRequestListResponse.md)
  - [GroupParticipantRequestListResponseResults](docs/GroupParticipantRequestListResponseResults.md)
  - [GroupParticipantRequestListResponseResultsDataInner](docs/GroupParticipantRequestListResponseResultsDataInner.md)
  - [GroupResponse](docs/GroupResponse.md)
  - [GroupResponseResults](docs/GroupResponseResults.md)
  - [JoinGroupWithLinkRequest](docs/JoinGroupWithLinkRequest.md)
+ - [LabelChatRequest](docs/LabelChatRequest.md)
+ - [LabelChatResponse](docs/LabelChatResponse.md)
+ - [LabelChatResponseResults](docs/LabelChatResponseResults.md)
  - [LeaveGroupRequest](docs/LeaveGroupRequest.md)
  - [LoginResponse](docs/LoginResponse.md)
  - [LoginResponseResults](docs/LoginResponseResults.md)
@@ -134,10 +170,14 @@ Class | Method | HTTP request | Description
  - [NewsletterThreadMetadataSettingsReactionCodes](docs/NewsletterThreadMetadataSettingsReactionCodes.md)
  - [NewsletterViewerMetadata](docs/NewsletterViewerMetadata.md)
  - [Participant](docs/Participant.md)
+ - [PinChatRequest](docs/PinChatRequest.md)
+ - [PinChatResponse](docs/PinChatResponse.md)
+ - [PinChatResponseResults](docs/PinChatResponseResults.md)
  - [ReactMessageRequest](docs/ReactMessageRequest.md)
  - [ReadMessageRequest](docs/ReadMessageRequest.md)
  - [RejectGroupParticipantRequestRequest](docs/RejectGroupParticipantRequestRequest.md)
  - [RevokeMessageRequest](docs/RevokeMessageRequest.md)
+ - [SendChatPresenceRequest](docs/SendChatPresenceRequest.md)
  - [SendContactRequest](docs/SendContactRequest.md)
  - [SendLinkRequest](docs/SendLinkRequest.md)
  - [SendLocationRequest](docs/SendLocationRequest.md)
@@ -146,11 +186,20 @@ Class | Method | HTTP request | Description
  - [SendPresenceRequest](docs/SendPresenceRequest.md)
  - [SendResponse](docs/SendResponse.md)
  - [SendResponseResults](docs/SendResponseResults.md)
+ - [SetGroupAnnounceRequest](docs/SetGroupAnnounceRequest.md)
+ - [SetGroupLockedRequest](docs/SetGroupLockedRequest.md)
+ - [SetGroupNameRequest](docs/SetGroupNameRequest.md)
+ - [SetGroupPhotoResponse](docs/SetGroupPhotoResponse.md)
+ - [SetGroupPhotoResponseResults](docs/SetGroupPhotoResponseResults.md)
+ - [SetGroupTopicRequest](docs/SetGroupTopicRequest.md)
  - [UnfollowNewsletterRequest](docs/UnfollowNewsletterRequest.md)
  - [UpdateMessageRequest](docs/UpdateMessageRequest.md)
  - [UserAvatarResponse](docs/UserAvatarResponse.md)
  - [UserAvatarResponseResults](docs/UserAvatarResponseResults.md)
  - [UserChangePushNameRequest](docs/UserChangePushNameRequest.md)
+ - [UserCheckResponse](docs/UserCheckResponse.md)
+ - [UserCheckResponseResults](docs/UserCheckResponseResults.md)
+ - [UserGroupInfoResponse](docs/UserGroupInfoResponse.md)
  - [UserGroupResponse](docs/UserGroupResponse.md)
  - [UserGroupResponseResults](docs/UserGroupResponseResults.md)
  - [UserGroupResponseResultsDataInner](docs/UserGroupResponseResultsDataInner.md)

@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **phone** | **string** | Phone number with country code | [optional] [default to undefined]
 **message** | **string** | Message to send | [optional] [default to undefined]
 **reply_message_id** | **string** | Message ID that you want reply | [optional] [default to undefined]
+**is_forwarded** | **boolean** | Whether this is a forwarded message | [optional] [default to undefined]
+**duration** | **number** | Disappearing message duration in seconds (optional) | [optional] [default to undefined]
 
 ## Example
 
@@ -18,6 +20,8 @@ const instance: SendMessageRequest = {
     phone,
     message,
     reply_message_id,
+    is_forwarded,
+    duration,
 };
 ```
 

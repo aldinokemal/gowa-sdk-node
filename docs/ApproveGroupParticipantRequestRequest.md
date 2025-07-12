@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **group_id** | **string** | The group ID | [default to undefined]
-**participant_id** | **string** | The participant\&#39;s WhatsApp ID to approve | [default to undefined]
+**participants** | **Array&lt;string&gt;** | Array of participant WhatsApp IDs to approve | [default to undefined]
 
 ## Example
 
@@ -15,7 +15,7 @@ import { ApproveGroupParticipantRequestRequest } from '@aldinokemal/sdk-node-wha
 
 const instance: ApproveGroupParticipantRequestRequest = {
     group_id,
-    participant_id,
+    participants,
 };
 ```
 

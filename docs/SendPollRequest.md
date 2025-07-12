@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **question** | **string** | The question for the poll. | [default to undefined]
 **_options** | **Array&lt;string&gt;** | The options for the poll. | [default to undefined]
 **max_answer** | **number** | The maximum number of answers allowed for the poll. | [default to undefined]
+**duration** | **number** | Disappearing message duration in seconds (optional) | [optional] [default to undefined]
 
 ## Example
 
@@ -20,6 +21,7 @@ const instance: SendPollRequest = {
     question,
     _options,
     max_answer,
+    duration,
 };
 ```
 
