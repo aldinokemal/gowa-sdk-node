@@ -1,4 +1,4 @@
-## @aldinokemal/sdk-node-whatsapp-web-multidevice@6.9.0
+## @aldinokemal/sdk-node-whatsapp-web-multidevice@6.11.0
 
 This generator creates TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios). The generated Node module can be used in the following environments:
 
@@ -36,7 +36,7 @@ navigate to the folder of your consuming project and run one of the following co
 _published:_
 
 ```
-npm install @aldinokemal/sdk-node-whatsapp-web-multidevice@6.9.0 --save
+npm install @aldinokemal/sdk-node-whatsapp-web-multidevice@6.11.0 --save
 ```
 
 _unPublished (not recommended):_
@@ -64,9 +64,12 @@ Class | Method | HTTP request | Description
 *GroupApi* | [**approveGroupParticipantRequest**](docs/GroupApi.md#approvegroupparticipantrequest) | **POST** /group/participant-requests/approve | Approve participant request to join group
 *GroupApi* | [**createGroup**](docs/GroupApi.md#creategroup) | **POST** /group | Create group and add participant
 *GroupApi* | [**demoteParticipantToMember**](docs/GroupApi.md#demoteparticipanttomember) | **POST** /group/participants/demote | Demote participants to member
+*GroupApi* | [**exportGroupParticipants**](docs/GroupApi.md#exportgroupparticipants) | **GET** /group/participants/export | Export group participants as CSV
 *GroupApi* | [**getGroupInfoFromLink**](docs/GroupApi.md#getgroupinfofromlink) | **GET** /group/info-from-link | Get group information from invitation link
 *GroupApi* | [**getGroupParticipantRequests**](docs/GroupApi.md#getgroupparticipantrequests) | **GET** /group/participant-requests | Get list of participant requests to join group
+*GroupApi* | [**getGroupParticipants**](docs/GroupApi.md#getgroupparticipants) | **GET** /group/participants | Get list of participants in a group
 *GroupApi* | [**groupInfo**](docs/GroupApi.md#groupinfo) | **GET** /group/info | Group Info
+*GroupApi* | [**groupInviteLink**](docs/GroupApi.md#groupinvitelink) | **GET** /group/invite-link | Group Invite Link
 *GroupApi* | [**joinGroupWithLink**](docs/GroupApi.md#joingroupwithlink) | **POST** /group/join-with-link | Join group with link
 *GroupApi* | [**leaveGroup**](docs/GroupApi.md#leavegroup) | **POST** /group/leave | Leave group
 *GroupApi* | [**promoteParticipantToAdmin**](docs/GroupApi.md#promoteparticipanttoadmin) | **POST** /group/participants/promote | Promote participants to admin
@@ -133,13 +136,18 @@ Class | Method | HTTP request | Description
  - [ErrorNotFound](docs/ErrorNotFound.md)
  - [ErrorUnauthorized](docs/ErrorUnauthorized.md)
  - [GenericResponse](docs/GenericResponse.md)
+ - [GetGroupInviteLinkResponse](docs/GetGroupInviteLinkResponse.md)
+ - [GetGroupInviteLinkResponseResults](docs/GetGroupInviteLinkResponseResults.md)
  - [Group](docs/Group.md)
  - [GroupInfoFromLinkResponse](docs/GroupInfoFromLinkResponse.md)
  - [GroupInfoFromLinkResponseResults](docs/GroupInfoFromLinkResponseResults.md)
  - [GroupInfoResponse](docs/GroupInfoResponse.md)
+ - [GroupParticipantItem](docs/GroupParticipantItem.md)
  - [GroupParticipantRequestListResponse](docs/GroupParticipantRequestListResponse.md)
  - [GroupParticipantRequestListResponseResults](docs/GroupParticipantRequestListResponseResults.md)
  - [GroupParticipantRequestListResponseResultsDataInner](docs/GroupParticipantRequestListResponseResultsDataInner.md)
+ - [GroupParticipantsResponse](docs/GroupParticipantsResponse.md)
+ - [GroupParticipantsResult](docs/GroupParticipantsResult.md)
  - [GroupResponse](docs/GroupResponse.md)
  - [GroupResponseResults](docs/GroupResponseResults.md)
  - [JoinGroupWithLinkRequest](docs/JoinGroupWithLinkRequest.md)

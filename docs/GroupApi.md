@@ -8,9 +8,12 @@ All URIs are relative to *http://localhost:3000*
 |[**approveGroupParticipantRequest**](#approvegroupparticipantrequest) | **POST** /group/participant-requests/approve | Approve participant request to join group|
 |[**createGroup**](#creategroup) | **POST** /group | Create group and add participant|
 |[**demoteParticipantToMember**](#demoteparticipanttomember) | **POST** /group/participants/demote | Demote participants to member|
+|[**exportGroupParticipants**](#exportgroupparticipants) | **GET** /group/participants/export | Export group participants as CSV|
 |[**getGroupInfoFromLink**](#getgroupinfofromlink) | **GET** /group/info-from-link | Get group information from invitation link|
 |[**getGroupParticipantRequests**](#getgroupparticipantrequests) | **GET** /group/participant-requests | Get list of participant requests to join group|
+|[**getGroupParticipants**](#getgroupparticipants) | **GET** /group/participants | Get list of participants in a group|
 |[**groupInfo**](#groupinfo) | **GET** /group/info | Group Info|
+|[**groupInviteLink**](#groupinvitelink) | **GET** /group/invite-link | Group Invite Link|
 |[**joinGroupWithLink**](#joingroupwithlink) | **POST** /group/join-with-link | Join group with link|
 |[**leaveGroup**](#leavegroup) | **POST** /group/leave | Leave group|
 |[**promoteParticipantToAdmin**](#promoteparticipanttoadmin) | **POST** /group/participants/promote | Promote participants to admin|
@@ -234,6 +237,58 @@ const { status, data } = await apiInstance.demoteParticipantToMember(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **exportGroupParticipants**
+> File exportGroupParticipants()
+
+
+### Example
+
+```typescript
+import {
+    GroupApi,
+    Configuration
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new GroupApi(configuration);
+
+let groupId: string; //The group ID to export participants for (default to undefined)
+
+const { status, data } = await apiInstance.exportGroupParticipants(
+    groupId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **groupId** | [**string**] | The group ID to export participants for | defaults to undefined|
+
+
+### Return type
+
+**File**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/csv, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | CSV stream containing the participants list |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getGroupInfoFromLink**
 > GroupInfoFromLinkResponse getGroupInfoFromLink()
 
@@ -339,6 +394,58 @@ const { status, data } = await apiInstance.getGroupParticipantRequests(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getGroupParticipants**
+> GroupParticipantsResponse getGroupParticipants()
+
+
+### Example
+
+```typescript
+import {
+    GroupApi,
+    Configuration
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new GroupApi(configuration);
+
+let groupId: string; //The group ID to fetch participants for (default to undefined)
+
+const { status, data } = await apiInstance.getGroupParticipants(
+    groupId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **groupId** | [**string**] | The group ID to fetch participants for | defaults to undefined|
+
+
+### Return type
+
+**GroupParticipantsResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **groupInfo**
 > GroupInfoResponse groupInfo()
 
@@ -371,6 +478,61 @@ const { status, data } = await apiInstance.groupInfo(
 ### Return type
 
 **GroupInfoResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **groupInviteLink**
+> GetGroupInviteLinkResponse groupInviteLink()
+
+
+### Example
+
+```typescript
+import {
+    GroupApi,
+    Configuration
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new GroupApi(configuration);
+
+let groupId: string; //WhatsApp Group ID (default to undefined)
+let reset: boolean; //Reset existing invite link (optional) (default to false)
+
+const { status, data } = await apiInstance.groupInviteLink(
+    groupId,
+    reset
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **groupId** | [**string**] | WhatsApp Group ID | defaults to undefined|
+| **reset** | [**boolean**] | Reset existing invite link | (optional) defaults to false|
+
+
+### Return type
+
+**GetGroupInviteLinkResponse**
 
 ### Authorization
 
