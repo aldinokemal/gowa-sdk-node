@@ -1,4 +1,4 @@
-## @aldinokemal/sdk-node-whatsapp-web-multidevice@6.11.0
+## @aldinokemal/sdk-node-whatsapp-web-multidevice@6.12.0
 
 This generator creates TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios). The generated Node module can be used in the following environments:
 
@@ -36,7 +36,7 @@ navigate to the folder of your consuming project and run one of the following co
 _published:_
 
 ```
-npm install @aldinokemal/sdk-node-whatsapp-web-multidevice@6.11.0 --save
+npm install @aldinokemal/sdk-node-whatsapp-web-multidevice@6.12.0 --save
 ```
 
 _unPublished (not recommended):_
@@ -98,6 +98,7 @@ Class | Method | HTTP request | Description
 *SendApi* | [**sendMessage**](docs/SendApi.md#sendmessage) | **POST** /send/message | Send Message
 *SendApi* | [**sendPoll**](docs/SendApi.md#sendpoll) | **POST** /send/poll | Send Poll / Vote
 *SendApi* | [**sendPresence**](docs/SendApi.md#sendpresence) | **POST** /send/presence | Send presence status
+*SendApi* | [**sendSticker**](docs/SendApi.md#sendsticker) | **POST** /send/sticker | Send Sticker
 *SendApi* | [**sendVideo**](docs/SendApi.md#sendvideo) | **POST** /send/video | Send Video
 *UserApi* | [**userAvatar**](docs/UserApi.md#useravatar) | **GET** /user/avatar | User Avatar
 *UserApi* | [**userBusinessProfile**](docs/UserApi.md#userbusinessprofile) | **GET** /user/business-profile | Get Business Profile Information

@@ -14,6 +14,7 @@ All URIs are relative to *http://localhost:3000*
 |[**sendMessage**](#sendmessage) | **POST** /send/message | Send Message|
 |[**sendPoll**](#sendpoll) | **POST** /send/poll | Send Poll / Vote|
 |[**sendPresence**](#sendpresence) | **POST** /send/presence | Send presence status|
+|[**sendSticker**](#sendsticker) | **POST** /send/sticker | Send Sticker|
 |[**sendVideo**](#sendvideo) | **POST** /send/video | Send Video|
 
 # **sendAudio**
@@ -577,6 +578,71 @@ const { status, data } = await apiInstance.sendPresence(
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **sendSticker**
+> SendResponse sendSticker()
+
+Send sticker with automatic conversion to WebP format
+
+### Example
+
+```typescript
+import {
+    SendApi,
+    Configuration
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new SendApi(configuration);
+
+let phone: string; //Phone number with country code (optional) (default to undefined)
+let sticker: File; //Sticker image file (jpg/jpeg/png/webp/gif) (optional) (default to undefined)
+let stickerUrl: string; //URL of sticker image to send (optional) (default to undefined)
+let duration: number; //Disappearing message duration in seconds (optional) (optional) (default to undefined)
+let isForwarded: boolean; //Whether this is a forwarded sticker (optional) (default to undefined)
+
+const { status, data } = await apiInstance.sendSticker(
+    phone,
+    sticker,
+    stickerUrl,
+    duration,
+    isForwarded
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
+| **sticker** | [**File**] | Sticker image file (jpg/jpeg/png/webp/gif) | (optional) defaults to undefined|
+| **stickerUrl** | [**string**] | URL of sticker image to send | (optional) defaults to undefined|
+| **duration** | [**number**] | Disappearing message duration in seconds (optional) | (optional) defaults to undefined|
+| **isForwarded** | [**boolean**] | Whether this is a forwarded sticker | (optional) defaults to undefined|
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: multipart/form-data
  - **Accept**: application/json
 
 
