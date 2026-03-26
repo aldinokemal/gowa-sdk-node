@@ -6,6 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **jid** | **string** |  | [optional] [default to undefined]
+**phone_number** | **string** |  | [optional] [default to undefined]
+**display_name** | **string** |  | [optional] [default to undefined]
 **requested_at** | **string** |  | [optional] [default to undefined]
 
 ## Example
@@ -15,6 +17,8 @@ import { GroupParticipantRequestListResponseResultsDataInner } from '@aldinokema
 
 const instance: GroupParticipantRequestListResponseResultsDataInner = {
     jid,
+    phone_number,
+    display_name,
     requested_at,
 };
 ```

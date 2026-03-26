@@ -32,6 +32,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let phone: string; //Phone number with country code (optional) (default to undefined)
 let audio: File; //Audio to send (optional) (default to undefined)
 let audioUrl: string; //Audio URL to send (optional) (default to undefined)
@@ -39,6 +40,7 @@ let isForwarded: boolean; //Whether this is a forwarded message (optional) (defa
 let duration: number; //Disappearing message duration in seconds (optional) (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendAudio(
+    xDeviceId,
     phone,
     audio,
     audioUrl,
@@ -51,6 +53,7 @@ const { status, data } = await apiInstance.sendAudio(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 | **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 | **audio** | [**File**] | Audio to send | (optional) defaults to undefined|
 | **audioUrl** | [**string**] | Audio URL to send | (optional) defaults to undefined|
@@ -99,9 +102,11 @@ const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
 let sendChatPresenceRequest: SendChatPresenceRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendChatPresence(
-    sendChatPresenceRequest
+    sendChatPresenceRequest,
+    xDeviceId
 );
 ```
 
@@ -110,6 +115,7 @@ const { status, data } = await apiInstance.sendChatPresence(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **sendChatPresenceRequest** | **SendChatPresenceRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -151,9 +157,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let sendContactRequest: SendContactRequest; // (optional)
 
 const { status, data } = await apiInstance.sendContact(
+    xDeviceId,
     sendContactRequest
 );
 ```
@@ -163,6 +171,7 @@ const { status, data } = await apiInstance.sendContact(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **sendContactRequest** | **SendContactRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -203,6 +212,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let phone: string; //Phone number with country code (optional) (default to undefined)
 let caption: string; //Caption to send (optional) (default to undefined)
 let file: File; //File to send (optional) (default to undefined)
@@ -210,6 +220,7 @@ let isForwarded: boolean; //Whether this is a forwarded message (optional) (defa
 let duration: number; //Disappearing message duration in seconds (optional) (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendFile(
+    xDeviceId,
     phone,
     caption,
     file,
@@ -222,6 +233,7 @@ const { status, data } = await apiInstance.sendFile(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 | **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 | **caption** | [**string**] | Caption to send | (optional) defaults to undefined|
 | **file** | [**File**] | File to send | (optional) defaults to undefined|
@@ -267,6 +279,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let phone: string; //Phone number with country code (optional) (default to undefined)
 let caption: string; //Caption to send (optional) (default to undefined)
 let viewOnce: boolean; //View once (optional) (default to undefined)
@@ -277,6 +290,7 @@ let duration: number; //Disappearing message duration in seconds (optional) (opt
 let isForwarded: boolean; //Whether this is a forwarded message (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendImage(
+    xDeviceId,
     phone,
     caption,
     viewOnce,
@@ -292,6 +306,7 @@ const { status, data } = await apiInstance.sendImage(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 | **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 | **caption** | [**string**] | Caption to send | (optional) defaults to undefined|
 | **viewOnce** | [**boolean**] | View once | (optional) defaults to undefined|
@@ -341,9 +356,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let sendLinkRequest: SendLinkRequest; // (optional)
 
 const { status, data } = await apiInstance.sendLink(
+    xDeviceId,
     sendLinkRequest
 );
 ```
@@ -353,6 +370,7 @@ const { status, data } = await apiInstance.sendLink(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **sendLinkRequest** | **SendLinkRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -394,9 +412,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let sendLocationRequest: SendLocationRequest; // (optional)
 
 const { status, data } = await apiInstance.sendLocation(
+    xDeviceId,
     sendLocationRequest
 );
 ```
@@ -406,6 +426,7 @@ const { status, data } = await apiInstance.sendLocation(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **sendLocationRequest** | **SendLocationRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -447,9 +468,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let sendMessageRequest: SendMessageRequest; // (optional)
 
 const { status, data } = await apiInstance.sendMessage(
+    xDeviceId,
     sendMessageRequest
 );
 ```
@@ -459,6 +482,7 @@ const { status, data } = await apiInstance.sendMessage(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **sendMessageRequest** | **SendMessageRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -501,9 +525,11 @@ const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
 let sendPollRequest: SendPollRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendPoll(
-    sendPollRequest
+    sendPollRequest,
+    xDeviceId
 );
 ```
 
@@ -512,6 +538,7 @@ const { status, data } = await apiInstance.sendPoll(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **sendPollRequest** | **SendPollRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -554,9 +581,11 @@ const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
 let sendPresenceRequest: SendPresenceRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendPresence(
-    sendPresenceRequest
+    sendPresenceRequest,
+    xDeviceId
 );
 ```
 
@@ -565,6 +594,7 @@ const { status, data } = await apiInstance.sendPresence(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **sendPresenceRequest** | **SendPresenceRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -606,6 +636,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let phone: string; //Phone number with country code (optional) (default to undefined)
 let sticker: File; //Sticker image file (jpg/jpeg/png/webp/gif) (optional) (default to undefined)
 let stickerUrl: string; //URL of sticker image to send (optional) (default to undefined)
@@ -613,6 +644,7 @@ let duration: number; //Disappearing message duration in seconds (optional) (opt
 let isForwarded: boolean; //Whether this is a forwarded sticker (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendSticker(
+    xDeviceId,
     phone,
     sticker,
     stickerUrl,
@@ -625,6 +657,7 @@ const { status, data } = await apiInstance.sendSticker(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 | **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 | **sticker** | [**File**] | Sticker image file (jpg/jpeg/png/webp/gif) | (optional) defaults to undefined|
 | **stickerUrl** | [**string**] | URL of sticker image to send | (optional) defaults to undefined|
@@ -670,6 +703,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let phone: string; //Phone number with country code (optional) (default to undefined)
 let caption: string; //Caption to send (optional) (default to undefined)
 let viewOnce: boolean; //View once (optional) (default to undefined)
@@ -680,6 +714,7 @@ let duration: number; //Disappearing message duration in seconds (optional) (opt
 let isForwarded: boolean; //Whether this is a forwarded message (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendVideo(
+    xDeviceId,
     phone,
     caption,
     viewOnce,
@@ -695,6 +730,7 @@ const { status, data } = await apiInstance.sendVideo(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 | **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 | **caption** | [**string**] | Caption to send | (optional) defaults to undefined|
 | **viewOnce** | [**boolean**] | View once | (optional) defaults to undefined|

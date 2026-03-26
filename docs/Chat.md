@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **ephemeral_expiration** | **number** | Ephemeral message expiration time in seconds (0 &#x3D; disabled) | [optional] [default to undefined]
 **created_at** | **string** | Chat creation timestamp | [optional] [default to undefined]
 **updated_at** | **string** | Chat last update timestamp | [optional] [default to undefined]
+**archived** | **boolean** | Whether the chat is archived | [optional] [default to undefined]
 
 ## Example
 
@@ -24,6 +25,7 @@ const instance: Chat = {
     ephemeral_expiration,
     created_at,
     updated_at,
+    archived,
 };
 ```
 

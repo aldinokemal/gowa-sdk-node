@@ -41,9 +41,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let manageParticipantRequest: ManageParticipantRequest; // (optional)
 
 const { status, data } = await apiInstance.addParticipantToGroup(
+    xDeviceId,
     manageParticipantRequest
 );
 ```
@@ -53,6 +55,7 @@ const { status, data } = await apiInstance.addParticipantToGroup(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **manageParticipantRequest** | **ManageParticipantRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -94,9 +97,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let approveGroupParticipantRequestRequest: ApproveGroupParticipantRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.approveGroupParticipantRequest(
+    xDeviceId,
     approveGroupParticipantRequestRequest
 );
 ```
@@ -106,6 +111,7 @@ const { status, data } = await apiInstance.approveGroupParticipantRequest(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **approveGroupParticipantRequestRequest** | **ApproveGroupParticipantRequestRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -147,9 +153,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let createGroupRequest: CreateGroupRequest; // (optional)
 
 const { status, data } = await apiInstance.createGroup(
+    xDeviceId,
     createGroupRequest
 );
 ```
@@ -159,6 +167,7 @@ const { status, data } = await apiInstance.createGroup(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **createGroupRequest** | **CreateGroupRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -200,9 +209,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let manageParticipantRequest: ManageParticipantRequest; // (optional)
 
 const { status, data } = await apiInstance.demoteParticipantToMember(
+    xDeviceId,
     manageParticipantRequest
 );
 ```
@@ -212,6 +223,7 @@ const { status, data } = await apiInstance.demoteParticipantToMember(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **manageParticipantRequest** | **ManageParticipantRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -253,9 +265,11 @@ const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
 let groupId: string; //The group ID to export participants for (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.exportGroupParticipants(
-    groupId
+    groupId,
+    xDeviceId
 );
 ```
 
@@ -264,6 +278,7 @@ const { status, data } = await apiInstance.exportGroupParticipants(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **groupId** | [**string**] | The group ID to export participants for | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -306,9 +321,11 @@ const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
 let link: string; //WhatsApp group invitation link (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getGroupInfoFromLink(
-    link
+    link,
+    xDeviceId
 );
 ```
 
@@ -317,6 +334,7 @@ const { status, data } = await apiInstance.getGroupInfoFromLink(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **link** | [**string**] | WhatsApp group invitation link | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -358,9 +376,11 @@ const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
 let groupId: string; //The group ID to get participant requests for (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getGroupParticipantRequests(
-    groupId
+    groupId,
+    xDeviceId
 );
 ```
 
@@ -369,6 +389,7 @@ const { status, data } = await apiInstance.getGroupParticipantRequests(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **groupId** | [**string**] | The group ID to get participant requests for | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -410,9 +431,11 @@ const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
 let groupId: string; //The group ID to fetch participants for (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getGroupParticipants(
-    groupId
+    groupId,
+    xDeviceId
 );
 ```
 
@@ -421,6 +444,7 @@ const { status, data } = await apiInstance.getGroupParticipants(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **groupId** | [**string**] | The group ID to fetch participants for | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -461,9 +485,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let groupId: string; //WhatsApp Group ID (optional) (default to undefined)
 
 const { status, data } = await apiInstance.groupInfo(
+    xDeviceId,
     groupId
 );
 ```
@@ -472,6 +498,7 @@ const { status, data } = await apiInstance.groupInfo(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 | **groupId** | [**string**] | WhatsApp Group ID | (optional) defaults to undefined|
 
 
@@ -514,10 +541,12 @@ const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
 let groupId: string; //WhatsApp Group ID (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let reset: boolean; //Reset existing invite link (optional) (default to false)
 
 const { status, data } = await apiInstance.groupInviteLink(
     groupId,
+    xDeviceId,
     reset
 );
 ```
@@ -527,6 +556,7 @@ const { status, data } = await apiInstance.groupInviteLink(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **groupId** | [**string**] | WhatsApp Group ID | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 | **reset** | [**boolean**] | Reset existing invite link | (optional) defaults to false|
 
 
@@ -569,9 +599,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let joinGroupWithLinkRequest: JoinGroupWithLinkRequest; // (optional)
 
 const { status, data } = await apiInstance.joinGroupWithLink(
+    xDeviceId,
     joinGroupWithLinkRequest
 );
 ```
@@ -581,6 +613,7 @@ const { status, data } = await apiInstance.joinGroupWithLink(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **joinGroupWithLinkRequest** | **JoinGroupWithLinkRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -622,9 +655,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let leaveGroupRequest: LeaveGroupRequest; // (optional)
 
 const { status, data } = await apiInstance.leaveGroup(
+    xDeviceId,
     leaveGroupRequest
 );
 ```
@@ -634,6 +669,7 @@ const { status, data } = await apiInstance.leaveGroup(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **leaveGroupRequest** | **LeaveGroupRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -675,9 +711,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let manageParticipantRequest: ManageParticipantRequest; // (optional)
 
 const { status, data } = await apiInstance.promoteParticipantToAdmin(
+    xDeviceId,
     manageParticipantRequest
 );
 ```
@@ -687,6 +725,7 @@ const { status, data } = await apiInstance.promoteParticipantToAdmin(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **manageParticipantRequest** | **ManageParticipantRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -728,9 +767,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let rejectGroupParticipantRequestRequest: RejectGroupParticipantRequestRequest; // (optional)
 
 const { status, data } = await apiInstance.rejectGroupParticipantRequest(
+    xDeviceId,
     rejectGroupParticipantRequestRequest
 );
 ```
@@ -740,6 +781,7 @@ const { status, data } = await apiInstance.rejectGroupParticipantRequest(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **rejectGroupParticipantRequestRequest** | **RejectGroupParticipantRequestRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -781,9 +823,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let manageParticipantRequest: ManageParticipantRequest; // (optional)
 
 const { status, data } = await apiInstance.removeParticipantFromGroup(
+    xDeviceId,
     manageParticipantRequest
 );
 ```
@@ -793,6 +837,7 @@ const { status, data } = await apiInstance.removeParticipantFromGroup(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **manageParticipantRequest** | **ManageParticipantRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -835,9 +880,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let setGroupAnnounceRequest: SetGroupAnnounceRequest; // (optional)
 
 const { status, data } = await apiInstance.setGroupAnnounce(
+    xDeviceId,
     setGroupAnnounceRequest
 );
 ```
@@ -847,6 +894,7 @@ const { status, data } = await apiInstance.setGroupAnnounce(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **setGroupAnnounceRequest** | **SetGroupAnnounceRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -889,9 +937,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let setGroupLockedRequest: SetGroupLockedRequest; // (optional)
 
 const { status, data } = await apiInstance.setGroupLocked(
+    xDeviceId,
     setGroupLockedRequest
 );
 ```
@@ -901,6 +951,7 @@ const { status, data } = await apiInstance.setGroupLocked(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **setGroupLockedRequest** | **SetGroupLockedRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -942,9 +993,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let setGroupNameRequest: SetGroupNameRequest; // (optional)
 
 const { status, data } = await apiInstance.setGroupName(
+    xDeviceId,
     setGroupNameRequest
 );
 ```
@@ -954,6 +1007,7 @@ const { status, data } = await apiInstance.setGroupName(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **setGroupNameRequest** | **SetGroupNameRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -995,10 +1049,12 @@ const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
 let groupId: string; //The group ID (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let photo: File; //Group photo to upload (JPEG format recommended). Leave empty to remove photo. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.setGroupPhoto(
     groupId,
+    xDeviceId,
     photo
 );
 ```
@@ -1008,6 +1064,7 @@ const { status, data } = await apiInstance.setGroupPhoto(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **groupId** | [**string**] | The group ID | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 | **photo** | [**File**] | Group photo to upload (JPEG format recommended). Leave empty to remove photo. | (optional) defaults to undefined|
 
 
@@ -1051,9 +1108,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let setGroupTopicRequest: SetGroupTopicRequest; // (optional)
 
 const { status, data } = await apiInstance.setGroupTopic(
+    xDeviceId,
     setGroupTopicRequest
 );
 ```
@@ -1063,6 +1122,7 @@ const { status, data } = await apiInstance.setGroupTopic(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **setGroupTopicRequest** | **SetGroupTopicRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type

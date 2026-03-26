@@ -5,6 +5,7 @@ All URIs are relative to *http://localhost:3000*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**deleteMessage**](#deletemessage) | **POST** /message/{message_id}/delete | Delete Message|
+|[**downloadMessageMedia**](#downloadmessagemedia) | **GET** /message/{message_id}/download | Download media from message|
 |[**reactMessage**](#reactmessage) | **POST** /message/{message_id}/reaction | Send reaction to message|
 |[**readMessage**](#readmessage) | **POST** /message/{message_id}/read | Mark as read message|
 |[**revokeMessage**](#revokemessage) | **POST** /message/{message_id}/revoke | Revoke Message|
@@ -29,10 +30,12 @@ const configuration = new Configuration();
 const apiInstance = new MessageApi(configuration);
 
 let messageId: string; //Message ID (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let revokeMessageRequest: RevokeMessageRequest; // (optional)
 
 const { status, data } = await apiInstance.deleteMessage(
     messageId,
+    xDeviceId,
     revokeMessageRequest
 );
 ```
@@ -43,6 +46,7 @@ const { status, data } = await apiInstance.deleteMessage(
 |------------- | ------------- | ------------- | -------------|
 | **revokeMessageRequest** | **RevokeMessageRequest**|  | |
 | **messageId** | [**string**] | Message ID | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -68,6 +72,66 @@ const { status, data } = await apiInstance.deleteMessage(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **downloadMessageMedia**
+> DownloadMessageMedia200Response downloadMessageMedia()
+
+Download media content (image, video, audio, document) from a message
+
+### Example
+
+```typescript
+import {
+    MessageApi,
+    Configuration
+} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+
+const configuration = new Configuration();
+const apiInstance = new MessageApi(configuration);
+
+let messageId: string; //Message ID (default to undefined)
+let phone: string; //Phone number with country code (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.downloadMessageMedia(
+    messageId,
+    phone,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **messageId** | [**string**] | Message ID | defaults to undefined|
+| **phone** | [**string**] | Phone number with country code | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**DownloadMessageMedia200Response**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**404** | Message or media not found |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **reactMessage**
 > SendResponse reactMessage()
 
@@ -85,10 +149,12 @@ const configuration = new Configuration();
 const apiInstance = new MessageApi(configuration);
 
 let messageId: string; //Message ID (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let reactMessageRequest: ReactMessageRequest; // (optional)
 
 const { status, data } = await apiInstance.reactMessage(
     messageId,
+    xDeviceId,
     reactMessageRequest
 );
 ```
@@ -99,6 +165,7 @@ const { status, data } = await apiInstance.reactMessage(
 |------------- | ------------- | ------------- | -------------|
 | **reactMessageRequest** | **ReactMessageRequest**|  | |
 | **messageId** | [**string**] | Message ID | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -141,10 +208,12 @@ const configuration = new Configuration();
 const apiInstance = new MessageApi(configuration);
 
 let messageId: string; //Message ID (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let readMessageRequest: ReadMessageRequest; // (optional)
 
 const { status, data } = await apiInstance.readMessage(
     messageId,
+    xDeviceId,
     readMessageRequest
 );
 ```
@@ -155,6 +224,7 @@ const { status, data } = await apiInstance.readMessage(
 |------------- | ------------- | ------------- | -------------|
 | **readMessageRequest** | **ReadMessageRequest**|  | |
 | **messageId** | [**string**] | Message ID | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -197,10 +267,12 @@ const configuration = new Configuration();
 const apiInstance = new MessageApi(configuration);
 
 let messageId: string; //Message ID (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let revokeMessageRequest: RevokeMessageRequest; // (optional)
 
 const { status, data } = await apiInstance.revokeMessage(
     messageId,
+    xDeviceId,
     revokeMessageRequest
 );
 ```
@@ -211,6 +283,7 @@ const { status, data } = await apiInstance.revokeMessage(
 |------------- | ------------- | ------------- | -------------|
 | **revokeMessageRequest** | **RevokeMessageRequest**|  | |
 | **messageId** | [**string**] | Message ID | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -253,10 +326,12 @@ const configuration = new Configuration();
 const apiInstance = new MessageApi(configuration);
 
 let messageId: string; //Message ID (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let readMessageRequest: ReadMessageRequest; // (optional)
 
 const { status, data } = await apiInstance.starMessage(
     messageId,
+    xDeviceId,
     readMessageRequest
 );
 ```
@@ -267,6 +342,7 @@ const { status, data } = await apiInstance.starMessage(
 |------------- | ------------- | ------------- | -------------|
 | **readMessageRequest** | **ReadMessageRequest**|  | |
 | **messageId** | [**string**] | Message ID | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -309,10 +385,12 @@ const configuration = new Configuration();
 const apiInstance = new MessageApi(configuration);
 
 let messageId: string; //Message ID (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let readMessageRequest: ReadMessageRequest; // (optional)
 
 const { status, data } = await apiInstance.unstarMessage(
     messageId,
+    xDeviceId,
     readMessageRequest
 );
 ```
@@ -323,6 +401,7 @@ const { status, data } = await apiInstance.unstarMessage(
 |------------- | ------------- | ------------- | -------------|
 | **readMessageRequest** | **ReadMessageRequest**|  | |
 | **messageId** | [**string**] | Message ID | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -365,10 +444,12 @@ const configuration = new Configuration();
 const apiInstance = new MessageApi(configuration);
 
 let messageId: string; //Message ID (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let updateMessageRequest: UpdateMessageRequest; // (optional)
 
 const { status, data } = await apiInstance.updateMessage(
     messageId,
+    xDeviceId,
     updateMessageRequest
 );
 ```
@@ -379,6 +460,7 @@ const { status, data } = await apiInstance.updateMessage(
 |------------- | ------------- | ------------- | -------------|
 | **updateMessageRequest** | **UpdateMessageRequest**|  | |
 | **messageId** | [**string**] | Message ID | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type

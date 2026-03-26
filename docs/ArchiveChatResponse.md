@@ -1,20 +1,22 @@
-# GroupResponse
+# ArchiveChatResponse
 
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**status** | **number** |  | [optional] [default to undefined]
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
-**results** | [**GroupResponseResults**](GroupResponseResults.md) |  | [optional] [default to undefined]
+**results** | [**ArchiveChatResponseResults**](ArchiveChatResponseResults.md) |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { GroupResponse } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { ArchiveChatResponse } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
 
-const instance: GroupResponse = {
+const instance: ArchiveChatResponse = {
+    status,
     code,
     message,
     results,

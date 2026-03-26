@@ -1,4 +1,4 @@
-## @aldinokemal/sdk-node-whatsapp-web-multidevice@6.12.0
+## @aldinokemal/sdk-node-whatsapp-web-multidevice@8.3.0
 
 This generator creates TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios). The generated Node module can be used in the following environments:
 
@@ -36,7 +36,7 @@ navigate to the folder of your consuming project and run one of the following co
 _published:_
 
 ```
-npm install @aldinokemal/sdk-node-whatsapp-web-multidevice@6.12.0 --save
+npm install @aldinokemal/sdk-node-whatsapp-web-multidevice@8.3.0 --save
 ```
 
 _unPublished (not recommended):_
@@ -56,10 +56,25 @@ Class | Method | HTTP request | Description
 *AppApi* | [**appLoginWithCode**](docs/AppApi.md#apploginwithcode) | **GET** /app/login-with-code | Login with pairing code
 *AppApi* | [**appLogout**](docs/AppApi.md#applogout) | **GET** /app/logout | Remove database and logout
 *AppApi* | [**appReconnect**](docs/AppApi.md#appreconnect) | **GET** /app/reconnect | Reconnecting to whatsapp server
+*AppApi* | [**appStatus**](docs/AppApi.md#appstatus) | **GET** /app/status | Get connection status
+*ChatApi* | [**archiveChat**](docs/ChatApi.md#archivechat) | **POST** /chat/{chat_jid}/archive | Archive or unarchive a chat
 *ChatApi* | [**getChatMessages**](docs/ChatApi.md#getchatmessages) | **GET** /chat/{chat_jid}/messages | Get messages from a specific chat
 *ChatApi* | [**labelChat**](docs/ChatApi.md#labelchat) | **POST** /chat/{chat_jid}/label | Label or unlabel a chat
 *ChatApi* | [**listChats**](docs/ChatApi.md#listchats) | **GET** /chats | Get list of chats
 *ChatApi* | [**pinChat**](docs/ChatApi.md#pinchat) | **POST** /chat/{chat_jid}/pin | Pin or unpin a chat
+*ChatApi* | [**setDisappearingTimer**](docs/ChatApi.md#setdisappearingtimer) | **POST** /chat/{chat_jid}/disappearing | Set disappearing messages timer
+*ChatwootApi* | [**chatwootSyncHistory**](docs/ChatwootApi.md#chatwootsynchistory) | **POST** /chatwoot/sync | Sync message history to Chatwoot
+*ChatwootApi* | [**chatwootSyncStatus**](docs/ChatwootApi.md#chatwootsyncstatus) | **GET** /chatwoot/sync/status | Get Chatwoot sync progress
+*ChatwootApi* | [**chatwootWebhook**](docs/ChatwootApi.md#chatwootwebhook) | **POST** /chatwoot/webhook | Chatwoot webhook endpoint
+*DeviceApi* | [**addDevice**](docs/DeviceApi.md#adddevice) | **POST** /devices | Add a new device
+*DeviceApi* | [**getDevice**](docs/DeviceApi.md#getdevice) | **GET** /devices/{device_id} | Get device info
+*DeviceApi* | [**getDeviceStatus**](docs/DeviceApi.md#getdevicestatus) | **GET** /devices/{device_id}/status | Get device connection status
+*DeviceApi* | [**listDevices**](docs/DeviceApi.md#listdevices) | **GET** /devices | List all devices
+*DeviceApi* | [**loginDevice**](docs/DeviceApi.md#logindevice) | **GET** /devices/{device_id}/login | Login device with QR code
+*DeviceApi* | [**loginDeviceWithCode**](docs/DeviceApi.md#logindevicewithcode) | **POST** /devices/{device_id}/login/code | Login device with pairing code
+*DeviceApi* | [**logoutDevice**](docs/DeviceApi.md#logoutdevice) | **POST** /devices/{device_id}/logout | Logout device
+*DeviceApi* | [**reconnectDevice**](docs/DeviceApi.md#reconnectdevice) | **POST** /devices/{device_id}/reconnect | Reconnect device
+*DeviceApi* | [**removeDevice**](docs/DeviceApi.md#removedevice) | **DELETE** /devices/{device_id} | Remove a device
 *GroupApi* | [**addParticipantToGroup**](docs/GroupApi.md#addparticipanttogroup) | **POST** /group/participants | Adding more participants to group
 *GroupApi* | [**approveGroupParticipantRequest**](docs/GroupApi.md#approvegroupparticipantrequest) | **POST** /group/participant-requests/approve | Approve participant request to join group
 *GroupApi* | [**createGroup**](docs/GroupApi.md#creategroup) | **POST** /group | Create group and add participant
@@ -81,6 +96,7 @@ Class | Method | HTTP request | Description
 *GroupApi* | [**setGroupPhoto**](docs/GroupApi.md#setgroupphoto) | **POST** /group/photo | Set group photo
 *GroupApi* | [**setGroupTopic**](docs/GroupApi.md#setgrouptopic) | **POST** /group/topic | Set group topic
 *MessageApi* | [**deleteMessage**](docs/MessageApi.md#deletemessage) | **POST** /message/{message_id}/delete | Delete Message
+*MessageApi* | [**downloadMessageMedia**](docs/MessageApi.md#downloadmessagemedia) | **GET** /message/{message_id}/download | Download media from message
 *MessageApi* | [**reactMessage**](docs/MessageApi.md#reactmessage) | **POST** /message/{message_id}/reaction | Send reaction to message
 *MessageApi* | [**readMessage**](docs/MessageApi.md#readmessage) | **POST** /message/{message_id}/read | Mark as read message
 *MessageApi* | [**revokeMessage**](docs/MessageApi.md#revokemessage) | **POST** /message/{message_id}/revoke | Revoke Message
@@ -114,7 +130,13 @@ Class | Method | HTTP request | Description
 
 ### Documentation For Models
 
+ - [AddDeviceRequest](docs/AddDeviceRequest.md)
+ - [AppStatus200Response](docs/AppStatus200Response.md)
+ - [AppStatus200ResponseResults](docs/AppStatus200ResponseResults.md)
  - [ApproveGroupParticipantRequestRequest](docs/ApproveGroupParticipantRequestRequest.md)
+ - [ArchiveChatRequest](docs/ArchiveChatRequest.md)
+ - [ArchiveChatResponse](docs/ArchiveChatResponse.md)
+ - [ArchiveChatResponseResults](docs/ArchiveChatResponseResults.md)
  - [BusinessProfileResponse](docs/BusinessProfileResponse.md)
  - [BusinessProfileResponseResults](docs/BusinessProfileResponseResults.md)
  - [BusinessProfileResponseResultsBusinessHoursInner](docs/BusinessProfileResponseResultsBusinessHoursInner.md)
@@ -127,11 +149,26 @@ Class | Method | HTTP request | Description
  - [ChatMessagesResponse](docs/ChatMessagesResponse.md)
  - [ChatMessagesResponseResults](docs/ChatMessagesResponseResults.md)
  - [ChatMessagesResponseResultsPagination](docs/ChatMessagesResponseResultsPagination.md)
+ - [ChatwootSyncHistory409Response](docs/ChatwootSyncHistory409Response.md)
+ - [ChatwootSyncHistory409ResponseResults](docs/ChatwootSyncHistory409ResponseResults.md)
+ - [ChatwootSyncHistoryRequest](docs/ChatwootSyncHistoryRequest.md)
+ - [ChatwootSyncResponse](docs/ChatwootSyncResponse.md)
+ - [ChatwootSyncResponseResults](docs/ChatwootSyncResponseResults.md)
+ - [ChatwootSyncStatusResponse](docs/ChatwootSyncStatusResponse.md)
+ - [ChatwootSyncStatusResponseResults](docs/ChatwootSyncStatusResponseResults.md)
  - [CreateGroupRequest](docs/CreateGroupRequest.md)
  - [CreateGroupResponse](docs/CreateGroupResponse.md)
  - [CreateGroupResponseResults](docs/CreateGroupResponseResults.md)
+ - [DeviceAddResponse](docs/DeviceAddResponse.md)
+ - [DeviceInfo](docs/DeviceInfo.md)
+ - [DeviceInfoResponse](docs/DeviceInfoResponse.md)
+ - [DeviceListResponse](docs/DeviceListResponse.md)
  - [DeviceResponse](docs/DeviceResponse.md)
  - [DeviceResponseResultsInner](docs/DeviceResponseResultsInner.md)
+ - [DeviceStatusResponse](docs/DeviceStatusResponse.md)
+ - [DeviceStatusResponseResults](docs/DeviceStatusResponseResults.md)
+ - [DownloadMessageMedia200Response](docs/DownloadMessageMedia200Response.md)
+ - [DownloadMessageMedia200ResponseResults](docs/DownloadMessageMedia200ResponseResults.md)
  - [ErrorBadRequest](docs/ErrorBadRequest.md)
  - [ErrorInternalServer](docs/ErrorInternalServer.md)
  - [ErrorNotFound](docs/ErrorNotFound.md)
@@ -139,7 +176,6 @@ Class | Method | HTTP request | Description
  - [GenericResponse](docs/GenericResponse.md)
  - [GetGroupInviteLinkResponse](docs/GetGroupInviteLinkResponse.md)
  - [GetGroupInviteLinkResponseResults](docs/GetGroupInviteLinkResponseResults.md)
- - [Group](docs/Group.md)
  - [GroupInfoFromLinkResponse](docs/GroupInfoFromLinkResponse.md)
  - [GroupInfoFromLinkResponseResults](docs/GroupInfoFromLinkResponseResults.md)
  - [GroupInfoResponse](docs/GroupInfoResponse.md)
@@ -149,8 +185,6 @@ Class | Method | HTTP request | Description
  - [GroupParticipantRequestListResponseResultsDataInner](docs/GroupParticipantRequestListResponseResultsDataInner.md)
  - [GroupParticipantsResponse](docs/GroupParticipantsResponse.md)
  - [GroupParticipantsResult](docs/GroupParticipantsResult.md)
- - [GroupResponse](docs/GroupResponse.md)
- - [GroupResponseResults](docs/GroupResponseResults.md)
  - [JoinGroupWithLinkRequest](docs/JoinGroupWithLinkRequest.md)
  - [LabelChatRequest](docs/LabelChatRequest.md)
  - [LabelChatResponse](docs/LabelChatResponse.md)
@@ -178,7 +212,6 @@ Class | Method | HTTP request | Description
  - [NewsletterThreadMetadataSettings](docs/NewsletterThreadMetadataSettings.md)
  - [NewsletterThreadMetadataSettingsReactionCodes](docs/NewsletterThreadMetadataSettingsReactionCodes.md)
  - [NewsletterViewerMetadata](docs/NewsletterViewerMetadata.md)
- - [Participant](docs/Participant.md)
  - [PinChatRequest](docs/PinChatRequest.md)
  - [PinChatResponse](docs/PinChatResponse.md)
  - [PinChatResponseResults](docs/PinChatResponseResults.md)
@@ -195,6 +228,9 @@ Class | Method | HTTP request | Description
  - [SendPresenceRequest](docs/SendPresenceRequest.md)
  - [SendResponse](docs/SendResponse.md)
  - [SendResponseResults](docs/SendResponseResults.md)
+ - [SetDisappearingTimerRequest](docs/SetDisappearingTimerRequest.md)
+ - [SetDisappearingTimerResponse](docs/SetDisappearingTimerResponse.md)
+ - [SetDisappearingTimerResponseResults](docs/SetDisappearingTimerResponseResults.md)
  - [SetGroupAnnounceRequest](docs/SetGroupAnnounceRequest.md)
  - [SetGroupLockedRequest](docs/SetGroupLockedRequest.md)
  - [SetGroupNameRequest](docs/SetGroupNameRequest.md)
@@ -208,7 +244,6 @@ Class | Method | HTTP request | Description
  - [UserChangePushNameRequest](docs/UserChangePushNameRequest.md)
  - [UserCheckResponse](docs/UserCheckResponse.md)
  - [UserCheckResponseResults](docs/UserCheckResponseResults.md)
- - [UserGroupInfoResponse](docs/UserGroupInfoResponse.md)
  - [UserGroupResponse](docs/UserGroupResponse.md)
  - [UserGroupResponseResults](docs/UserGroupResponseResults.md)
  - [UserGroupResponseResultsDataInner](docs/UserGroupResponseResultsDataInner.md)

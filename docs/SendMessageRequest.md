@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **reply_message_id** | **string** | Message ID that you want reply | [optional] [default to undefined]
 **is_forwarded** | **boolean** | Whether this is a forwarded message | [optional] [default to undefined]
 **duration** | **number** | Disappearing message duration in seconds (optional) | [optional] [default to undefined]
+**mentions** | **Array&lt;string&gt;** | List of phone numbers to mention (ghost mentions - no @ required in message text). Use special keyword \&quot;@everyone\&quot; to mention all group participants.  | [optional] [default to undefined]
 
 ## Example
 
@@ -22,6 +23,7 @@ const instance: SendMessageRequest = {
     reply_message_id,
     is_forwarded,
     duration,
+    mentions,
 };
 ```
 

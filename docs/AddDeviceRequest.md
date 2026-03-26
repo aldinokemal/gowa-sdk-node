@@ -1,19 +1,19 @@
-# GroupResponseResults
+# AddDeviceRequest
 
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**Array&lt;Group&gt;**](Group.md) |  | [optional] [default to undefined]
+**device_id** | **string** | Optional custom device ID. If not provided, one will be generated. | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { GroupResponseResults } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { AddDeviceRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
 
-const instance: GroupResponseResults = {
-    data,
+const instance: AddDeviceRequest = {
+    device_id,
 };
 ```
 

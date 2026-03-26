@@ -22,9 +22,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new NewsletterApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let unfollowNewsletterRequest: UnfollowNewsletterRequest; // (optional)
 
 const { status, data } = await apiInstance.unfollowNewsletter(
+    xDeviceId,
     unfollowNewsletterRequest
 );
 ```
@@ -34,6 +36,7 @@ const { status, data } = await apiInstance.unfollowNewsletter(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **unfollowNewsletterRequest** | **UnfollowNewsletterRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type

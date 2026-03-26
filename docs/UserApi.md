@@ -30,11 +30,13 @@ import {
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let phone: string; //Phone number with country code (optional) (default to undefined)
 let isPreview: boolean; //Whether to fetch a preview of the avatar (optional) (default to undefined)
 let isCommunity: boolean; //Whether to fetch a community avatar (optional) (default to undefined)
 
 const { status, data } = await apiInstance.userAvatar(
+    xDeviceId,
     phone,
     isPreview,
     isCommunity
@@ -45,6 +47,7 @@ const { status, data } = await apiInstance.userAvatar(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 | **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 | **isPreview** | [**boolean**] | Whether to fetch a preview of the avatar | (optional) defaults to undefined|
 | **isCommunity** | [**boolean**] | Whether to fetch a community avatar | (optional) defaults to undefined|
@@ -90,9 +93,11 @@ const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
 let phone: string; //Phone number with country code of the business account (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.userBusinessProfile(
-    phone
+    phone,
+    xDeviceId
 );
 ```
 
@@ -101,6 +106,7 @@ const { status, data } = await apiInstance.userBusinessProfile(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **phone** | [**string**] | Phone number with country code of the business account | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -141,9 +147,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let avatar: File; //Avatar to send (optional) (default to undefined)
 
 const { status, data } = await apiInstance.userChangeAvatar(
+    xDeviceId,
     avatar
 );
 ```
@@ -152,6 +160,7 @@ const { status, data } = await apiInstance.userChangeAvatar(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 | **avatar** | [**File**] | Avatar to send | (optional) defaults to undefined|
 
 
@@ -195,9 +204,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let userChangePushNameRequest: UserChangePushNameRequest; // (optional)
 
 const { status, data } = await apiInstance.userChangePushName(
+    xDeviceId,
     userChangePushNameRequest
 );
 ```
@@ -207,6 +218,7 @@ const { status, data } = await apiInstance.userChangePushName(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **userChangePushNameRequest** | **UserChangePushNameRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -247,9 +259,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let phone: string; //Phone number with country code (optional) (default to undefined)
 
 const { status, data } = await apiInstance.userCheck(
+    xDeviceId,
     phone
 );
 ```
@@ -258,6 +272,7 @@ const { status, data } = await apiInstance.userCheck(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 | **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 
 
@@ -299,9 +314,11 @@ import {
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let phone: string; //Phone number with country code (optional) (default to undefined)
 
 const { status, data } = await apiInstance.userInfo(
+    xDeviceId,
     phone
 );
 ```
@@ -310,6 +327,7 @@ const { status, data } = await apiInstance.userInfo(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 | **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 
 
@@ -351,11 +369,18 @@ import {
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
-const { status, data } = await apiInstance.userMyContacts();
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.userMyContacts(
+    xDeviceId
+);
 ```
 
 ### Parameters
-This endpoint does not have any parameters.
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -383,6 +408,7 @@ This endpoint does not have any parameters.
 # **userMyGroups**
 > UserGroupResponse userMyGroups()
 
+Get all groups that the authenticated user has joined.  ⚠️ **Known Limitation**: This endpoint returns a maximum of 500 groups due to a WhatsApp protocol limitation. The underlying whatsmeow library\'s `GetJoinedGroups()` function sends a single query to WhatsApp servers, which enforces this limit. This is not a bug in this API - it\'s a constraint imposed by WhatsApp\'s multi-device protocol. Users with more than 500 groups will only receive the first 500 groups.  For more details, see: https://github.com/tulir/whatsmeow/blob/main/group.go 
 
 ### Example
 
@@ -395,11 +421,18 @@ import {
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
-const { status, data } = await apiInstance.userMyGroups();
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.userMyGroups(
+    xDeviceId
+);
 ```
 
 ### Parameters
-This endpoint does not have any parameters.
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -439,11 +472,18 @@ import {
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
-const { status, data } = await apiInstance.userMyNewsletter();
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.userMyNewsletter(
+    xDeviceId
+);
 ```
 
 ### Parameters
-This endpoint does not have any parameters.
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -483,11 +523,18 @@ import {
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
-const { status, data } = await apiInstance.userMyPrivacy();
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.userMyPrivacy(
+    xDeviceId
+);
 ```
 
 ### Parameters
-This endpoint does not have any parameters.
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type

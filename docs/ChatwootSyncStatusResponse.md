@@ -1,4 +1,4 @@
-# UserGroupInfoResponse
+# ChatwootSyncStatusResponse
 
 
 ## Properties
@@ -8,14 +8,14 @@ Name | Type | Description | Notes
 **status** | **number** |  | [optional] [default to undefined]
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
-**results** | **{ [key: string]: any; }** | Group information object (structure may vary) | [optional] [default to undefined]
+**results** | [**ChatwootSyncStatusResponseResults**](ChatwootSyncStatusResponseResults.md) |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { UserGroupInfoResponse } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { ChatwootSyncStatusResponse } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
 
-const instance: UserGroupInfoResponse = {
+const instance: ChatwootSyncStatusResponse = {
     status,
     code,
     message,
