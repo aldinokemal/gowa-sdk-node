@@ -190,7 +190,7 @@ jobs:
               throw new Error(`npm Trusted Publishing exchange failed: HTTP ${exchange.status}`);
             }
             console.log("npm accepted the GitHub Actions OIDC identity for gowa-sdk-node.");
-            JS
+          JS
           elif grep -q 'E404' "$error_file"; then
             npm publish ./gowa-sdk-node.tgz --access public
           else
