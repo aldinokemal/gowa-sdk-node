@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { UserCheckResponseResults } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { UserCheckResponseResults } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: UserCheckResponseResults = {
     is_on_whatsapp,

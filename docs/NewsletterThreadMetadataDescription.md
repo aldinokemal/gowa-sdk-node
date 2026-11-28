@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NewsletterThreadMetadataDescription } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { NewsletterThreadMetadataDescription } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: NewsletterThreadMetadataDescription = {
     text,

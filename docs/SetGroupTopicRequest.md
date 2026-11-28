@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SetGroupTopicRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { SetGroupTopicRequest } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: SetGroupTopicRequest = {
     group_id,

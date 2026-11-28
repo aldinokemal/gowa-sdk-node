@@ -1,0 +1,36 @@
+# NewsletterMediaDownloadResponseResults
+
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**server_id** | **number** |  | [optional] [default to undefined]
+**message_id** | **string** |  | [optional] [default to undefined]
+**status** | **string** |  | [optional] [default to undefined]
+**media_type** | **string** |  | [optional] [default to undefined]
+**mime_type** | **string** |  | [optional] [default to undefined]
+**filename** | **string** |  | [optional] [default to undefined]
+**file_path** | **string** | Local server path where the downloaded media was saved | [optional] [default to undefined]
+**file_url** | **string** | Public URL for the saved media file | [optional] [default to undefined]
+**file_size** | **number** |  | [optional] [default to undefined]
+
+## Example
+
+```typescript
+import { NewsletterMediaDownloadResponseResults } from '@aldinokemal2104/gowa-sdk-node';
+
+const instance: NewsletterMediaDownloadResponseResults = {
+    server_id,
+    message_id,
+    status,
+    media_type,
+    mime_type,
+    filename,
+    file_path,
+    file_url,
+    file_size,
+};
+```
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

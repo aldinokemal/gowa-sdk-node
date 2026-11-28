@@ -6,9 +6,9 @@ All URIs are relative to *http://localhost:3000*
 |------------- | ------------- | -------------|
 |[**archiveChat**](#archivechat) | **POST** /chat/{chat_jid}/archive | Archive or unarchive a chat|
 |[**getChatMessages**](#getchatmessages) | **GET** /chat/{chat_jid}/messages | Get messages from a specific chat|
-|[**labelChat**](#labelchat) | **POST** /chat/{chat_jid}/label | Label or unlabel a chat|
 |[**listChats**](#listchats) | **GET** /chats | Get list of chats|
 |[**pinChat**](#pinchat) | **POST** /chat/{chat_jid}/pin | Pin or unpin a chat|
+|[**requestChatHistory**](#requestchathistory) | **POST** /chat/{chat_jid}/history | Request older chat history from the phone|
 |[**setDisappearingTimer**](#setdisappearingtimer) | **POST** /chat/{chat_jid}/disappearing | Set disappearing messages timer|
 
 # **archiveChat**
@@ -23,12 +23,12 @@ import {
     ChatApi,
     Configuration,
     ArchiveChatRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new ChatApi(configuration);
 
-let chatJid: string; //Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group) (default to undefined)
+let chatJid: string; //Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. (default to undefined)
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let archiveChatRequest: ArchiveChatRequest; // (optional)
 
@@ -44,7 +44,7 @@ const { status, data } = await apiInstance.archiveChat(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **archiveChatRequest** | **ArchiveChatRequest**|  | |
-| **chatJid** | [**string**] | Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group) | defaults to undefined|
+| **chatJid** | [**string**] | Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
@@ -84,12 +84,12 @@ Retrieve messages from a specific chat conversation with filtering options
 import {
     ChatApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new ChatApi(configuration);
 
-let chatJid: string; //Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group) (default to undefined)
+let chatJid: string; //Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. (default to undefined)
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let limit: number; //Maximum number of messages to return (optional) (default to 50)
 let offset: number; //Number of messages to skip (for pagination) (optional) (default to 0)
@@ -116,7 +116,7 @@ const { status, data } = await apiInstance.getChatMessages(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **chatJid** | [**string**] | Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group) | defaults to undefined|
+| **chatJid** | [**string**] | Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 | **limit** | [**number**] | Maximum number of messages to return | (optional) defaults to 50|
 | **offset** | [**number**] | Number of messages to skip (for pagination) | (optional) defaults to 0|
@@ -152,68 +152,6 @@ const { status, data } = await apiInstance.getChatMessages(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **labelChat**
-> LabelChatResponse labelChat()
-
-Apply or remove a label from a chat conversation
-
-### Example
-
-```typescript
-import {
-    ChatApi,
-    Configuration,
-    LabelChatRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
-
-const configuration = new Configuration();
-const apiInstance = new ChatApi(configuration);
-
-let chatJid: string; //Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group) (default to undefined)
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
-let labelChatRequest: LabelChatRequest; // (optional)
-
-const { status, data } = await apiInstance.labelChat(
-    chatJid,
-    xDeviceId,
-    labelChatRequest
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **labelChatRequest** | **LabelChatRequest**|  | |
-| **chatJid** | [**string**] | Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group) | defaults to undefined|
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
-
-
-### Return type
-
-**LabelChatResponse**
-
-### Authorization
-
-[basicAuth](../README.md#basicAuth)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | OK |  -  |
-|**400** | Bad Request |  -  |
-|**401** | Unauthorized |  -  |
-|**404** | Chat Not Found |  -  |
-|**500** | Internal Server Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **listChats**
 > ChatListResponse listChats()
 
@@ -225,7 +163,7 @@ Retrieve a list of chat conversations with their basic information
 import {
     ChatApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new ChatApi(configuration);
@@ -295,12 +233,12 @@ import {
     ChatApi,
     Configuration,
     PinChatRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new ChatApi(configuration);
 
-let chatJid: string; //Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group) (default to undefined)
+let chatJid: string; //Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. (default to undefined)
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let pinChatRequest: PinChatRequest; // (optional)
 
@@ -316,7 +254,7 @@ const { status, data } = await apiInstance.pinChat(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **pinChatRequest** | **PinChatRequest**|  | |
-| **chatJid** | [**string**] | Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group) | defaults to undefined|
+| **chatJid** | [**string**] | Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
@@ -345,6 +283,67 @@ const { status, data } = await apiInstance.pinChat(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **requestChatHistory**
+> RequestChatHistoryResponse requestChatHistory()
+
+Asks the phone for older messages of a chat on demand (what WhatsApp Web does when you scroll up / \"load older messages\"). The request is anchored at the oldest message currently stored locally for that chat, so the chat must already have at least one stored message. The phone answers asynchronously with a history sync event that gets persisted into chat storage; this endpoint only confirms the request was sent, it does not return the older messages directly.
+
+### Example
+
+```typescript
+import {
+    ChatApi,
+    Configuration,
+    RequestChatHistoryRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new ChatApi(configuration);
+
+let chatJid: string; //Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let requestChatHistoryRequest: RequestChatHistoryRequest; // (optional)
+
+const { status, data } = await apiInstance.requestChatHistory(
+    chatJid,
+    xDeviceId,
+    requestChatHistoryRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **requestChatHistoryRequest** | **RequestChatHistoryRequest**|  | |
+| **chatJid** | [**string**] | Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**RequestChatHistoryResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request (e.g. missing chat_jid, count out of range, or chat has no stored messages to anchor on) |  -  |
+|**401** | Unauthorized |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **setDisappearingTimer**
 > SetDisappearingTimerResponse setDisappearingTimer()
 
@@ -357,12 +356,12 @@ import {
     ChatApi,
     Configuration,
     SetDisappearingTimerRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new ChatApi(configuration);
 
-let chatJid: string; //Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group) (default to undefined)
+let chatJid: string; //Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. (default to undefined)
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
 let setDisappearingTimerRequest: SetDisappearingTimerRequest; // (optional)
 
@@ -378,7 +377,7 @@ const { status, data } = await apiInstance.setDisappearingTimer(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **setDisappearingTimerRequest** | **SetDisappearingTimerRequest**|  | |
-| **chatJid** | [**string**] | Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group) | defaults to undefined|
+| **chatJid** | [**string**] | Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 

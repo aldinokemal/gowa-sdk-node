@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SetGroupLockedRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { SetGroupLockedRequest } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: SetGroupLockedRequest = {
     group_id,

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ManageParticipantRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { ManageParticipantRequest } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: ManageParticipantRequest = {
     group_id,

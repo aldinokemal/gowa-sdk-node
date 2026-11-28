@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { RejectGroupParticipantRequestRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { RejectGroupParticipantRequestRequest } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: RejectGroupParticipantRequestRequest = {
     group_id,

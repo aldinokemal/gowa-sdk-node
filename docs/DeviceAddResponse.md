@@ -8,12 +8,12 @@ Name | Type | Description | Notes
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
 **status** | **number** |  | [optional] [default to undefined]
-**results** | [**DeviceInfo**](DeviceInfo.md) |  | [optional] [default to undefined]
+**results** | [**DeviceAddResponseResults**](DeviceAddResponseResults.md) |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { DeviceAddResponse } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { DeviceAddResponse } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: DeviceAddResponse = {
     code,

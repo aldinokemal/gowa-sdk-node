@@ -11,9 +11,11 @@ All URIs are relative to *http://localhost:3000*
 |[**userCheck**](#usercheck) | **GET** /user/check | Check if user is on WhatsApp|
 |[**userInfo**](#userinfo) | **GET** /user/info | User Info|
 |[**userMyContacts**](#usermycontacts) | **GET** /user/my/contacts | Get list of user contacts|
+|[**userMyContactsDetailed**](#usermycontactsdetailed) | **GET** /user/my/contacts/detailed | Get list of user contacts with every contact name separate|
 |[**userMyGroups**](#usermygroups) | **GET** /user/my/groups | User My List Groups|
 |[**userMyNewsletter**](#usermynewsletter) | **GET** /user/my/newsletters | User My List Groups|
 |[**userMyPrivacy**](#usermyprivacy) | **GET** /user/my/privacy | User My Privacy Setting|
+|[**userSubscribePresence**](#usersubscribepresence) | **POST** /user/presence/subscribe | Subscribe to contact presence|
 
 # **userAvatar**
 > UserAvatarResponse userAvatar()
@@ -25,7 +27,7 @@ All URIs are relative to *http://localhost:3000*
 import {
     UserApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
@@ -72,6 +74,8 @@ const { status, data } = await apiInstance.userAvatar(
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
 |**400** | Bad Request |  -  |
+|**403** | AVATAR_HIDDEN: the contact hides the picture from this account (says nothing about whether one exists) |  -  |
+|**404** | The contact has no profile picture (AVATAR_NOT_SET) or the device is unknown (DEVICE_NOT_FOUND). Check &#x60;code&#x60;, not only the status. |  -  |
 |**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -87,7 +91,7 @@ Retrieve detailed business profile information for a WhatsApp business account
 import {
     UserApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
@@ -142,7 +146,7 @@ const { status, data } = await apiInstance.userBusinessProfile(
 import {
     UserApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
@@ -199,7 +203,7 @@ import {
     UserApi,
     Configuration,
     UserChangePushNameRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
@@ -254,7 +258,7 @@ const { status, data } = await apiInstance.userChangePushName(
 import {
     UserApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
@@ -309,7 +313,7 @@ const { status, data } = await apiInstance.userCheck(
 import {
     UserApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
@@ -364,7 +368,7 @@ const { status, data } = await apiInstance.userInfo(
 import {
     UserApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
@@ -405,6 +409,58 @@ const { status, data } = await apiInstance.userMyContacts(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **userMyContactsDetailed**
+> MyListContactsDetailedResponse userMyContactsDetailed()
+
+Lists the person contacts in the device\'s contact store. Unlike `/user/my/contacts`, which returns one preferred display name, each name (`full_name`, `first_name`, `push_name`, `business_name`) is returned as stored in its own field and omitted when blank. `lid` is set only when the device\'s LID store maps the contact\'s phone-number JID. Groups, broadcast lists and newsletters are excluded. Rows are sorted by `jid`. 
+
+### Example
+
+```typescript
+import {
+    UserApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new UserApi(configuration);
+
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.userMyContactsDetailed(
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**MyListContactsDetailedResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **userMyGroups**
 > UserGroupResponse userMyGroups()
 
@@ -416,7 +472,7 @@ Get all groups that the authenticated user has joined.  ⚠️ **Known Limitatio
 import {
     UserApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
@@ -467,7 +523,7 @@ const { status, data } = await apiInstance.userMyGroups(
 import {
     UserApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
@@ -518,7 +574,7 @@ const { status, data } = await apiInstance.userMyNewsletter(
 import {
     UserApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
@@ -555,6 +611,63 @@ const { status, data } = await apiInstance.userMyPrivacy(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **userSubscribePresence**
+> UserSubscribePresence200Response userSubscribePresence(userSubscribePresenceRequest)
+
+Subscribe the selected logged-in device to an individual contact\'s online/offline updates. Updates arrive through presence webhooks. For continuous tracking, set WHATSAPP_PRESENCE_ON_CONNECT=available and WHATSAPP_PRESENCE_PULSE_ENABLED=false. Keeping the device available suppresses phone push notifications. 
+
+### Example
+
+```typescript
+import {
+    UserApi,
+    Configuration,
+    UserSubscribePresenceRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new UserApi(configuration);
+
+let userSubscribePresenceRequest: UserSubscribePresenceRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.userSubscribePresence(
+    userSubscribePresenceRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **userSubscribePresenceRequest** | **UserSubscribePresenceRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**UserSubscribePresence200Response**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Subscription accepted. This does not guarantee contact presence delivery. |  -  |
+|**400** | Bad Request |  -  |
 |**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ChatListResponseResultsPagination } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { ChatListResponseResultsPagination } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: ChatListResponseResultsPagination = {
     limit,

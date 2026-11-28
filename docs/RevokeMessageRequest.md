@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { RevokeMessageRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { RevokeMessageRequest } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: RevokeMessageRequest = {
     phone,

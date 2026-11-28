@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ErrorInternalServer } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { ErrorInternalServer } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: ErrorInternalServer = {
     code,

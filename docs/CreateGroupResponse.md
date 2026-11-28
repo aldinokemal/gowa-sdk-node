@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CreateGroupResponse } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { CreateGroupResponse } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: CreateGroupResponse = {
     code,

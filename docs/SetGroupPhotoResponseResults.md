@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SetGroupPhotoResponseResults } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { SetGroupPhotoResponseResults } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: SetGroupPhotoResponseResults = {
     picture_id,

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SendPresenceRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { SendPresenceRequest } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: SendPresenceRequest = {
     type,

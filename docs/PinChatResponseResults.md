@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PinChatResponseResults } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { PinChatResponseResults } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: PinChatResponseResults = {
     status,

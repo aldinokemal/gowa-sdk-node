@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { UnfollowNewsletterRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { UnfollowNewsletterRequest } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: UnfollowNewsletterRequest = {
     newsletter_id,

@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { UserPrivacyResponseResults } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { UserPrivacyResponseResults } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: UserPrivacyResponseResults = {
     group_add,

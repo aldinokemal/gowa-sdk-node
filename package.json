@@ -1,18 +1,18 @@
 {
-  "name": "@aldinokemal/sdk-node-whatsapp-web-multidevice",
-  "version": "8.3.0",
-  "description": "OpenAPI client for @aldinokemal/sdk-node-whatsapp-web-multidevice",
+  "name": "@aldinokemal2104/gowa-sdk-node",
+  "version": "9.11.0",
+  "description": "Official TypeScript SDK for GOWA",
   "author": "OpenAPI-Generator Contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/aldinokemal/sdk-node-whatsapp-web-multidevice.git"
+    "url": "https://github.com/aldinokemal/gowa-sdk-node.git"
   },
   "keywords": [
     "axios",
     "typescript",
     "openapi-client",
     "openapi-generator",
-    "@aldinokemal/sdk-node-whatsapp-web-multidevice"
+    "@aldinokemal2104/gowa-sdk-node"
   ],
   "license": "Unlicense",
   "main": "./dist/index.js",
@@ -20,17 +20,24 @@
   "module": "./dist/esm/index.js",
   "sideEffects": false,
   "scripts": {
-    "build": "tsc && tsc -p tsconfig.esm.json",
-    "prepare": "npm run build"
+    "build": "tsc && tsc -p tsconfig.esm.json"
   },
   "dependencies": {
-    "axios": "^1.13.5"
+    "axios": "^1.18.0"
   },
   "devDependencies": {
     "@types/node": "12.11.5 - 12.20.42",
-    "typescript": "^4.0 || ^5.0"
+    "typescript": "6.0.3"
   },
+  "files": [
+    "dist"
+  ],
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "gowaSource": {
+    "tag": "v9.11.0",
+    "commit": "aaab790e16862a163965b9b33330e03aceac5ad5"
   }
 }

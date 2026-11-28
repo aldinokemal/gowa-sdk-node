@@ -1,4 +1,4 @@
-# LabelChatResponse
+# DeviceLoginWithCodeResponse
 
 
 ## Properties
@@ -7,16 +7,18 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
-**results** | [**LabelChatResponseResults**](LabelChatResponseResults.md) |  | [optional] [default to undefined]
+**status** | **number** |  | [optional] [default to undefined]
+**results** | [**DeviceLoginWithCodeResponseResults**](DeviceLoginWithCodeResponseResults.md) |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { LabelChatResponse } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { DeviceLoginWithCodeResponse } from '@aldinokemal2104/gowa-sdk-node';
 
-const instance: LabelChatResponse = {
+const instance: DeviceLoginWithCodeResponse = {
     code,
     message,
+    status,
     results,
 };
 ```

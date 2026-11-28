@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DeviceInfo } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { DeviceInfo } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: DeviceInfo = {
     id,

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NewsletterState } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { NewsletterState } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: NewsletterState = {
     type,

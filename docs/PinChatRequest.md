@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PinChatRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { PinChatRequest } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: PinChatRequest = {
     pinned,

@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NewsletterThreadMetadata } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { NewsletterThreadMetadata } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: NewsletterThreadMetadata = {
     creation_time,

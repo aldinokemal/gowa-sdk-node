@@ -1,0 +1,34 @@
+# AppInfo200ResponseResults
+
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**version** | **string** |  | [optional] [default to undefined]
+**os** | **string** |  | [optional] [default to undefined]
+**base_path** | **string** |  | [optional] [default to undefined]
+**max_file_size** | **number** | Max document upload size in bytes | [optional] [default to undefined]
+**max_video_size** | **number** | Max video upload size in bytes | [optional] [default to undefined]
+**max_image_size** | **number** | Max image upload size in bytes | [optional] [default to undefined]
+**chatwoot_enabled** | **boolean** | Whether Chatwoot integration routes are registered | [optional] [default to undefined]
+**scheduled_sends** | **boolean** | Whether send endpoints accept schedule fields and the /send/schedules routes exist | [optional] [default to undefined]
+
+## Example
+
+```typescript
+import { AppInfo200ResponseResults } from '@aldinokemal2104/gowa-sdk-node';
+
+const instance: AppInfo200ResponseResults = {
+    version,
+    os,
+    base_path,
+    max_file_size,
+    max_video_size,
+    max_image_size,
+    chatwoot_enabled,
+    scheduled_sends,
+};
+```
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

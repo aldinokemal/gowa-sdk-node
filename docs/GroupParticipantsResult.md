@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { GroupParticipantsResult } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { GroupParticipantsResult } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: GroupParticipantsResult = {
     group_id,

@@ -6,22 +6,26 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | **string** |  | [optional] [default to undefined]
-**mime_type** | **string** |  | [optional] [default to undefined]
+**message_id** | **string** |  | [optional] [default to undefined]
+**media_type** | **string** |  | [optional] [default to undefined]
+**filename** | **string** |  | [optional] [default to undefined]
+**file_path** | **string** | Local server file path where the media was saved | [optional] [default to undefined]
+**file_url** | **string** | Public URL for downloading the saved media when it is stored under the served statics directory | [optional] [default to undefined]
 **file_size** | **number** |  | [optional] [default to undefined]
-**file_name** | **string** |  | [optional] [default to undefined]
-**data** | **string** | Base64 encoded media data | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { DownloadMessageMedia200ResponseResults } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { DownloadMessageMedia200ResponseResults } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: DownloadMessageMedia200ResponseResults = {
     status,
-    mime_type,
+    message_id,
+    media_type,
+    filename,
+    file_path,
+    file_url,
     file_size,
-    file_name,
-    data,
 };
 ```
 

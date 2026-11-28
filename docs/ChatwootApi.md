@@ -4,9 +4,217 @@ All URIs are relative to *http://localhost:3000*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**chatwootDeleteDeviceConfig**](#chatwootdeletedeviceconfig) | **DELETE** /devices/{device_id}/chatwoot/config | Delete a device\&#39;s Chatwoot config|
+|[**chatwootDeviceWebhook**](#chatwootdevicewebhook) | **POST** /chatwoot/webhook/{device_id} | Per-device Chatwoot webhook endpoint|
+|[**chatwootGetDeviceConfig**](#chatwootgetdeviceconfig) | **GET** /devices/{device_id}/chatwoot/config | Get a device\&#39;s Chatwoot config|
+|[**chatwootListConfigs**](#chatwootlistconfigs) | **GET** /chatwoot/configs | List per-device Chatwoot configs|
 |[**chatwootSyncHistory**](#chatwootsynchistory) | **POST** /chatwoot/sync | Sync message history to Chatwoot|
 |[**chatwootSyncStatus**](#chatwootsyncstatus) | **GET** /chatwoot/sync/status | Get Chatwoot sync progress|
+|[**chatwootUpsertDeviceConfig**](#chatwootupsertdeviceconfig) | **PUT** /devices/{device_id}/chatwoot/config | Create or update a device\&#39;s Chatwoot config|
 |[**chatwootWebhook**](#chatwootwebhook) | **POST** /chatwoot/webhook | Chatwoot webhook endpoint|
+
+# **chatwootDeleteDeviceConfig**
+> ChatwootDeleteDeviceConfig200Response chatwootDeleteDeviceConfig()
+
+Removes the device\'s Chatwoot routing config along with its stored message links (stale links would otherwise keep answering reverse lookups for the old destination after a rebind). 
+
+### Example
+
+```typescript
+import {
+    ChatwootApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new ChatwootApi(configuration);
+
+let deviceId: string; //Device ID (or WhatsApp JID) whose Chatwoot config is addressed (default to undefined)
+
+const { status, data } = await apiInstance.chatwootDeleteDeviceConfig(
+    deviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **deviceId** | [**string**] | Device ID (or WhatsApp JID) whose Chatwoot config is addressed | defaults to undefined|
+
+
+### Return type
+
+**ChatwootDeleteDeviceConfig200Response**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Config deleted |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **chatwootDeviceWebhook**
+> chatwootDeviceWebhook()
+
+Per-device variant of the Chatwoot webhook: configure each device\'s Chatwoot inbox to POST here (the URL is returned as `webhook_url` by the device config endpoints) so agent replies route deterministically to that device. Route-by-config: in addition to the optional secret, the payload\'s account and inbox must match the device\'s stored config or the request is rejected with 401. Unknown device ids and non-message events are acknowledged with 200 and ignored. The request is authenticated like `/chatwoot/webhook`, with the device config\'s `webhook_secret` when it has one and CHATWOOT_WEBHOOK_SECRET otherwise. 
+
+### Example
+
+```typescript
+import {
+    ChatwootApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new ChatwootApi(configuration);
+
+let deviceId: string; //Device ID (or WhatsApp JID) the webhook is bound to (default to undefined)
+let body: object; // (optional)
+
+const { status, data } = await apiInstance.chatwootDeviceWebhook(
+    deviceId,
+    body
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **body** | **object**|  | |
+| **deviceId** | [**string**] | Device ID (or WhatsApp JID) the webhook is bound to | defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Webhook processed (or acknowledged and ignored) |  -  |
+|**401** | Invalid secret or signature, or payload account/inbox does not match the device\&#39;s config |  -  |
+|**503** | The device\&#39;s config could not be read, so the request could not be authenticated, or an identical signed request is still being handled |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **chatwootGetDeviceConfig**
+> ChatwootGetDeviceConfig200Response chatwootGetDeviceConfig()
+
+Returns the per-device Chatwoot routing config (API token masked).
+
+### Example
+
+```typescript
+import {
+    ChatwootApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new ChatwootApi(configuration);
+
+let deviceId: string; //Device ID (or WhatsApp JID) whose Chatwoot config is addressed (default to undefined)
+
+const { status, data } = await apiInstance.chatwootGetDeviceConfig(
+    deviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **deviceId** | [**string**] | Device ID (or WhatsApp JID) whose Chatwoot config is addressed | defaults to undefined|
+
+
+### Return type
+
+**ChatwootGetDeviceConfig200Response**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Config retrieved |  -  |
+|**404** | Device not found (DEVICE_NOT_FOUND) or no config for this device (CONFIG_NOT_FOUND) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **chatwootListConfigs**
+> ChatwootListConfigs200Response chatwootListConfigs()
+
+Returns every per-device Chatwoot routing config. API tokens are masked.
+
+### Example
+
+```typescript
+import {
+    ChatwootApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new ChatwootApi(configuration);
+
+const { status, data } = await apiInstance.chatwootListConfigs();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**ChatwootListConfigs200Response**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Configs retrieved |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatwootSyncHistory**
 > ChatwootSyncResponse chatwootSyncHistory()
@@ -20,7 +228,7 @@ import {
     ChatwootApi,
     Configuration,
     ChatwootSyncHistoryRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new ChatwootApi(configuration);
@@ -73,7 +281,7 @@ Returns the current sync progress for a device
 import {
     ChatwootApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new ChatwootApi(configuration);
@@ -114,10 +322,68 @@ const { status, data } = await apiInstance.chatwootSyncStatus(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **chatwootUpsertDeviceConfig**
+> ChatwootUpsertDeviceConfig200Response chatwootUpsertDeviceConfig(chatwootUpsertDeviceConfigRequest)
+
+Routes this device\'s messages to its own Chatwoot destination (URL + account + inbox + token) instead of the global CHATWOOT_* env config. The URL is canonicalized and validated (http/https only, no embedded credentials, hosts resolving to private/loopback/link-local/metadata addresses are rejected unless allowlisted via CHATWOOT_ALLOWED_HOSTS). On update, an empty `api_token` — or the masked value echoed back from a GET — keeps the stored token. Changing the routing identity (url/account/inbox) is rejected with 409 once the config has linked conversations; delete and recreate the config to rebind. 
+
+### Example
+
+```typescript
+import {
+    ChatwootApi,
+    Configuration,
+    ChatwootUpsertDeviceConfigRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new ChatwootApi(configuration);
+
+let deviceId: string; //Device ID (or WhatsApp JID) whose Chatwoot config is addressed (default to undefined)
+let chatwootUpsertDeviceConfigRequest: ChatwootUpsertDeviceConfigRequest; //
+
+const { status, data } = await apiInstance.chatwootUpsertDeviceConfig(
+    deviceId,
+    chatwootUpsertDeviceConfigRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **chatwootUpsertDeviceConfigRequest** | **ChatwootUpsertDeviceConfigRequest**|  | |
+| **deviceId** | [**string**] | Device ID (or WhatsApp JID) whose Chatwoot config is addressed | defaults to undefined|
+
+
+### Return type
+
+**ChatwootUpsertDeviceConfig200Response**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Config saved |  -  |
+|**400** | Invalid request (INVALID_REQUEST) or rejected URL (INVALID_CHATWOOT_URL) |  -  |
+|**404** | Device not found |  -  |
+|**409** | Routing identity change rejected while linked conversations exist (CONFIG_HAS_LINKED_CONVERSATIONS) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **chatwootWebhook**
 > chatwootWebhook()
 
-Receives webhook events from Chatwoot and sends messages to WhatsApp. Configure this URL in your Chatwoot inbox webhook settings. 
+Receives webhook events from Chatwoot and sends messages to WhatsApp. Configure this URL in your Chatwoot inbox webhook settings.  When CHATWOOT_WEBHOOK_SECRET is set the request must prove knowledge of it. Recommended: Chatwoot\'s own signature, sent by Chatwoot when the API channel has a webhook secret — `X-Chatwoot-Timestamp` (unix seconds) and `X-Chatwoot-Signature: sha256=<hex HMAC-SHA256 of \"<timestamp>.<raw body>\">`. The timestamp must be within CHATWOOT_WEBHOOK_SIGNATURE_TOLERANCE (5m by default) of the server clock. Also accepted: `X-Hub-Signature-256` (HMAC-SHA256 of the raw body), the secret in `X-Chatwoot-Webhook-Secret` or `X-Gowa-Chatwoot-Secret`, or the `secret` query parameter (discouraged: the secret then appears in URLs and logs).  The secret that applies is the secret of the device the payload is routed to: that device config\'s `webhook_secret` when it has one (the global secret is then not accepted for it), CHATWOOT_WEBHOOK_SECRET otherwise and when no device resolves. A Chatwoot-signed request that was already accepted (answered 2xx) inside the tolerance window is acknowledged with 200 and not acted on again. One that was answered with any other status is not remembered, so sending the identical request again is handled. 
 
 ### Example
 
@@ -125,14 +391,20 @@ Receives webhook events from Chatwoot and sends messages to WhatsApp. Configure 
 import {
     ChatwootApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new ChatwootApi(configuration);
 
+let xChatwootSignature: string; //Chatwoot signature: sha256=<hex HMAC-SHA256 of \"<timestamp>.<raw body>\" keyed with the webhook secret> (optional) (default to undefined)
+let xChatwootTimestamp: string; //Unix time (seconds) the webhook was signed at (optional) (default to undefined)
+let secret: string; //The webhook secret. Discouraged; prefer the signature headers. (optional) (default to undefined)
 let body: object; // (optional)
 
 const { status, data } = await apiInstance.chatwootWebhook(
+    xChatwootSignature,
+    xChatwootTimestamp,
+    secret,
     body
 );
 ```
@@ -142,6 +414,9 @@ const { status, data } = await apiInstance.chatwootWebhook(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **body** | **object**|  | |
+| **xChatwootSignature** | [**string**] | Chatwoot signature: sha256&#x3D;&lt;hex HMAC-SHA256 of \&quot;&lt;timestamp&gt;.&lt;raw body&gt;\&quot; keyed with the webhook secret&gt; | (optional) defaults to undefined|
+| **xChatwootTimestamp** | [**string**] | Unix time (seconds) the webhook was signed at | (optional) defaults to undefined|
+| **secret** | [**string**] | The webhook secret. Discouraged; prefer the signature headers. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -162,7 +437,8 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Webhook processed |  -  |
-|**503** | Device not available |  -  |
+|**401** | Secret or signature missing or invalid for the device the request is routed to, or the signature timestamp is outside the tolerance window |  -  |
+|**503** | Device not available, the routed device\&#39;s config could not be read, or an identical signed request is still being handled |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

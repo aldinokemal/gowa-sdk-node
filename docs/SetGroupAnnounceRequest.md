@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SetGroupAnnounceRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { SetGroupAnnounceRequest } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: SetGroupAnnounceRequest = {
     group_id,

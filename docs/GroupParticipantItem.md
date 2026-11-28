@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **jid** | **string** |  | [optional] [default to undefined]
-**phone_number** | **string** |  | [optional] [default to undefined]
+**phone_number** | **string** | Phone digits of the participant, from the resolved &#x60;@s.whatsapp.net&#x60; JID or the phone number in the group response. Empty when only &#x60;@lid&#x60; is known — the LID user part is not a phone number.  | [optional] [default to undefined]
 **lid** | **string** |  | [optional] [default to undefined]
 **display_name** | **string** |  | [optional] [default to undefined]
 **is_admin** | **boolean** |  | [optional] [default to undefined]
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { GroupParticipantItem } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { GroupParticipantItem } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: GroupParticipantItem = {
     jid,

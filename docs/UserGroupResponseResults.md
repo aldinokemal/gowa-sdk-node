@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**Array&lt;UserGroupResponseResultsDataInner&gt;**](UserGroupResponseResultsDataInner.md) |  | [optional] [default to undefined]
+**data** | [**Array&lt;UserMyGroupItem&gt;**](UserMyGroupItem.md) |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { UserGroupResponseResults } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { UserGroupResponseResults } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: UserGroupResponseResults = {
     data,

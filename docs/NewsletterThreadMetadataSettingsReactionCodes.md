@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NewsletterThreadMetadataSettingsReactionCodes } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { NewsletterThreadMetadataSettingsReactionCodes } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: NewsletterThreadMetadataSettingsReactionCodes = {
     value,

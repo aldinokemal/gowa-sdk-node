@@ -7,12 +7,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
-**results** | [**GroupParticipantRequestListResponseResults**](GroupParticipantRequestListResponseResults.md) |  | [optional] [default to undefined]
+**results** | [**Array&lt;GroupParticipantRequestItem&gt;**](GroupParticipantRequestItem.md) | Pending join requests for the group (not wrapped in &#x60;data&#x60;). | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { GroupParticipantRequestListResponse } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { GroupParticipantRequestListResponse } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: GroupParticipantRequestListResponse = {
     code,

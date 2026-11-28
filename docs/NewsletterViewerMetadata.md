@@ -1,5 +1,6 @@
 # NewsletterViewerMetadata
 
+Null when viewer-specific metadata is unavailable.
 
 ## Properties
 
@@ -11,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NewsletterViewerMetadata } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { NewsletterViewerMetadata } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: NewsletterViewerMetadata = {
     mute,

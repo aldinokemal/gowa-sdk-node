@@ -36,7 +36,7 @@ import {
     GroupApi,
     Configuration,
     ManageParticipantRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -92,7 +92,7 @@ import {
     GroupApi,
     Configuration,
     ApproveGroupParticipantRequestRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -148,7 +148,7 @@ import {
     GroupApi,
     Configuration,
     CreateGroupRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -204,7 +204,7 @@ import {
     GroupApi,
     Configuration,
     ManageParticipantRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -259,7 +259,7 @@ const { status, data } = await apiInstance.demoteParticipantToMember(
 import {
     GroupApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -315,7 +315,7 @@ Retrieve group information without joining the group using its invitation link
 import {
     GroupApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -370,7 +370,7 @@ const { status, data } = await apiInstance.getGroupInfoFromLink(
 import {
     GroupApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -425,7 +425,7 @@ const { status, data } = await apiInstance.getGroupParticipantRequests(
 import {
     GroupApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -480,7 +480,7 @@ const { status, data } = await apiInstance.getGroupParticipants(
 import {
     GroupApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -535,7 +535,7 @@ const { status, data } = await apiInstance.groupInfo(
 import {
     GroupApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -594,7 +594,7 @@ import {
     GroupApi,
     Configuration,
     JoinGroupWithLinkRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -650,7 +650,7 @@ import {
     GroupApi,
     Configuration,
     LeaveGroupRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -706,7 +706,7 @@ import {
     GroupApi,
     Configuration,
     ManageParticipantRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -762,7 +762,7 @@ import {
     GroupApi,
     Configuration,
     RejectGroupParticipantRequestRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -818,7 +818,7 @@ import {
     GroupApi,
     Configuration,
     ManageParticipantRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -875,7 +875,7 @@ import {
     GroupApi,
     Configuration,
     SetGroupAnnounceRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -932,7 +932,7 @@ import {
     GroupApi,
     Configuration,
     SetGroupLockedRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -988,7 +988,7 @@ import {
     GroupApi,
     Configuration,
     SetGroupNameRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -1043,7 +1043,7 @@ const { status, data } = await apiInstance.setGroupName(
 import {
     GroupApi,
     Configuration
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);
@@ -1103,7 +1103,7 @@ import {
     GroupApi,
     Configuration,
     SetGroupTopicRequest
-} from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+} from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new GroupApi(configuration);

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CreateGroupResponseResults } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { CreateGroupResponseResults } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: CreateGroupResponseResults = {
     group_id,

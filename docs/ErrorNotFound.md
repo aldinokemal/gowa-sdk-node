@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ErrorNotFound } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { ErrorNotFound } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: ErrorNotFound = {
     code,

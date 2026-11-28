@@ -1,4 +1,4 @@
-# LabelChatResponseResults
+# RequestChatHistoryResponseResults
 
 
 ## Properties
@@ -6,22 +6,22 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | **string** |  | [optional] [default to undefined]
-**message** | **string** |  | [optional] [default to undefined]
 **chat_jid** | **string** |  | [optional] [default to undefined]
-**label_id** | **string** |  | [optional] [default to undefined]
-**labeled** | **boolean** |  | [optional] [default to undefined]
+**requested_count** | **number** |  | [optional] [default to undefined]
+**anchor_message_id** | **string** |  | [optional] [default to undefined]
+**anchor_timestamp** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { LabelChatResponseResults } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { RequestChatHistoryResponseResults } from '@aldinokemal2104/gowa-sdk-node';
 
-const instance: LabelChatResponseResults = {
+const instance: RequestChatHistoryResponseResults = {
     status,
-    message,
     chat_jid,
-    label_id,
-    labeled,
+    requested_count,
+    anchor_message_id,
+    anchor_timestamp,
 };
 ```
 

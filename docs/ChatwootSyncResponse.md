@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ChatwootSyncResponse } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { ChatwootSyncResponse } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: ChatwootSyncResponse = {
     status,

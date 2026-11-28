@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { BusinessProfileResponseResultsBusinessHoursInner } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { BusinessProfileResponseResultsBusinessHoursInner } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: BusinessProfileResponseResultsBusinessHoursInner = {
     day_of_week,

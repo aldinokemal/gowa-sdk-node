@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CreateGroupRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { CreateGroupRequest } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: CreateGroupRequest = {
     title,

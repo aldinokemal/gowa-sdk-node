@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SetDisappearingTimerResponse } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { SetDisappearingTimerResponse } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: SetDisappearingTimerResponse = {
     status,

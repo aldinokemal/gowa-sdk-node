@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { LoginWithCodeResponseResults } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { LoginWithCodeResponseResults } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: LoginWithCodeResponseResults = {
     pair_code,

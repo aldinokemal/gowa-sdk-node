@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ChatwootSyncStatusResponseResults } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { ChatwootSyncStatusResponseResults } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: ChatwootSyncStatusResponseResults = {
     device_id,

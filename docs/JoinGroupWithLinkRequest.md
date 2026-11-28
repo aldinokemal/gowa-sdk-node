@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { JoinGroupWithLinkRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { JoinGroupWithLinkRequest } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: JoinGroupWithLinkRequest = {
     link,

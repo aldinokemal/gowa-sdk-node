@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ManageParticipantResponseResultsInner } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { ManageParticipantResponseResultsInner } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: ManageParticipantResponseResultsInner = {
     participant,

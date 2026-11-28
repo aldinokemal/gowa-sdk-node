@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ReactMessageRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { ReactMessageRequest } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: ReactMessageRequest = {
     phone,

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ChatListResponseResults } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { ChatListResponseResults } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: ChatListResponseResults = {
     data,

@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { UserInfoResponseResultsDevicesInner } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { UserInfoResponseResultsDevicesInner } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: UserInfoResponseResultsDevicesInner = {
     User,

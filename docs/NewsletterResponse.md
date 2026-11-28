@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NewsletterResponse } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { NewsletterResponse } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: NewsletterResponse = {
     code,

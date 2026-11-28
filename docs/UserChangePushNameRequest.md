@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { UserChangePushNameRequest } from '@aldinokemal/sdk-node-whatsapp-web-multidevice';
+import { UserChangePushNameRequest } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: UserChangePushNameRequest = {
     push_name,
