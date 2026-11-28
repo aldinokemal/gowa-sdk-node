@@ -21,8 +21,6 @@ Basic authentication. See the [REST API contract](https://github.com/aldinokemal
 for device-scoped routes and request fields.
 
 The GitHub Packages SDK remains under `@aldinokemal/sdk-node-whatsapp-web-multidevice`.
-The checked-in client in the repository root is the legacy 8.3.0 source.
-The workflow generates new clients directly from the tagged GOWA API contract.
 Use the new import above when upgrading. Review positional method arguments
 against the generated TypeScript signatures when upgrading from the 8.x SDK.
 
@@ -31,9 +29,15 @@ against the generated TypeScript signatures when upgrading from the 8.x SDK.
 The GOWA release workflow dispatches this repository with a stable GOWA tag and
 its commit SHA. This repository generates the client from that exact tag,
 builds and tests the npm tarball in a clean consumer, publishes it, and verifies
-an anonymous install of the exact version from the public registry.
-An hourly GitHub Actions schedule also checks the latest stable GOWA release
-and skips generation when that release is already published on npm.
+an anonymous install of the exact version from the public registry. After that
+check passes, the workflow commits the generated TypeScript, package metadata,
+and API documentation to `main`. The package manifest records the GOWA release
+tag and source commit. Generated file comments report the OpenAPI specification
+version, which can differ from the GOWA release version.
+
+An hourly GitHub Actions schedule also checks the latest stable GOWA release.
+It skips generation when npm and `main` both have the matching version and
+source commit.
 
 For a manual validation, run **Release SDK** with a stable GOWA tag or leave
 the tag blank for the latest release. Leave
