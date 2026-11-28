@@ -13,6 +13,7 @@ trap 'rm -rf "$scratch"' EXIT
 
 [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
 [[ "$commit" =~ ^[a-f0-9]{40}$ ]]
+version=$(ruby "$root/scripts/openapi-version.rb" "$spec")
 jar=${OPENAPI_GENERATOR_JAR:-"$scratch/openapi-generator.jar"}
 if [[ -z "${OPENAPI_GENERATOR_JAR:-}" ]]; then
   curl --fail --silent --show-error --retry 3 --output "$jar" \
@@ -23,19 +24,19 @@ printf '%s  %s\n' "$generator_sha256" "$jar" | shasum -a 256 -c -
 java -jar "$jar" generate --generator-name typescript-axios --input-spec "$spec" \
   --output "$output" --git-user-id aldinokemal --git-repo-id gowa-sdk-node \
   --type-mappings set=Array \
-  --additional-properties "npmName=@aldinokemal2104/gowa-sdk-node,npmVersion=${tag#v},supportsES6=true,withInterfaces=true"
+  --additional-properties "npmName=@aldinokemal2104/gowa-sdk-node,npmVersion=$version,supportsES6=true,withInterfaces=true"
 
-node --input-type=module - "$output" "$tag" "$commit" <<'JS'
+node --input-type=module - "$output" "$tag" "$commit" "$version" <<'JS'
 import {readFileSync, writeFileSync} from "node:fs";
 import {join} from "node:path";
 
-const [directory, tag, commit] = process.argv.slice(2);
+const [directory, tag, commit, openapiVersion] = process.argv.slice(2);
 const manifestPath = join(directory, "package.json");
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 manifest.description = "Official TypeScript SDK for GOWA";
 manifest.files = ["dist"];
 manifest.publishConfig = {access: "public", registry: "https://registry.npmjs.org"};
-manifest.gowaSource = {tag, commit};
+manifest.gowaSource = {tag, commit, openapiVersion};
 delete manifest.scripts.prepare;
 manifest.devDependencies.typescript = "6.0.3";
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
