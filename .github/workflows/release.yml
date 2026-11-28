@@ -2,13 +2,15 @@ name: Release SDK
 
 on:
   pull_request:
+  schedule:
+    - cron: '17 * * * *'
   repository_dispatch:
     types: [gowa-release]
   workflow_dispatch:
     inputs:
       tag:
-        description: Stable GOWA release tag, such as v9.11.0
-        required: true
+        description: Stable GOWA tag, or leave blank for the latest release
+        required: false
         type: string
       publish:
         description: Publish to npm
@@ -26,6 +28,7 @@ jobs:
     outputs:
       version: ${{ steps.source.outputs.version }}
       sha: ${{ steps.commit.outputs.sha }}
+      already_published: ${{ steps.registry.outputs.already_published }}
     steps:
       - name: Validate the published GOWA release
         id: source
@@ -33,9 +36,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.client_payload.tag || inputs.tag }}
           EXPECTED_SHA: ${{ github.event.client_payload.sha }}
-          PUBLISH: ${{ github.event_name == 'repository_dispatch' || inputs.publish }}
+          PUBLISH: ${{ github.event_name == 'repository_dispatch' || github.event_name == 'schedule' || inputs.publish }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == pull_request || "$GITHUB_EVENT_NAME" == schedule ||
+                ( "$GITHUB_EVENT_NAME" == workflow_dispatch && -z "$TAG" ) ]]; then
             TAG=$(gh release view --repo aldinokemal/go-whatsapp-web-multidevice --json tagName --jq .tagName)
           fi
           if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
@@ -64,6 +68,8 @@ jobs:
           ref: refs/tags/${{ steps.source.outputs.tag }}
           path: upstream
           persist-credentials: false
+          sparse-checkout: docs/openapi.yaml
+          sparse-checkout-cone-mode: false
 
       - name: Check the exact upstream commit
         id: commit
@@ -77,16 +83,40 @@ jobs:
           fi
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
+      - name: Check whether the latest stable release is already on npm
+        if: github.event_name == 'schedule'
+        id: registry
+        env:
+          VERSION: ${{ steps.source.outputs.version }}
+          SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          metadata="$RUNNER_TEMP/npm-version.json"
+          http_code=$(curl --silent --show-error --retry 3 --output "$metadata" --write-out '%{http_code}' \
+            "https://registry.npmjs.org/@aldinokemal2104%2Fgowa-sdk-node/$VERSION")
+          case "$http_code" in
+            200)
+              jq -e --arg version "$VERSION" --arg sha "$SHA" \
+                '.version == $version and .gowaSource.commit == $sha' "$metadata" >/dev/null
+              echo "already_published=true" >> "$GITHUB_OUTPUT"
+              echo "GOWA $VERSION is already available on npm."
+              ;;
+            404) ;;
+            *) echo "::error::npm version lookup failed: HTTP $http_code"; exit 1 ;;
+          esac
+
       - uses: actions/setup-java@v6
+        if: steps.registry.outputs.already_published != 'true'
         with:
           distribution: temurin
           java-version: '17'
       - uses: actions/setup-node@v7
+        if: steps.registry.outputs.already_published != 'true'
         with:
           node-version: '24'
           package-manager-cache: false
 
       - name: Generate, build and pack
+        if: steps.registry.outputs.already_published != 'true'
         env:
           TAG: ${{ steps.source.outputs.tag }}
           SHA: ${{ steps.commit.outputs.sha }}
@@ -100,9 +130,11 @@ jobs:
           mv "$RUNNER_TEMP"/aldinokemal2104-gowa-sdk-node-*.tgz "$RUNNER_TEMP/gowa-sdk-node.tgz"
 
       - name: Check a fresh Node and TypeScript consumer
+        if: steps.registry.outputs.already_published != 'true'
         run: scripts/smoke-package.sh "$RUNNER_TEMP/gowa-sdk-node.tgz"
 
       - uses: actions/upload-artifact@v7
+        if: steps.registry.outputs.already_published != 'true'
         with:
           name: npm-tarball
           path: ${{ runner.temp }}/gowa-sdk-node.tgz
@@ -110,7 +142,7 @@ jobs:
 
   publish:
     needs: build
-    if: github.ref_name == 'main' && (github.event_name == 'repository_dispatch' || inputs.publish)
+    if: needs.build.outputs.already_published != 'true' && github.ref_name == 'main' && (github.event_name == 'repository_dispatch' || github.event_name == 'schedule' || inputs.publish)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -132,7 +164,6 @@ jobs:
 
       - name: Publish the verified tarball
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_BOOTSTRAP_TOKEN }}
           VERSION: ${{ needs.build.outputs.version }}
           SHA: ${{ needs.build.outputs.sha }}
         run: |
@@ -143,6 +174,23 @@ jobs:
               exit 1
             fi
             echo "The requested GOWA commit is already published."
+            node --input-type=module <<'JS'
+            const identityUrl = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+            identityUrl.searchParams.set("audience", "npm:registry.npmjs.org");
+            const identity = await fetch(identityUrl, {
+              headers: { authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` },
+            });
+            if (!identity.ok) throw new Error(`GitHub OIDC request failed: HTTP ${identity.status}`);
+            const { value } = await identity.json();
+            const exchange = await fetch(
+              "https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/@aldinokemal2104%2Fgowa-sdk-node",
+              { method: "POST", headers: { authorization: `Bearer ${value}` } },
+            );
+            if (exchange.status !== 201 || !(await exchange.json()).token) {
+              throw new Error(`npm Trusted Publishing exchange failed: HTTP ${exchange.status}`);
+            }
+            console.log("npm accepted the GitHub Actions OIDC identity for gowa-sdk-node.");
+            JS
           elif grep -q 'E404' "$error_file"; then
             npm publish ./gowa-sdk-node.tgz --access public
           else
