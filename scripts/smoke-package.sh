@@ -18,6 +18,6 @@ cp "$root/scripts/smoke-package.cts" .
 ./node_modules/.bin/tsc --ignoreConfig --strict --module NodeNext --lib ES2022,DOM smoke-package.cts
 node smoke-package.cjs
 node --input-type=module -e '
-  import {AppApi, Configuration} from "@aldinokemal/gowa-sdk-node";
+  import {AppApi, Configuration} from "@aldinokemal2104/gowa-sdk-node";
   if (!(new AppApi(new Configuration()) instanceof AppApi)) process.exit(1);
 '

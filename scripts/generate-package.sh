@@ -23,7 +23,7 @@ printf '%s  %s\n' "$generator_sha256" "$jar" | shasum -a 256 -c -
 java -jar "$jar" generate --generator-name typescript-axios --input-spec "$spec" \
   --output "$output" --git-user-id aldinokemal --git-repo-id gowa-sdk-node \
   --type-mappings set=Array \
-  --additional-properties "npmName=@aldinokemal/gowa-sdk-node,npmVersion=${tag#v},supportsES6=true,withInterfaces=true"
+  --additional-properties "npmName=@aldinokemal2104/gowa-sdk-node,npmVersion=${tag#v},supportsES6=true,withInterfaces=true"
 
 node --input-type=module - "$output" "$tag" "$commit" <<'JS'
 import {readFileSync, writeFileSync} from "node:fs";

@@ -3,14 +3,14 @@
 The official TypeScript and JavaScript client for the GOWA REST API.
 
 ```sh
-npm install @aldinokemal/gowa-sdk-node
+npm install @aldinokemal2104/gowa-sdk-node
 ```
 
 Each SDK version targets the GOWA server release with the same version.
-For GOWA v9.11.0, install `@aldinokemal/gowa-sdk-node@9.11.0`.
+For GOWA v9.11.0, install `@aldinokemal2104/gowa-sdk-node@9.11.0`.
 
 ```ts
-import { AppApi, Configuration } from "@aldinokemal/gowa-sdk-node";
+import { AppApi, Configuration } from "@aldinokemal2104/gowa-sdk-node";
 
 const app = new AppApi(new Configuration({ basePath: "http://localhost:3000" }));
 const { data } = await app.appStatus("your-device-id");
@@ -37,9 +37,11 @@ For a manual validation, run **Release SDK** with a stable GOWA tag and leave
 **Publish to npm** unchecked. To publish or retry, run it on `main` with that
 option checked.
 
-The first workflow publish requires an npm maintainer who controls the
-`@aldinokemal` scope to set the temporary `NPM_BOOTSTRAP_TOKEN` Actions secret.
-Use a short-lived granular token with package write and bypass 2FA for this CI
-publish. After the package exists, configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
-for owner `aldinokemal`, repository `gowa-sdk-node`, and workflow `release.yml`.
-Remove and revoke the bootstrap token once OIDC is configured.
+For the first npm release, an npm maintainer can publish the tested
+`npm-tarball` Actions artifact with `npm publish ./gowa-sdk-node.tgz --access public`
+and complete npm's 2FA prompt. Then configure
+[npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) on
+`@aldinokemal2104/gowa-sdk-node` for GitHub owner `aldinokemal`, repository
+`gowa-sdk-node`, and workflow `release.yml`. Subsequent runs use OIDC.
+The workflow also accepts a temporary `NPM_BOOTSTRAP_TOKEN` for the first publish
+if your npm publishing policy permits it.

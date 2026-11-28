@@ -3,7 +3,7 @@ import {
   CallApi,
   Configuration,
   SendApiAxiosParamCreator,
-} from "@aldinokemal/gowa-sdk-node";
+} from "@aldinokemal2104/gowa-sdk-node";
 
 async function main() {
   const config = new Configuration({basePath: "http://localhost:3000"});
