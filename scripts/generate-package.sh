@@ -40,6 +40,11 @@ delete manifest.scripts.prepare;
 manifest.devDependencies.typescript = "6.0.3";
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 
+const tsconfigPath = join(directory, "tsconfig.json");
+const tsconfig = JSON.parse(readFileSync(tsconfigPath, "utf8"));
+tsconfig.include = ["*.ts"];
+writeFileSync(tsconfigPath, JSON.stringify(tsconfig, null, 2) + "\n");
+
 const apiPath = join(directory, "api.ts");
 const api = readFileSync(apiPath, "utf8");
 // The server's multipart binder expects separate entries for array fields.

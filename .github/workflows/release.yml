@@ -97,8 +97,11 @@ jobs:
             200)
               jq -e --arg version "$VERSION" --arg sha "$SHA" \
                 '.version == $version and .gowaSource.commit == $sha' "$metadata" >/dev/null
-              echo "already_published=true" >> "$GITHUB_OUTPUT"
-              echo "GOWA $VERSION is already available on npm."
+              if jq -e --arg version "$VERSION" --arg sha "$SHA" \
+                '.version == $version and .gowaSource.commit == $sha' package.json >/dev/null; then
+                echo "already_published=true" >> "$GITHUB_OUTPUT"
+                echo "GOWA $VERSION is already available on npm and tracked on main."
+              fi
               ;;
             404) ;;
             *) echo "::error::npm version lookup failed: HTTP $http_code"; exit 1 ;;
@@ -128,6 +131,8 @@ jobs:
           npm run build
           npm pack --pack-destination "$RUNNER_TEMP"
           mv "$RUNNER_TEMP"/aldinokemal2104-gowa-sdk-node-*.tgz "$RUNNER_TEMP/gowa-sdk-node.tgz"
+          tar -czf "$RUNNER_TEMP/sdk-source.tgz" api.ts base.ts common.ts configuration.ts \
+            index.ts package.json tsconfig.esm.json tsconfig.json docs
 
       - name: Check a fresh Node and TypeScript consumer
         if: steps.registry.outputs.already_published != 'true'
@@ -138,6 +143,13 @@ jobs:
         with:
           name: npm-tarball
           path: ${{ runner.temp }}/gowa-sdk-node.tgz
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        if: steps.registry.outputs.already_published != 'true' && github.ref_name == 'main' && (github.event_name == 'repository_dispatch' || github.event_name == 'schedule' || inputs.publish)
+        with:
+          name: sdk-source
+          path: ${{ runner.temp }}/sdk-source.tgz
           if-no-files-found: error
 
   publish:
@@ -214,3 +226,43 @@ jobs:
         env:
           VERSION: ${{ needs.build.outputs.version }}
         run: scripts/smoke-package.sh "@aldinokemal2104/gowa-sdk-node@$VERSION"
+
+  sync-source:
+    needs: [build, verify-public]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: sync-sdk-source
+      queue: max
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@v8
+        with:
+          name: sdk-source
+          path: ${{ runner.temp }}/release
+      - name: Commit the verified SDK source to main
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          SHA: ${{ needs.build.outputs.sha }}
+        run: |
+          generated="$RUNNER_TEMP/generated"
+          mkdir "$generated"
+          tar -xzf "$RUNNER_TEMP/release/sdk-source.tgz" -C "$generated"
+          jq -e --arg version "$VERSION" --arg sha "$SHA" \
+            '.version == $version and .gowaSource.tag == ("v" + $version) and .gowaSource.commit == $sha' \
+            "$generated/package.json" >/dev/null
+          scripts/sync-generated.sh "$generated"
+          git add -A -- api.ts base.ts common.ts configuration.ts index.ts package.json \
+            tsconfig.esm.json tsconfig.json docs
+          if git diff --cached --quiet; then
+            echo "No SDK source changes to commit."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Update generated SDK for GOWA v$VERSION"
+          git push origin HEAD:refs/heads/main
