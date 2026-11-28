@@ -214,3 +214,27 @@ jobs:
         env:
           VERSION: ${{ needs.build.outputs.version }}
         run: scripts/smoke-package.sh "@aldinokemal2104/gowa-sdk-node@$VERSION"
+
+  activate-oidc:
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'feat/npm-oidc-activation' && inputs.tag == 'v9.11.0'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm-tarball
+      - name: Publish the one-time OIDC activation prerelease
+        run: |
+          tar -xzf gowa-sdk-node.tgz -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/package"
+          node --input-type=commonjs -e 'const fs=require("node:fs"); const p=require("./package.json"); if(p.name!=="@aldinokemal2104/gowa-sdk-node" || p.version!=="9.11.0" || p.gowaSource.commit!=="aaab790e16862a163965b9b33330e03aceac5ad5") throw Error("Unexpected source package"); p.version="9.11.0-oidc.0"; fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")'
+          npm publish --access public --tag oidc-test --ignore-scripts
