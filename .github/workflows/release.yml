@@ -26,9 +26,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
-      version: ${{ steps.source.outputs.version }}
+      version: ${{ steps.openapi.outputs.version }}
       sha: ${{ steps.commit.outputs.sha }}
-      already_published: ${{ steps.registry.outputs.already_published }}
+      skip_release: ${{ steps.openapi.outputs.skip_release }}
     steps:
       - name: Validate the published GOWA release
         id: source
@@ -57,7 +57,6 @@ jobs:
           gh release view "$TAG" --repo aldinokemal/go-whatsapp-web-multidevice --json tagName,isDraft,isPrerelease |
             jq -e --arg tag "$TAG" '.tagName == $tag and (.isDraft or .isPrerelease | not)'
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v7
         with:
@@ -83,43 +82,32 @@ jobs:
           fi
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
-      - name: Check whether the latest stable release is already on npm
-        if: github.event_name == 'schedule'
-        id: registry
+      - name: Resolve the OpenAPI version
+        id: openapi
         env:
-          VERSION: ${{ steps.source.outputs.version }}
-          SHA: ${{ steps.commit.outputs.sha }}
+          PUBLISH: ${{ github.event_name == 'repository_dispatch' || github.event_name == 'schedule' || inputs.publish }}
         run: |
-          metadata="$RUNNER_TEMP/npm-version.json"
-          http_code=$(curl --silent --show-error --retry 3 --output "$metadata" --write-out '%{http_code}' \
-            "https://registry.npmjs.org/@aldinokemal2104%2Fgowa-sdk-node/$VERSION")
-          case "$http_code" in
-            200)
-              jq -e --arg version "$VERSION" --arg sha "$SHA" \
-                '.version == $version and .gowaSource.commit == $sha' "$metadata" >/dev/null
-              if jq -e --arg version "$VERSION" --arg sha "$SHA" \
-                '.version == $version and .gowaSource.commit == $sha' package.json >/dev/null; then
-                echo "already_published=true" >> "$GITHUB_OUTPUT"
-                echo "GOWA $VERSION is already available on npm and tracked on main."
-              fi
-              ;;
-            404) ;;
-            *) echo "::error::npm version lookup failed: HTTP $http_code"; exit 1 ;;
-          esac
+          version=$(ruby scripts/openapi-version.rb upstream/docs/openapi.yaml)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          current=$(jq -er '.gowaSource.openapiVersion // .version' package.json)
+          if [[ "$PUBLISH" == true && "$(printf '%s\n' "$current" "$version" | sort -V | tail -n1)" == "$current" ]]; then
+            echo "skip_release=true" >> "$GITHUB_OUTPUT"
+            echo "OpenAPI $version is already covered by SDK source at OpenAPI $current."
+          fi
 
       - uses: actions/setup-java@v6
-        if: steps.registry.outputs.already_published != 'true'
+        if: steps.openapi.outputs.skip_release != 'true'
         with:
           distribution: temurin
           java-version: '17'
       - uses: actions/setup-node@v7
-        if: steps.registry.outputs.already_published != 'true'
+        if: steps.openapi.outputs.skip_release != 'true'
         with:
           node-version: '24'
           package-manager-cache: false
 
       - name: Generate, build and pack
-        if: steps.registry.outputs.already_published != 'true'
+        if: steps.openapi.outputs.skip_release != 'true'
         env:
           TAG: ${{ steps.source.outputs.tag }}
           SHA: ${{ steps.commit.outputs.sha }}
@@ -135,26 +123,28 @@ jobs:
             index.ts package.json tsconfig.esm.json tsconfig.json docs
 
       - name: Check a fresh Node and TypeScript consumer
-        if: steps.registry.outputs.already_published != 'true'
+        if: steps.openapi.outputs.skip_release != 'true'
         run: scripts/smoke-package.sh "$RUNNER_TEMP/gowa-sdk-node.tgz"
 
       - uses: actions/upload-artifact@v7
-        if: steps.registry.outputs.already_published != 'true'
+        if: steps.openapi.outputs.skip_release != 'true'
         with:
           name: npm-tarball
           path: ${{ runner.temp }}/gowa-sdk-node.tgz
           if-no-files-found: error
 
       - uses: actions/upload-artifact@v7
-        if: steps.registry.outputs.already_published != 'true' && github.ref_name == 'main' && (github.event_name == 'repository_dispatch' || github.event_name == 'schedule' || inputs.publish)
+        if: steps.openapi.outputs.skip_release != 'true' && github.ref_name == 'main' && (github.event_name == 'repository_dispatch' || github.event_name == 'schedule' || inputs.publish)
         with:
           name: sdk-source
           path: ${{ runner.temp }}/sdk-source.tgz
           if-no-files-found: error
 
   publish:
+    outputs:
+      sync_source: ${{ steps.npm.outputs.sync_source }}
     needs: build
-    if: needs.build.outputs.already_published != 'true' && github.ref_name == 'main' && (github.event_name == 'repository_dispatch' || github.event_name == 'schedule' || inputs.publish)
+    if: needs.build.outputs.skip_release != 'true' && github.ref_name == 'main' && (github.event_name == 'repository_dispatch' || github.event_name == 'schedule' || inputs.publish)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -175,15 +165,21 @@ jobs:
           name: npm-tarball
 
       - name: Publish the verified tarball
+        id: npm
         env:
           VERSION: ${{ needs.build.outputs.version }}
           SHA: ${{ needs.build.outputs.sha }}
         run: |
+          package=@aldinokemal2104/gowa-sdk-node
           error_file="$RUNNER_TEMP/npm-view-error"
-          if published_commit=$(npm view "@aldinokemal2104/gowa-sdk-node@$VERSION" gowaSource.commit 2>"$error_file"); then
-            if [[ "$published_commit" != "$SHA" ]]; then
-              echo "::error::That npm version exists with different GOWA source metadata"
+          if metadata=$(npm view "$package@$VERSION" version gowaSource --json 2>"$error_file"); then
+            if ! jq -e --arg version "$VERSION" '.version == $version and .gowaSource.openapiVersion == $version' <<< "$metadata" >/dev/null; then
+              echo "::error::npm version $VERSION is occupied by a package from the previous versioning policy."
               exit 1
+            fi
+            if ! jq -e --arg sha "$SHA" '.gowaSource.commit == $sha' <<< "$metadata" >/dev/null; then
+              echo "OpenAPI $VERSION was already published from a different GOWA tag. To recover a failed source sync, retry that tag."
+              exit 0
             fi
             echo "The requested GOWA commit is already published."
             node --input-type=module <<'JS'
@@ -204,14 +200,27 @@ jobs:
             console.log("npm accepted the GitHub Actions OIDC identity for gowa-sdk-node.");
           JS
           elif grep -q 'E404' "$error_file"; then
-            npm publish ./gowa-sdk-node.tgz --access public
+            tags=$(npm view "$package" dist-tags --json)
+            latest=$(jq -er .latest <<< "$tags")
+            dist_tag=latest
+            if [[ "$(printf '%s\n' "$VERSION" "$latest" | sort -V | tail -n1)" == "$latest" ]]; then
+              dist_tag=openapi
+              openapi=$(jq -r '.openapi // ""' <<< "$tags")
+              if [[ -n "$openapi" && "$(printf '%s\n' "$VERSION" "$openapi" | sort -V | tail -n1)" == "$openapi" ]]; then
+                echo "OpenAPI $openapi is already available, so skipping older version $VERSION."
+                exit 0
+              fi
+            fi
+            npm publish ./gowa-sdk-node.tgz --access public --tag "$dist_tag"
           else
             cat "$error_file" >&2
             exit 1
           fi
+          echo "sync_source=true" >> "$GITHUB_OUTPUT"
 
   verify-public:
     needs: [build, publish]
+    if: needs.publish.outputs.sync_source == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -253,7 +262,7 @@ jobs:
           mkdir "$generated"
           tar -xzf "$RUNNER_TEMP/release/sdk-source.tgz" -C "$generated"
           jq -e --arg version "$VERSION" --arg sha "$SHA" \
-            '.version == $version and .gowaSource.tag == ("v" + $version) and .gowaSource.commit == $sha' \
+            '.version == $version and .gowaSource.openapiVersion == $version and .gowaSource.commit == $sha' \
             "$generated/package.json" >/dev/null
           scripts/sync-generated.sh "$generated"
           git add -A -- api.ts base.ts common.ts configuration.ts index.ts package.json \
@@ -264,5 +273,5 @@ jobs:
           fi
           git -c user.name='github-actions[bot]' \
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m "Update generated SDK for GOWA v$VERSION"
+            commit -m "Update generated SDK for OpenAPI $VERSION"
           git push origin HEAD:refs/heads/main

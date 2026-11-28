@@ -38,6 +38,7 @@
   },
   "gowaSource": {
     "tag": "v9.11.0",
-    "commit": "aaab790e16862a163965b9b33330e03aceac5ad5"
+    "commit": "aaab790e16862a163965b9b33330e03aceac5ad5",
+    "openapiVersion": "9.7.0"
   }
 }

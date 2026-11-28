@@ -6,8 +6,12 @@ The official TypeScript and JavaScript client for the GOWA REST API.
 npm install @aldinokemal2104/gowa-sdk-node
 ```
 
-Each SDK version targets the GOWA server release with the same version.
-For GOWA v9.11.0, install `@aldinokemal2104/gowa-sdk-node@9.11.0`.
+New SDK releases use the OpenAPI document's `info.version` as the npm version.
+The legacy npm package `9.11.0` contains OpenAPI `9.7.0` from GOWA `v9.11.0`.
+During the transition, install a new OpenAPI version below npm's `latest` by
+its exact version or with `npm install @aldinokemal2104/gowa-sdk-node@openapi`
+once that dist-tag exists. An OpenAPI version that collides with an immutable
+package from the old versioning policy must advance to an unused version.
 
 ```ts
 import { AppApi, Configuration } from "@aldinokemal2104/gowa-sdk-node";
@@ -35,9 +39,10 @@ and API documentation to `main`. The package manifest records the GOWA release
 tag and source commit. Generated file comments report the OpenAPI specification
 version, which can differ from the GOWA release version.
 
-An hourly GitHub Actions schedule also checks the latest stable GOWA release.
-It skips generation when npm and `main` both have the matching version and
-source commit.
+Automatic releases skip generation, publishing and source commits when the
+OpenAPI version is already represented by the SDK on `main`. Bump
+`info.version` in the GOWA OpenAPI file when an API change needs a new SDK.
+An hourly workflow also checks the latest stable GOWA release.
 
 For a manual validation, run **Release SDK** with a stable GOWA tag or leave
 the tag blank for the latest release. Leave
@@ -47,7 +52,6 @@ option checked.
 The workflow uses [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)
 for `@aldinokemal2104/gowa-sdk-node`, bound to GitHub owner `aldinokemal`,
 repository `gowa-sdk-node`, and workflow `release.yml`. New versions publish
-using GitHub Actions OIDC. To test authorization without publishing a new
-version, run **Release SDK** on `main` for an already-published GOWA tag with
-**Publish to npm** enabled. The workflow checks the OIDC exchange and installs
-the existing version from npm in a fresh project.
+using GitHub Actions OIDC. If a package version already exists from the same
+GOWA tag and the source sync needs recovery, rerun that tag with publishing
+enabled to verify the existing npm version and retry the sync.
