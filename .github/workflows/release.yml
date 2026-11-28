@@ -1,0 +1,168 @@
+name: Release SDK
+
+on:
+  pull_request:
+  repository_dispatch:
+    types: [gowa-release]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Stable GOWA release tag, such as v9.11.0
+        required: true
+        type: string
+      publish:
+        description: Publish to npm
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'aldinokemal/gowa-sdk-node'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.source.outputs.version }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - name: Validate the published GOWA release
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.client_payload.tag || inputs.tag }}
+          EXPECTED_SHA: ${{ github.event.client_payload.sha }}
+          PUBLISH: ${{ github.event_name == 'repository_dispatch' || inputs.publish }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            TAG=$(gh release view --repo aldinokemal/go-whatsapp-web-multidevice --json tagName --jq .tagName)
+          fi
+          if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Expected a stable semver tag such as v9.11.0"
+            exit 1
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == repository_dispatch && ! "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ ]]; then
+            echo "::error::Expected the upstream commit SHA"
+            exit 1
+          fi
+          if [[ "$PUBLISH" == true && "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "::error::Publish from the main branch"
+            exit 1
+          fi
+          gh release view "$TAG" --repo aldinokemal/go-whatsapp-web-multidevice --json tagName,isDraft,isPrerelease |
+            jq -e --arg tag "$TAG" '.tagName == $tag and (.isDraft or .isPrerelease | not)'
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: aldinokemal/go-whatsapp-web-multidevice
+          ref: refs/tags/${{ steps.source.outputs.tag }}
+          path: upstream
+          persist-credentials: false
+
+      - name: Check the exact upstream commit
+        id: commit
+        env:
+          EXPECTED_SHA: ${{ github.event.client_payload.sha }}
+        run: |
+          sha=$(git -C upstream rev-parse HEAD)
+          if [[ -n "$EXPECTED_SHA" && "$sha" != "$EXPECTED_SHA" ]]; then
+            echo "::error::GOWA release tag points to a different commit"
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Generate, build and pack
+        env:
+          TAG: ${{ steps.source.outputs.tag }}
+          SHA: ${{ steps.commit.outputs.sha }}
+          OUTPUT: ${{ runner.temp }}/sdk
+        run: |
+          scripts/generate-package.sh upstream/docs/openapi.yaml "$TAG" "$SHA" "$OUTPUT"
+          npm --prefix "$OUTPUT" install --no-audit --no-fund
+          cd "$OUTPUT"
+          npm run build
+          npm pack --pack-destination "$RUNNER_TEMP"
+          mv "$RUNNER_TEMP"/aldinokemal-gowa-sdk-node-*.tgz "$RUNNER_TEMP/gowa-sdk-node.tgz"
+
+      - name: Check a fresh Node and TypeScript consumer
+        run: scripts/smoke-package.sh "$RUNNER_TEMP/gowa-sdk-node.tgz"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-tarball
+          path: ${{ runner.temp }}/gowa-sdk-node.tgz
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.ref_name == 'main' && (github.event_name == 'repository_dispatch' || inputs.publish)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: npm-publish
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm-tarball
+
+      - name: Publish the verified tarball
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_BOOTSTRAP_TOKEN }}
+          VERSION: ${{ needs.build.outputs.version }}
+          SHA: ${{ needs.build.outputs.sha }}
+        run: |
+          error_file="$RUNNER_TEMP/npm-view-error"
+          if published_commit=$(npm view "@aldinokemal/gowa-sdk-node@$VERSION" gowaSource.commit 2>"$error_file"); then
+            if [[ "$published_commit" != "$SHA" ]]; then
+              echo "::error::That npm version exists with different GOWA source metadata"
+              exit 1
+            fi
+            echo "The requested GOWA commit is already published."
+          elif grep -q 'E404' "$error_file"; then
+            npm publish ./gowa-sdk-node.tgz --access public
+          else
+            cat "$error_file" >&2
+            exit 1
+          fi
+
+  verify-public:
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify anonymous install and TypeScript import
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: scripts/smoke-package.sh "@aldinokemal/gowa-sdk-node@$VERSION"
