@@ -97,7 +97,7 @@ jobs:
           cd "$OUTPUT"
           npm run build
           npm pack --pack-destination "$RUNNER_TEMP"
-          mv "$RUNNER_TEMP"/aldinokemal-gowa-sdk-node-*.tgz "$RUNNER_TEMP/gowa-sdk-node.tgz"
+          mv "$RUNNER_TEMP"/aldinokemal2104-gowa-sdk-node-*.tgz "$RUNNER_TEMP/gowa-sdk-node.tgz"
 
       - name: Check a fresh Node and TypeScript consumer
         run: scripts/smoke-package.sh "$RUNNER_TEMP/gowa-sdk-node.tgz"
@@ -137,7 +137,7 @@ jobs:
           SHA: ${{ needs.build.outputs.sha }}
         run: |
           error_file="$RUNNER_TEMP/npm-view-error"
-          if published_commit=$(npm view "@aldinokemal/gowa-sdk-node@$VERSION" gowaSource.commit 2>"$error_file"); then
+          if published_commit=$(npm view "@aldinokemal2104/gowa-sdk-node@$VERSION" gowaSource.commit 2>"$error_file"); then
             if [[ "$published_commit" != "$SHA" ]]; then
               echo "::error::That npm version exists with different GOWA source metadata"
               exit 1
@@ -165,4 +165,4 @@ jobs:
       - name: Verify anonymous install and TypeScript import
         env:
           VERSION: ${{ needs.build.outputs.version }}
-        run: scripts/smoke-package.sh "@aldinokemal/gowa-sdk-node@$VERSION"
+        run: scripts/smoke-package.sh "@aldinokemal2104/gowa-sdk-node@$VERSION"
