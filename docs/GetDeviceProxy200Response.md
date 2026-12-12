@@ -1,4 +1,4 @@
-# DeviceResponse
+# GetDeviceProxy200Response
 
 
 ## Properties
@@ -7,14 +7,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
-**results** | [**Array&lt;DeviceResponseResultsInner&gt;**](DeviceResponseResultsInner.md) |  | [optional] [default to undefined]
+**results** | [**DeviceProxySettings**](DeviceProxySettings.md) |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { DeviceResponse } from '@aldinokemal2104/gowa-sdk-node';
+import { GetDeviceProxy200Response } from '@aldinokemal2104/gowa-sdk-node';
 
-const instance: DeviceResponse = {
+const instance: GetDeviceProxy200Response = {
     code,
     message,
     results,

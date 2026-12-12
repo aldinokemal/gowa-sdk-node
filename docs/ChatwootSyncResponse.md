@@ -5,7 +5,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **number** |  | [optional] [default to undefined]
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
 **results** | [**ChatwootSyncResponseResults**](ChatwootSyncResponseResults.md) |  | [optional] [default to undefined]
@@ -16,7 +15,6 @@ Name | Type | Description | Notes
 import { ChatwootSyncResponse } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: ChatwootSyncResponse = {
-    status,
     code,
     message,
     results,

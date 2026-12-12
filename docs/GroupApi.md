@@ -8,10 +8,10 @@ All URIs are relative to *http://localhost:3000*
 |[**approveGroupParticipantRequest**](#approvegroupparticipantrequest) | **POST** /group/participant-requests/approve | Approve participant request to join group|
 |[**createGroup**](#creategroup) | **POST** /group | Create group and add participant|
 |[**demoteParticipantToMember**](#demoteparticipanttomember) | **POST** /group/participants/demote | Demote participants to member|
-|[**exportGroupParticipants**](#exportgroupparticipants) | **GET** /group/participants/export | Export group participants as CSV|
+|[**exportGroupParticipants**](#exportgroupparticipants) | **GET** /group/participants/export | Export all group participants as CSV|
 |[**getGroupInfoFromLink**](#getgroupinfofromlink) | **GET** /group/info-from-link | Get group information from invitation link|
-|[**getGroupParticipantRequests**](#getgroupparticipantrequests) | **GET** /group/participant-requests | Get list of participant requests to join group|
-|[**getGroupParticipants**](#getgroupparticipants) | **GET** /group/participants | Get list of participants in a group|
+|[**getGroupParticipantRequests**](#getgroupparticipantrequests) | **GET** /group/participant-requests | List pending requests to join a group|
+|[**getGroupParticipants**](#getgroupparticipants) | **GET** /group/participants | List group participants|
 |[**groupInfo**](#groupinfo) | **GET** /group/info | Group Info|
 |[**groupInviteLink**](#groupinvitelink) | **GET** /group/invite-link | Group Invite Link|
 |[**joinGroupWithLink**](#joingroupwithlink) | **POST** /group/join-with-link | Join group with link|
@@ -252,6 +252,7 @@ const { status, data } = await apiInstance.demoteParticipantToMember(
 # **exportGroupParticipants**
 > File exportGroupParticipants()
 
+A single download contains the entire roster of the selected group, including groups with more than 100 members.
 
 ### Example
 
@@ -363,6 +364,7 @@ const { status, data } = await apiInstance.getGroupInfoFromLink(
 # **getGroupParticipantRequests**
 > GroupParticipantRequestListResponse getGroupParticipantRequests()
 
+Read pending requests ordered by requester JID. All requests are returned unless `limit` is set.
 
 ### Example
 
@@ -377,10 +379,14 @@ const apiInstance = new GroupApi(configuration);
 
 let groupId: string; //The group ID to get participant requests for (default to undefined)
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let limit: number; //Maximum number of matching items to return. Omit it or send 0 to return every item from `offset` onwards. (optional) (default to 0)
+let offset: number; //Number of matching items to skip. (optional) (default to 0)
 
 const { status, data } = await apiInstance.getGroupParticipantRequests(
     groupId,
-    xDeviceId
+    xDeviceId,
+    limit,
+    offset
 );
 ```
 
@@ -390,6 +396,8 @@ const { status, data } = await apiInstance.getGroupParticipantRequests(
 |------------- | ------------- | ------------- | -------------|
 | **groupId** | [**string**] | The group ID to get participant requests for | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **limit** | [**number**] | Maximum number of matching items to return. Omit it or send 0 to return every item from &#x60;offset&#x60; onwards. | (optional) defaults to 0|
+| **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
 
 
 ### Return type
@@ -418,6 +426,7 @@ const { status, data } = await apiInstance.getGroupParticipantRequests(
 # **getGroupParticipants**
 > GroupParticipantsResponse getGroupParticipants()
 
+Read members ordered by participant JID. All members are returned unless `limit` is set.
 
 ### Example
 
@@ -432,10 +441,14 @@ const apiInstance = new GroupApi(configuration);
 
 let groupId: string; //The group ID to fetch participants for (default to undefined)
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let limit: number; //Maximum number of matching items to return. Omit it or send 0 to return every item from `offset` onwards. (optional) (default to 0)
+let offset: number; //Number of matching items to skip. (optional) (default to 0)
 
 const { status, data } = await apiInstance.getGroupParticipants(
     groupId,
-    xDeviceId
+    xDeviceId,
+    limit,
+    offset
 );
 ```
 
@@ -445,6 +458,8 @@ const { status, data } = await apiInstance.getGroupParticipants(
 |------------- | ------------- | ------------- | -------------|
 | **groupId** | [**string**] | The group ID to fetch participants for | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **limit** | [**number**] | Maximum number of matching items to return. Omit it or send 0 to return every item from &#x60;offset&#x60; onwards. | (optional) defaults to 0|
+| **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
 
 
 ### Return type

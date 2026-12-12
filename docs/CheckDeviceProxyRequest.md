@@ -1,19 +1,19 @@
-# LoginWithCodeResponseResults
+# CheckDeviceProxyRequest
 
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**pair_code** | **string** |  | [optional] [default to undefined]
+**proxy_url** | **string** | Proxy to test instead of the device\&#39;s current one. | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { LoginWithCodeResponseResults } from '@aldinokemal2104/gowa-sdk-node';
+import { CheckDeviceProxyRequest } from '@aldinokemal2104/gowa-sdk-node';
 
-const instance: LoginWithCodeResponseResults = {
-    pair_code,
+const instance: CheckDeviceProxyRequest = {
+    proxy_url,
 };
 ```
 

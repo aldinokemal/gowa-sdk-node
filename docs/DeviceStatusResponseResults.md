@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **device_id** | **string** |  | [optional] [default to undefined]
 **is_connected** | **boolean** |  | [optional] [default to undefined]
 **is_logged_in** | **boolean** |  | [optional] [default to undefined]
+**jid** | **string** | WhatsApp JID of the paired account; empty until the device is paired | [optional] [default to undefined]
 
 ## Example
 
@@ -18,6 +19,7 @@ const instance: DeviceStatusResponseResults = {
     device_id,
     is_connected,
     is_logged_in,
+    jid,
 };
 ```
 

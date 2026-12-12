@@ -5,7 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**Array&lt;MyListContactsDetailed&gt;**](MyListContactsDetailed.md) |  | [optional] [default to undefined]
+**pagination** | [**OffsetPagination**](OffsetPagination.md) |  | [default to undefined]
+**data** | [**Array&lt;MyListContactsDetailed&gt;**](MyListContactsDetailed.md) |  | [default to undefined]
 
 ## Example
 
@@ -13,6 +14,7 @@ Name | Type | Description | Notes
 import { MyListContactsDetailedResponseResults } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: MyListContactsDetailedResponseResults = {
+    pagination,
     data,
 };
 ```

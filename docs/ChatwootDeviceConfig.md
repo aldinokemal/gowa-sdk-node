@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **chatwoot_url** | **string** |  | [optional] [default to undefined]
 **account_id** | **number** |  | [optional] [default to undefined]
 **inbox_id** | **number** |  | [optional] [default to undefined]
-**api_token** | **string** | Masked; only the last 4 characters are revealed | [optional] [default to undefined]
+**api_token** | **string** | An empty token stays empty. A set token is masked as **** with a four-character suffix for tokens longer than four characters. | [optional] [default to undefined]
 **enabled** | **boolean** |  | [optional] [default to undefined]
 **webhook_url** | **string** | URL to set on this device\&#39;s Chatwoot inbox so agent replies route back to this device | [optional] [default to undefined]
 **webhook_secret_set** | **boolean** | Whether this device has its own webhook secret (the secret itself is never returned) | [optional] [default to undefined]

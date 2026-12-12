@@ -1,22 +1,20 @@
-# UpdateDeviceWebhook200Response
+# SetDeviceProxy200Response
 
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **number** |  | [optional] [default to undefined]
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
-**results** | [**UpdateDeviceWebhook200ResponseResults**](UpdateDeviceWebhook200ResponseResults.md) |  | [optional] [default to undefined]
+**results** | [**DeviceProxySettings**](DeviceProxySettings.md) |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { UpdateDeviceWebhook200Response } from '@aldinokemal2104/gowa-sdk-node';
+import { SetDeviceProxy200Response } from '@aldinokemal2104/gowa-sdk-node';
 
-const instance: UpdateDeviceWebhook200Response = {
-    status,
+const instance: SetDeviceProxy200Response = {
     code,
     message,
     results,

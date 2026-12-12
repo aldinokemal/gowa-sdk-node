@@ -5,7 +5,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **number** |  | [optional] [default to undefined]
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
 **results** | [**NewsletterMediaDownloadResponseResults**](NewsletterMediaDownloadResponseResults.md) |  | [optional] [default to undefined]
@@ -16,7 +15,6 @@ Name | Type | Description | Notes
 import { NewsletterMediaDownloadResponse } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: NewsletterMediaDownloadResponse = {
-    status,
     code,
     message,
     results,

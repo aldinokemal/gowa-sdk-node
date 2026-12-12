@@ -1,5 +1,6 @@
-# LoginResponse
+# BlocklistResponse
 
+Result of a block or unblock command.
 
 ## Properties
 
@@ -7,14 +8,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
-**results** | [**LoginResponseResults**](LoginResponseResults.md) |  | [optional] [default to undefined]
+**results** | [**BlocklistResponseResults**](BlocklistResponseResults.md) |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { LoginResponse } from '@aldinokemal2104/gowa-sdk-node';
+import { BlocklistResponse } from '@aldinokemal2104/gowa-sdk-node';
 
-const instance: LoginResponse = {
+const instance: BlocklistResponse = {
     code,
     message,
     results,

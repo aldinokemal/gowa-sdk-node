@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**push_name** | **string** | The new display name to set | [default to undefined]
+**push_name** | **string** | A display name containing at least one non-whitespace character | [default to undefined]
 
 ## Example
 

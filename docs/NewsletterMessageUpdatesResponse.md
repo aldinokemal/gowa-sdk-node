@@ -1,22 +1,20 @@
-# AppStatus200Response
+# NewsletterMessageUpdatesResponse
 
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **number** |  | [optional] [default to undefined]
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
-**results** | [**AppStatus200ResponseResults**](AppStatus200ResponseResults.md) |  | [optional] [default to undefined]
+**results** | [**NewsletterMessageUpdatesResponseResults**](NewsletterMessageUpdatesResponseResults.md) |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { AppStatus200Response } from '@aldinokemal2104/gowa-sdk-node';
+import { NewsletterMessageUpdatesResponse } from '@aldinokemal2104/gowa-sdk-node';
 
-const instance: AppStatus200Response = {
-    status,
+const instance: NewsletterMessageUpdatesResponse = {
     code,
     message,
     results,

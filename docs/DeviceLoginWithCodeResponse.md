@@ -7,7 +7,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
-**status** | **number** |  | [optional] [default to undefined]
 **results** | [**DeviceLoginWithCodeResponseResults**](DeviceLoginWithCodeResponseResults.md) |  | [optional] [default to undefined]
 
 ## Example
@@ -18,7 +17,6 @@ import { DeviceLoginWithCodeResponse } from '@aldinokemal2104/gowa-sdk-node';
 const instance: DeviceLoginWithCodeResponse = {
     code,
     message,
-    status,
     results,
 };
 ```

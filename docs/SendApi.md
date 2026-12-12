@@ -155,8 +155,8 @@ let xDeviceId: string; //Device identifier for multi-device support. Required wh
 let status: 'active' | 'running' | 'paused' | 'completed' | 'failed' | 'cancelled'; //Only schedules in this status (optional) (default to undefined)
 let search: string; //Match the recipient or the message text (optional) (default to undefined)
 let messageType: 'text' | 'image' | 'file' | 'video' | 'audio' | 'sticker' | 'contact' | 'link' | 'location' | 'poll' | 'forward'; //Only this kind of scheduled send (optional) (default to undefined)
-let limit: number; //Maximum number of schedules to return (optional) (default to 25)
-let offset: number; //Number of schedules to skip (for pagination) (optional) (default to 0)
+let limit: number; //Maximum number of matching items to return. (optional) (default to 25)
+let offset: number; //Number of matching items to skip. (optional) (default to 0)
 
 const { status, data } = await apiInstance.listScheduledSends(
     xDeviceId,
@@ -176,8 +176,8 @@ const { status, data } = await apiInstance.listScheduledSends(
 | **status** | [**&#39;active&#39; | &#39;running&#39; | &#39;paused&#39; | &#39;completed&#39; | &#39;failed&#39; | &#39;cancelled&#39;**]**Array<&#39;active&#39; &#124; &#39;running&#39; &#124; &#39;paused&#39; &#124; &#39;completed&#39; &#124; &#39;failed&#39; &#124; &#39;cancelled&#39;>** | Only schedules in this status | (optional) defaults to undefined|
 | **search** | [**string**] | Match the recipient or the message text | (optional) defaults to undefined|
 | **messageType** | [**&#39;text&#39; | &#39;image&#39; | &#39;file&#39; | &#39;video&#39; | &#39;audio&#39; | &#39;sticker&#39; | &#39;contact&#39; | &#39;link&#39; | &#39;location&#39; | &#39;poll&#39; | &#39;forward&#39;**]**Array<&#39;text&#39; &#124; &#39;image&#39; &#124; &#39;file&#39; &#124; &#39;video&#39; &#124; &#39;audio&#39; &#124; &#39;sticker&#39; &#124; &#39;contact&#39; &#124; &#39;link&#39; &#124; &#39;location&#39; &#124; &#39;poll&#39; &#124; &#39;forward&#39;>** | Only this kind of scheduled send | (optional) defaults to undefined|
-| **limit** | [**number**] | Maximum number of schedules to return | (optional) defaults to 25|
-| **offset** | [**number**] | Number of schedules to skip (for pagination) | (optional) defaults to 0|
+| **limit** | [**number**] | Maximum number of matching items to return. | (optional) defaults to 25|
+| **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
 
 
 ### Return type
@@ -333,6 +333,7 @@ const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let idempotencyKey: string; //Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\'s `message_id` without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original `schedule_id` and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  (optional) (default to undefined)
 let scheduledAt: string; //RFC3339 time of the first send. Must be in the future. The first send always happens at this time, even if it falls outside `weekdays` or `day_of_month`; those set the repeats that follow. (optional) (default to undefined)
 let timezone: string; //IANA timezone used to compute recurring runs. Required when scheduled_at is set. (optional) (default to undefined)
 let recurrence: string; //How often to repeat the send (optional) (default to 'once')
@@ -342,7 +343,7 @@ let endAt: string; //Recurring only. No sends happen after this time; must be af
 let occurrenceLimit: number; //Recurring only. Stop after this many sends. (optional) (default to undefined)
 let phone: string; //Phone number with country code (optional) (default to undefined)
 let audio: File; //Audio to send (optional) (default to undefined)
-let audioUrl: string; //Audio URL to send (optional) (default to undefined)
+let audioUrl: string; //Supply exactly one of `audio` or `audio_url`. The URL must use HTTP or HTTPS. Both sources use the `max_file_size` limit from `/app/info`. (optional) (default to undefined)
 let ptt: boolean; //Send as a WhatsApp voice note. When true, ffmpeg is required to transcode to OGG Opus. (optional) (default to undefined)
 let replyMessageId: string; //Message ID that you want reply (optional) (default to undefined)
 let isForwarded: boolean; //Whether this is a forwarded message (optional) (default to undefined)
@@ -350,6 +351,7 @@ let duration: number; //Disappearing message duration in seconds. Allowed values
 
 const { status, data } = await apiInstance.sendAudio(
     xDeviceId,
+    idempotencyKey,
     scheduledAt,
     timezone,
     recurrence,
@@ -372,6 +374,7 @@ const { status, data } = await apiInstance.sendAudio(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **idempotencyKey** | [**string**] | Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\&#39;s &#x60;message_id&#x60; without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original &#x60;schedule_id&#x60; and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  | (optional) defaults to undefined|
 | **scheduledAt** | [**string**] | RFC3339 time of the first send. Must be in the future. The first send always happens at this time, even if it falls outside &#x60;weekdays&#x60; or &#x60;day_of_month&#x60;; those set the repeats that follow. | (optional) defaults to undefined|
 | **timezone** | [**string**] | IANA timezone used to compute recurring runs. Required when scheduled_at is set. | (optional) defaults to undefined|
 | **recurrence** | [**string**]**Array<&#39;once&#39; &#124; &#39;daily&#39; &#124; &#39;weekly&#39; &#124; &#39;monthly&#39;>** | How often to repeat the send | (optional) defaults to 'once'|
@@ -381,7 +384,7 @@ const { status, data } = await apiInstance.sendAudio(
 | **occurrenceLimit** | [**number**] | Recurring only. Stop after this many sends. | (optional) defaults to undefined|
 | **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 | **audio** | [**File**] | Audio to send | (optional) defaults to undefined|
-| **audioUrl** | [**string**] | Audio URL to send | (optional) defaults to undefined|
+| **audioUrl** | [**string**] | Supply exactly one of &#x60;audio&#x60; or &#x60;audio_url&#x60;. The URL must use HTTP or HTTPS. Both sources use the &#x60;max_file_size&#x60; limit from &#x60;/app/info&#x60;. | (optional) defaults to undefined|
 | **ptt** | [**boolean**] | Send as a WhatsApp voice note. When true, ffmpeg is required to transcode to OGG Opus. | (optional) defaults to undefined|
 | **replyMessageId** | [**string**] | Message ID that you want reply | (optional) defaults to undefined|
 | **isForwarded** | [**boolean**] | Whether this is a forwarded message | (optional) defaults to undefined|
@@ -485,10 +488,12 @@ const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let idempotencyKey: string; //Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\'s `message_id` without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original `schedule_id` and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  (optional) (default to undefined)
 let sendContactRequest: SendContactRequest; // (optional)
 
 const { status, data } = await apiInstance.sendContact(
     xDeviceId,
+    idempotencyKey,
     sendContactRequest
 );
 ```
@@ -499,6 +504,7 @@ const { status, data } = await apiInstance.sendContact(
 |------------- | ------------- | ------------- | -------------|
 | **sendContactRequest** | **SendContactRequest**|  | |
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **idempotencyKey** | [**string**] | Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\&#39;s &#x60;message_id&#x60; without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original &#x60;schedule_id&#x60; and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -540,6 +546,7 @@ const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let idempotencyKey: string; //Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\'s `message_id` without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original `schedule_id` and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  (optional) (default to undefined)
 let scheduledAt: string; //RFC3339 time of the first send. Must be in the future. The first send always happens at this time, even if it falls outside `weekdays` or `day_of_month`; those set the repeats that follow. (optional) (default to undefined)
 let timezone: string; //IANA timezone used to compute recurring runs. Required when scheduled_at is set. (optional) (default to undefined)
 let recurrence: string; //How often to repeat the send (optional) (default to 'once')
@@ -552,12 +559,13 @@ let caption: string; //Caption to send (optional) (default to undefined)
 let mentions: Array<string>; //List of phone numbers to mention (ghost mentions - no @ required in caption). `@phone` in the caption is also mentioned. Use special keyword \\\"@everyone\\\" to mention all group participants. Send one `mentions` form field per entry.  (optional) (default to undefined)
 let replyMessageId: string; //Message ID that you want reply (optional) (default to undefined)
 let file: File; //File to send (optional) (default to undefined)
-let fileUrl: string; //File URL to download and send (optional) (default to undefined)
+let fileUrl: string; //Supply exactly one of `file` or `file_url`. The URL must use HTTP or HTTPS. Both sources use the `max_file_size` limit from `/app/info`. (optional) (default to undefined)
 let isForwarded: boolean; //Whether this is a forwarded message (optional) (default to undefined)
 let duration: number; //Disappearing message duration in seconds. Allowed values: 0 (no expiry), 86400 (24h), 604800 (7d), 7776000 (90d). (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendFile(
     xDeviceId,
+    idempotencyKey,
     scheduledAt,
     timezone,
     recurrence,
@@ -581,6 +589,7 @@ const { status, data } = await apiInstance.sendFile(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **idempotencyKey** | [**string**] | Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\&#39;s &#x60;message_id&#x60; without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original &#x60;schedule_id&#x60; and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  | (optional) defaults to undefined|
 | **scheduledAt** | [**string**] | RFC3339 time of the first send. Must be in the future. The first send always happens at this time, even if it falls outside &#x60;weekdays&#x60; or &#x60;day_of_month&#x60;; those set the repeats that follow. | (optional) defaults to undefined|
 | **timezone** | [**string**] | IANA timezone used to compute recurring runs. Required when scheduled_at is set. | (optional) defaults to undefined|
 | **recurrence** | [**string**]**Array<&#39;once&#39; &#124; &#39;daily&#39; &#124; &#39;weekly&#39; &#124; &#39;monthly&#39;>** | How often to repeat the send | (optional) defaults to 'once'|
@@ -593,7 +602,7 @@ const { status, data } = await apiInstance.sendFile(
 | **mentions** | **Array&lt;string&gt;** | List of phone numbers to mention (ghost mentions - no @ required in caption). &#x60;@phone&#x60; in the caption is also mentioned. Use special keyword \\\&quot;@everyone\\\&quot; to mention all group participants. Send one &#x60;mentions&#x60; form field per entry.  | (optional) defaults to undefined|
 | **replyMessageId** | [**string**] | Message ID that you want reply | (optional) defaults to undefined|
 | **file** | [**File**] | File to send | (optional) defaults to undefined|
-| **fileUrl** | [**string**] | File URL to download and send | (optional) defaults to undefined|
+| **fileUrl** | [**string**] | Supply exactly one of &#x60;file&#x60; or &#x60;file_url&#x60;. The URL must use HTTP or HTTPS. Both sources use the &#x60;max_file_size&#x60; limit from &#x60;/app/info&#x60;. | (optional) defaults to undefined|
 | **isForwarded** | [**boolean**] | Whether this is a forwarded message | (optional) defaults to undefined|
 | **duration** | [**number**] | Disappearing message duration in seconds. Allowed values: 0 (no expiry), 86400 (24h), 604800 (7d), 7776000 (90d). | (optional) defaults to undefined|
 
@@ -637,6 +646,7 @@ const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let idempotencyKey: string; //Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\'s `message_id` without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original `schedule_id` and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  (optional) (default to undefined)
 let scheduledAt: string; //RFC3339 time of the first send. Must be in the future. The first send always happens at this time, even if it falls outside `weekdays` or `day_of_month`; those set the repeats that follow. (optional) (default to undefined)
 let timezone: string; //IANA timezone used to compute recurring runs. Required when scheduled_at is set. (optional) (default to undefined)
 let recurrence: string; //How often to repeat the send (optional) (default to 'once')
@@ -650,7 +660,7 @@ let mentions: Array<string>; //List of phone numbers to mention (ghost mentions 
 let replyMessageId: string; //Message ID that you want reply (optional) (default to undefined)
 let viewOnce: boolean; //View once (optional) (default to undefined)
 let image: File; //Image to send (optional) (default to undefined)
-let imageUrl: string; //Image URL to send (optional) (default to undefined)
+let imageUrl: string; //Supply exactly one of `image` or `image_url`. The URL must use HTTP or HTTPS. Both sources use the `max_image_size` limit from `/app/info`. A supported image MIME type is sufficient for URLs without a filename extension. (optional) (default to undefined)
 let compress: boolean; //Compress image (optional) (default to undefined)
 let hd: boolean; //Send a high-definition image rendition (maximum edge 2560px). Overrides compress when true. (optional) (default to undefined)
 let duration: number; //Disappearing message duration in seconds. Allowed values: 0 (no expiry), 86400 (24h), 604800 (7d), 7776000 (90d). (optional) (default to undefined)
@@ -659,6 +669,7 @@ let allowReshare: boolean; //Show the reshare button to status viewers. Requires
 
 const { status, data } = await apiInstance.sendImage(
     xDeviceId,
+    idempotencyKey,
     scheduledAt,
     timezone,
     recurrence,
@@ -686,6 +697,7 @@ const { status, data } = await apiInstance.sendImage(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **idempotencyKey** | [**string**] | Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\&#39;s &#x60;message_id&#x60; without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original &#x60;schedule_id&#x60; and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  | (optional) defaults to undefined|
 | **scheduledAt** | [**string**] | RFC3339 time of the first send. Must be in the future. The first send always happens at this time, even if it falls outside &#x60;weekdays&#x60; or &#x60;day_of_month&#x60;; those set the repeats that follow. | (optional) defaults to undefined|
 | **timezone** | [**string**] | IANA timezone used to compute recurring runs. Required when scheduled_at is set. | (optional) defaults to undefined|
 | **recurrence** | [**string**]**Array<&#39;once&#39; &#124; &#39;daily&#39; &#124; &#39;weekly&#39; &#124; &#39;monthly&#39;>** | How often to repeat the send | (optional) defaults to 'once'|
@@ -699,7 +711,7 @@ const { status, data } = await apiInstance.sendImage(
 | **replyMessageId** | [**string**] | Message ID that you want reply | (optional) defaults to undefined|
 | **viewOnce** | [**boolean**] | View once | (optional) defaults to undefined|
 | **image** | [**File**] | Image to send | (optional) defaults to undefined|
-| **imageUrl** | [**string**] | Image URL to send | (optional) defaults to undefined|
+| **imageUrl** | [**string**] | Supply exactly one of &#x60;image&#x60; or &#x60;image_url&#x60;. The URL must use HTTP or HTTPS. Both sources use the &#x60;max_image_size&#x60; limit from &#x60;/app/info&#x60;. A supported image MIME type is sufficient for URLs without a filename extension. | (optional) defaults to undefined|
 | **compress** | [**boolean**] | Compress image | (optional) defaults to undefined|
 | **hd** | [**boolean**] | Send a high-definition image rendition (maximum edge 2560px). Overrides compress when true. | (optional) defaults to undefined|
 | **duration** | [**number**] | Disappearing message duration in seconds. Allowed values: 0 (no expiry), 86400 (24h), 604800 (7d), 7776000 (90d). | (optional) defaults to undefined|
@@ -749,10 +761,12 @@ const apiInstance = new SendApi(configuration);
 
 let interactiveSendRequest: InteractiveSendRequest; //
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let idempotencyKey: string; //Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\'s `message_id` without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original `schedule_id` and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendInteractive(
     interactiveSendRequest,
-    xDeviceId
+    xDeviceId,
+    idempotencyKey
 );
 ```
 
@@ -762,6 +776,7 @@ const { status, data } = await apiInstance.sendInteractive(
 |------------- | ------------- | ------------- | -------------|
 | **interactiveSendRequest** | **InteractiveSendRequest**|  | |
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **idempotencyKey** | [**string**] | Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\&#39;s &#x60;message_id&#x60; without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original &#x60;schedule_id&#x60; and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -804,10 +819,12 @@ const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let idempotencyKey: string; //Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\'s `message_id` without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original `schedule_id` and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  (optional) (default to undefined)
 let sendLinkRequest: SendLinkRequest; // (optional)
 
 const { status, data } = await apiInstance.sendLink(
     xDeviceId,
+    idempotencyKey,
     sendLinkRequest
 );
 ```
@@ -818,6 +835,7 @@ const { status, data } = await apiInstance.sendLink(
 |------------- | ------------- | ------------- | -------------|
 | **sendLinkRequest** | **SendLinkRequest**|  | |
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **idempotencyKey** | [**string**] | Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\&#39;s &#x60;message_id&#x60; without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original &#x60;schedule_id&#x60; and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -860,10 +878,12 @@ const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let idempotencyKey: string; //Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\'s `message_id` without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original `schedule_id` and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  (optional) (default to undefined)
 let sendLocationRequest: SendLocationRequest; // (optional)
 
 const { status, data } = await apiInstance.sendLocation(
     xDeviceId,
+    idempotencyKey,
     sendLocationRequest
 );
 ```
@@ -874,6 +894,7 @@ const { status, data } = await apiInstance.sendLocation(
 |------------- | ------------- | ------------- | -------------|
 | **sendLocationRequest** | **SendLocationRequest**|  | |
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **idempotencyKey** | [**string**] | Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\&#39;s &#x60;message_id&#x60; without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original &#x60;schedule_id&#x60; and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -916,10 +937,12 @@ const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let idempotencyKey: string; //Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\'s `message_id` without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original `schedule_id` and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  (optional) (default to undefined)
 let sendMessageRequest: SendMessageRequest; // (optional)
 
 const { status, data } = await apiInstance.sendMessage(
     xDeviceId,
+    idempotencyKey,
     sendMessageRequest
 );
 ```
@@ -930,6 +953,7 @@ const { status, data } = await apiInstance.sendMessage(
 |------------- | ------------- | ------------- | -------------|
 | **sendMessageRequest** | **SendMessageRequest**|  | |
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **idempotencyKey** | [**string**] | Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\&#39;s &#x60;message_id&#x60; without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original &#x60;schedule_id&#x60; and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -973,10 +997,12 @@ const apiInstance = new SendApi(configuration);
 
 let sendPollRequest: SendPollRequest; //
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let idempotencyKey: string; //Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\'s `message_id` without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original `schedule_id` and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendPoll(
     sendPollRequest,
-    xDeviceId
+    xDeviceId,
+    idempotencyKey
 );
 ```
 
@@ -986,6 +1012,7 @@ const { status, data } = await apiInstance.sendPoll(
 |------------- | ------------- | ------------- | -------------|
 | **sendPollRequest** | **SendPollRequest**|  | |
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **idempotencyKey** | [**string**] | Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\&#39;s &#x60;message_id&#x60; without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original &#x60;schedule_id&#x60; and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1070,7 +1097,7 @@ const { status, data } = await apiInstance.sendPresence(
 # **sendSticker**
 > SendResponse sendSticker()
 
-Send sticker with automatic conversion to WebP format
+Send an image as a WebP sticker. Animated GIF uploads and GIF URLs are converted using FFmpeg and webpmux. Single-frame GIFs produce static stickers. GIF input is limited to the configured image byte limit, 300 frames and 40 million cumulative canvas pixels. Animated WebP stickers must be 512×512 pixels, under 500 KiB and at most 10 seconds long.
 
 ### Example
 
@@ -1084,6 +1111,7 @@ const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let idempotencyKey: string; //Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\'s `message_id` without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original `schedule_id` and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  (optional) (default to undefined)
 let scheduledAt: string; //RFC3339 time of the first send. Must be in the future. The first send always happens at this time, even if it falls outside `weekdays` or `day_of_month`; those set the repeats that follow. (optional) (default to undefined)
 let timezone: string; //IANA timezone used to compute recurring runs. Required when scheduled_at is set. (optional) (default to undefined)
 let recurrence: string; //How often to repeat the send (optional) (default to 'once')
@@ -1093,13 +1121,14 @@ let endAt: string; //Recurring only. No sends happen after this time; must be af
 let occurrenceLimit: number; //Recurring only. Stop after this many sends. (optional) (default to undefined)
 let phone: string; //Phone number with country code (optional) (default to undefined)
 let sticker: File; //Sticker image file (jpg/jpeg/png/webp/gif) (optional) (default to undefined)
-let stickerUrl: string; //URL of sticker image to send (optional) (default to undefined)
+let stickerUrl: string; //Supply exactly one of `sticker` or `sticker_url`. The URL must use HTTP or HTTPS. Both sources use the `max_image_size` limit from `/app/info`. A supported image MIME type is sufficient for URLs without a filename extension. (optional) (default to undefined)
 let duration: number; //Disappearing message duration in seconds. Allowed values: 0 (no expiry), 86400 (24h), 604800 (7d), 7776000 (90d). (optional) (default to undefined)
 let replyMessageId: string; //Message ID that you want reply (optional) (default to undefined)
 let isForwarded: boolean; //Whether this is a forwarded sticker (optional) (default to undefined)
 
 const { status, data } = await apiInstance.sendSticker(
     xDeviceId,
+    idempotencyKey,
     scheduledAt,
     timezone,
     recurrence,
@@ -1121,6 +1150,7 @@ const { status, data } = await apiInstance.sendSticker(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **idempotencyKey** | [**string**] | Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\&#39;s &#x60;message_id&#x60; without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original &#x60;schedule_id&#x60; and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  | (optional) defaults to undefined|
 | **scheduledAt** | [**string**] | RFC3339 time of the first send. Must be in the future. The first send always happens at this time, even if it falls outside &#x60;weekdays&#x60; or &#x60;day_of_month&#x60;; those set the repeats that follow. | (optional) defaults to undefined|
 | **timezone** | [**string**] | IANA timezone used to compute recurring runs. Required when scheduled_at is set. | (optional) defaults to undefined|
 | **recurrence** | [**string**]**Array<&#39;once&#39; &#124; &#39;daily&#39; &#124; &#39;weekly&#39; &#124; &#39;monthly&#39;>** | How often to repeat the send | (optional) defaults to 'once'|
@@ -1130,7 +1160,7 @@ const { status, data } = await apiInstance.sendSticker(
 | **occurrenceLimit** | [**number**] | Recurring only. Stop after this many sends. | (optional) defaults to undefined|
 | **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 | **sticker** | [**File**] | Sticker image file (jpg/jpeg/png/webp/gif) | (optional) defaults to undefined|
-| **stickerUrl** | [**string**] | URL of sticker image to send | (optional) defaults to undefined|
+| **stickerUrl** | [**string**] | Supply exactly one of &#x60;sticker&#x60; or &#x60;sticker_url&#x60;. The URL must use HTTP or HTTPS. Both sources use the &#x60;max_image_size&#x60; limit from &#x60;/app/info&#x60;. A supported image MIME type is sufficient for URLs without a filename extension. | (optional) defaults to undefined|
 | **duration** | [**number**] | Disappearing message duration in seconds. Allowed values: 0 (no expiry), 86400 (24h), 604800 (7d), 7776000 (90d). | (optional) defaults to undefined|
 | **replyMessageId** | [**string**] | Message ID that you want reply | (optional) defaults to undefined|
 | **isForwarded** | [**boolean**] | Whether this is a forwarded sticker | (optional) defaults to undefined|
@@ -1175,6 +1205,7 @@ const configuration = new Configuration();
 const apiInstance = new SendApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let idempotencyKey: string; //Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\'s `message_id` without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original `schedule_id` and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  (optional) (default to undefined)
 let scheduledAt: string; //RFC3339 time of the first send. Must be in the future. The first send always happens at this time, even if it falls outside `weekdays` or `day_of_month`; those set the repeats that follow. (optional) (default to undefined)
 let timezone: string; //IANA timezone used to compute recurring runs. Required when scheduled_at is set. (optional) (default to undefined)
 let recurrence: string; //How often to repeat the send (optional) (default to 'once')
@@ -1188,7 +1219,7 @@ let mentions: Array<string>; //List of phone numbers to mention (ghost mentions 
 let replyMessageId: string; //Message ID that you want reply (optional) (default to undefined)
 let viewOnce: boolean; //View once (optional) (default to undefined)
 let video: File; //Video to send (optional) (default to undefined)
-let videoUrl: string; //Video URL to send (optional) (default to undefined)
+let videoUrl: string; //Supply exactly one of `video` or `video_url`. The URL must use HTTP or HTTPS. Both sources use the `max_video_size` limit from `/app/info`. (optional) (default to undefined)
 let compress: boolean; //Compress video (optional) (default to undefined)
 let hd: boolean; //Send an H.264 8-bit YUV 4:2:0 high-definition video rendition at CRF 23, capped at 1280x1280 while preserving aspect ratio and avoiding upscaling. Overrides compress when true. (optional) (default to undefined)
 let gifPlayback: boolean; //Display video as GIF (looping, silent, autoplay) (optional) (default to undefined)
@@ -1198,6 +1229,7 @@ let allowReshare: boolean; //Show the reshare button to status viewers. Requires
 
 const { status, data } = await apiInstance.sendVideo(
     xDeviceId,
+    idempotencyKey,
     scheduledAt,
     timezone,
     recurrence,
@@ -1226,6 +1258,7 @@ const { status, data } = await apiInstance.sendVideo(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **idempotencyKey** | [**string**] | Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\&#39;s &#x60;message_id&#x60; without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original &#x60;schedule_id&#x60; and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  | (optional) defaults to undefined|
 | **scheduledAt** | [**string**] | RFC3339 time of the first send. Must be in the future. The first send always happens at this time, even if it falls outside &#x60;weekdays&#x60; or &#x60;day_of_month&#x60;; those set the repeats that follow. | (optional) defaults to undefined|
 | **timezone** | [**string**] | IANA timezone used to compute recurring runs. Required when scheduled_at is set. | (optional) defaults to undefined|
 | **recurrence** | [**string**]**Array<&#39;once&#39; &#124; &#39;daily&#39; &#124; &#39;weekly&#39; &#124; &#39;monthly&#39;>** | How often to repeat the send | (optional) defaults to 'once'|
@@ -1239,7 +1272,7 @@ const { status, data } = await apiInstance.sendVideo(
 | **replyMessageId** | [**string**] | Message ID that you want reply | (optional) defaults to undefined|
 | **viewOnce** | [**boolean**] | View once | (optional) defaults to undefined|
 | **video** | [**File**] | Video to send | (optional) defaults to undefined|
-| **videoUrl** | [**string**] | Video URL to send | (optional) defaults to undefined|
+| **videoUrl** | [**string**] | Supply exactly one of &#x60;video&#x60; or &#x60;video_url&#x60;. The URL must use HTTP or HTTPS. Both sources use the &#x60;max_video_size&#x60; limit from &#x60;/app/info&#x60;. | (optional) defaults to undefined|
 | **compress** | [**boolean**] | Compress video | (optional) defaults to undefined|
 | **hd** | [**boolean**] | Send an H.264 8-bit YUV 4:2:0 high-definition video rendition at CRF 23, capped at 1280x1280 while preserving aspect ratio and avoiding upscaling. Overrides compress when true. | (optional) defaults to undefined|
 | **gifPlayback** | [**boolean**] | Display video as GIF (looping, silent, autoplay) | (optional) defaults to undefined|

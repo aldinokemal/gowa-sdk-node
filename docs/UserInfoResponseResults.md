@@ -5,10 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**verified_name** | **string** |  | [optional] [default to undefined]
-**status** | **string** |  | [optional] [default to undefined]
-**picture_id** | **string** |  | [optional] [default to undefined]
-**devices** | [**Array&lt;UserInfoResponseResultsDevicesInner&gt;**](UserInfoResponseResultsDevicesInner.md) |  | [optional] [default to undefined]
+**resolved_phone** | **string** | Phone number without the JID suffix when GOWA resolves a contact LID | [optional] [default to undefined]
+**resolved_lid** | **string** | Contact LID when a mapping is available | [optional] [default to undefined]
+**data** | [**Array&lt;UserInfoResponseResultsDataInner&gt;**](UserInfoResponseResultsDataInner.md) |  | [default to undefined]
 
 ## Example
 
@@ -16,10 +15,9 @@ Name | Type | Description | Notes
 import { UserInfoResponseResults } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: UserInfoResponseResults = {
-    verified_name,
-    status,
-    picture_id,
-    devices,
+    resolved_phone,
+    resolved_lid,
+    data,
 };
 ```
 

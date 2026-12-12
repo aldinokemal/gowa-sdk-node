@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**Array&lt;Schedule&gt;**](Schedule.md) |  | [optional] [default to undefined]
-**pagination** | [**ScheduleListResponseResultsPagination**](ScheduleListResponseResultsPagination.md) |  | [optional] [default to undefined]
+**data** | [**Array&lt;Schedule&gt;**](Schedule.md) |  | [default to undefined]
+**pagination** | [**OffsetPagination**](OffsetPagination.md) |  | [default to undefined]
 
 ## Example
 

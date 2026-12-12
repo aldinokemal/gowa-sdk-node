@@ -1,22 +1,20 @@
-# GetDeviceWebhook200Response
+# MarkChatAsReadResponse
 
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **number** |  | [optional] [default to undefined]
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
-**results** | [**GetDeviceWebhook200ResponseResults**](GetDeviceWebhook200ResponseResults.md) |  | [optional] [default to undefined]
+**results** | [**MarkChatAsReadResponseResults**](MarkChatAsReadResponseResults.md) |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { GetDeviceWebhook200Response } from '@aldinokemal2104/gowa-sdk-node';
+import { MarkChatAsReadResponse } from '@aldinokemal2104/gowa-sdk-node';
 
-const instance: GetDeviceWebhook200Response = {
-    status,
+const instance: MarkChatAsReadResponse = {
     code,
     message,
     results,

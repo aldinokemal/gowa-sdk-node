@@ -7,6 +7,7 @@ All URIs are relative to *http://localhost:3000*
 |[**archiveChat**](#archivechat) | **POST** /chat/{chat_jid}/archive | Archive or unarchive a chat|
 |[**getChatMessages**](#getchatmessages) | **GET** /chat/{chat_jid}/messages | Get messages from a specific chat|
 |[**listChats**](#listchats) | **GET** /chats | Get list of chats|
+|[**markChatAsRead**](#markchatasread) | **POST** /chat/{chat_jid}/read | Mark a chat as read or unread|
 |[**pinChat**](#pinchat) | **POST** /chat/{chat_jid}/pin | Pin or unpin a chat|
 |[**requestChatHistory**](#requestchathistory) | **POST** /chat/{chat_jid}/history | Request older chat history from the phone|
 |[**setDisappearingTimer**](#setdisappearingtimer) | **POST** /chat/{chat_jid}/disappearing | Set disappearing messages timer|
@@ -91,8 +92,8 @@ const apiInstance = new ChatApi(configuration);
 
 let chatJid: string; //Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. (default to undefined)
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
-let limit: number; //Maximum number of messages to return (optional) (default to 50)
-let offset: number; //Number of messages to skip (for pagination) (optional) (default to 0)
+let limit: number; //Maximum number of matching items to return. (optional) (default to 25)
+let offset: number; //Number of matching items to skip. (optional) (default to 0)
 let startTime: string; //Filter messages from this timestamp (ISO 8601 format) (optional) (default to undefined)
 let endTime: string; //Filter messages until this timestamp (ISO 8601 format) (optional) (default to undefined)
 let mediaOnly: boolean; //Only return messages with media content (optional) (default to false)
@@ -118,8 +119,8 @@ const { status, data } = await apiInstance.getChatMessages(
 |------------- | ------------- | ------------- | -------------|
 | **chatJid** | [**string**] | Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
-| **limit** | [**number**] | Maximum number of messages to return | (optional) defaults to 50|
-| **offset** | [**number**] | Number of messages to skip (for pagination) | (optional) defaults to 0|
+| **limit** | [**number**] | Maximum number of matching items to return. | (optional) defaults to 25|
+| **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
 | **startTime** | [**string**] | Filter messages from this timestamp (ISO 8601 format) | (optional) defaults to undefined|
 | **endTime** | [**string**] | Filter messages until this timestamp (ISO 8601 format) | (optional) defaults to undefined|
 | **mediaOnly** | [**boolean**] | Only return messages with media content | (optional) defaults to false|
@@ -169,8 +170,8 @@ const configuration = new Configuration();
 const apiInstance = new ChatApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
-let limit: number; //Maximum number of chats to return (optional) (default to 25)
-let offset: number; //Number of chats to skip (for pagination) (optional) (default to 0)
+let limit: number; //Maximum number of matching items to return. (optional) (default to 25)
+let offset: number; //Number of matching items to skip. (optional) (default to 0)
 let search: string; //Search chats by name (optional) (default to undefined)
 let hasMedia: boolean; //Filter chats that contain media messages (optional) (default to false)
 let archived: boolean; //Filter by archived status. true = archived only, false = non-archived only. Omit to return all chats. (optional) (default to undefined)
@@ -190,8 +191,8 @@ const { status, data } = await apiInstance.listChats(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
-| **limit** | [**number**] | Maximum number of chats to return | (optional) defaults to 25|
-| **offset** | [**number**] | Number of chats to skip (for pagination) | (optional) defaults to 0|
+| **limit** | [**number**] | Maximum number of matching items to return. | (optional) defaults to 25|
+| **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
 | **search** | [**string**] | Search chats by name | (optional) defaults to undefined|
 | **hasMedia** | [**boolean**] | Filter chats that contain media messages | (optional) defaults to false|
 | **archived** | [**boolean**] | Filter by archived status. true &#x3D; archived only, false &#x3D; non-archived only. Omit to return all chats. | (optional) defaults to undefined|
@@ -218,6 +219,67 @@ const { status, data } = await apiInstance.listChats(
 |**400** | Bad Request |  -  |
 |**500** | Internal Server Error |  -  |
 |**401** | Unauthorized |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **markChatAsRead**
+> MarkChatAsReadResponse markChatAsRead(markChatAsReadRequest)
+
+Set the chat-level read flag, like \"Mark as unread\" and \"Mark as read\" in WhatsApp. The change is sent as an app state update, so it reaches the phone and the other linked devices. No read receipts are sent; use /message/{message_id}/read for that.
+
+### Example
+
+```typescript
+import {
+    ChatApi,
+    Configuration,
+    MarkChatAsReadRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new ChatApi(configuration);
+
+let chatJid: string; //Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. (default to undefined)
+let markChatAsReadRequest: MarkChatAsReadRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.markChatAsRead(
+    chatJid,
+    markChatAsReadRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **markChatAsReadRequest** | **MarkChatAsReadRequest**|  | |
+| **chatJid** | [**string**] | Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**MarkChatAsReadResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**401** | Unauthorized |  -  |
+|**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

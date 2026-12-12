@@ -5,9 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**group_id** | **string** |  | [optional] [default to undefined]
-**name** | **string** |  | [optional] [default to undefined]
-**participants** | [**Array&lt;GroupParticipantItem&gt;**](GroupParticipantItem.md) |  | [optional] [default to undefined]
+**group_id** | **string** |  | [default to undefined]
+**name** | **string** |  | [default to undefined]
+**pagination** | [**OffsetPagination**](OffsetPagination.md) |  | [default to undefined]
+**data** | [**Array&lt;GroupParticipantItem&gt;**](GroupParticipantItem.md) |  | [default to undefined]
 
 ## Example
 
@@ -17,7 +18,8 @@ import { GroupParticipantsResult } from '@aldinokemal2104/gowa-sdk-node';
 const instance: GroupParticipantsResult = {
     group_id,
     name,
-    participants,
+    pagination,
+    data,
 };
 ```
 

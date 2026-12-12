@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
-**results** | [**Array&lt;ChatwootDeviceConfig&gt;**](ChatwootDeviceConfig.md) |  | [optional] [default to undefined]
+**results** | [**ChatwootListConfigs200ResponseResults**](ChatwootListConfigs200ResponseResults.md) |  | [optional] [default to undefined]
 
 ## Example
 

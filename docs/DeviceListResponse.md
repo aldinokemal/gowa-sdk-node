@@ -7,8 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
-**status** | **number** |  | [optional] [default to undefined]
-**results** | [**Array&lt;DeviceInfo&gt;**](DeviceInfo.md) |  | [optional] [default to undefined]
+**results** | [**DeviceListResponseResults**](DeviceListResponseResults.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -18,7 +17,6 @@ import { DeviceListResponse } from '@aldinokemal2104/gowa-sdk-node';
 const instance: DeviceListResponse = {
     code,
     message,
-    status,
     results,
 };
 ```

@@ -5,17 +5,20 @@ All URIs are relative to *http://localhost:3000*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**userAvatar**](#useravatar) | **GET** /user/avatar | User Avatar|
+|[**userBlock**](#userblock) | **POST** /user/block | Block a user|
 |[**userBusinessProfile**](#userbusinessprofile) | **GET** /user/business-profile | Get Business Profile Information|
 |[**userChangeAvatar**](#userchangeavatar) | **POST** /user/avatar | User Change Avatar|
 |[**userChangePushName**](#userchangepushname) | **POST** /user/pushname | User Change Push Name|
 |[**userCheck**](#usercheck) | **GET** /user/check | Check if user is on WhatsApp|
 |[**userInfo**](#userinfo) | **GET** /user/info | User Info|
-|[**userMyContacts**](#usermycontacts) | **GET** /user/my/contacts | Get list of user contacts|
+|[**userMyBlocklist**](#usermyblocklist) | **GET** /user/my/blocklist | Get the account\&#39;s block list|
+|[**userMyContacts**](#usermycontacts) | **GET** /user/my/contacts | List contacts|
 |[**userMyContactsDetailed**](#usermycontactsdetailed) | **GET** /user/my/contacts/detailed | Get list of user contacts with every contact name separate|
-|[**userMyGroups**](#usermygroups) | **GET** /user/my/groups | User My List Groups|
-|[**userMyNewsletter**](#usermynewsletter) | **GET** /user/my/newsletters | User My List Groups|
+|[**userMyGroups**](#usermygroups) | **GET** /user/my/groups | List joined groups|
+|[**userMyNewsletter**](#usermynewsletter) | **GET** /user/my/newsletters | List followed newsletters|
 |[**userMyPrivacy**](#usermyprivacy) | **GET** /user/my/privacy | User My Privacy Setting|
 |[**userSubscribePresence**](#usersubscribepresence) | **POST** /user/presence/subscribe | Subscribe to contact presence|
+|[**userUnblock**](#userunblock) | **POST** /user/unblock | Unblock a user|
 
 # **userAvatar**
 > UserAvatarResponse userAvatar()
@@ -32,14 +35,14 @@ import {
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
+let phone: string; //Phone number with country code (default to undefined)
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
-let phone: string; //Phone number with country code (optional) (default to undefined)
 let isPreview: boolean; //Whether to fetch a preview of the avatar (optional) (default to undefined)
 let isCommunity: boolean; //Whether to fetch a community avatar (optional) (default to undefined)
 
 const { status, data } = await apiInstance.userAvatar(
-    xDeviceId,
     phone,
+    xDeviceId,
     isPreview,
     isCommunity
 );
@@ -49,8 +52,8 @@ const { status, data } = await apiInstance.userAvatar(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **phone** | [**string**] | Phone number with country code | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
-| **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 | **isPreview** | [**boolean**] | Whether to fetch a preview of the avatar | (optional) defaults to undefined|
 | **isCommunity** | [**boolean**] | Whether to fetch a community avatar | (optional) defaults to undefined|
 
@@ -76,6 +79,62 @@ const { status, data } = await apiInstance.userAvatar(
 |**400** | Bad Request |  -  |
 |**403** | AVATAR_HIDDEN: the contact hides the picture from this account (says nothing about whether one exists) |  -  |
 |**404** | The contact has no profile picture (AVATAR_NOT_SET) or the device is unknown (DEVICE_NOT_FOUND). Check &#x60;code&#x60;, not only the status. |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **userBlock**
+> BlocklistResponse userBlock(blockRequest)
+
+
+### Example
+
+```typescript
+import {
+    UserApi,
+    Configuration,
+    BlockRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new UserApi(configuration);
+
+let blockRequest: BlockRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.userBlock(
+    blockRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **blockRequest** | **BlockRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**BlocklistResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Blocklist entries returned by WhatsApp for this block request. |  -  |
+|**400** | Bad Request |  -  |
 |**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -151,12 +210,12 @@ import {
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
+let avatar: File; //Non-empty image. GOWA crops a centered square and scales it down to at most 640 pixels per side. (default to undefined)
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
-let avatar: File; //Avatar to send (optional) (default to undefined)
 
 const { status, data } = await apiInstance.userChangeAvatar(
-    xDeviceId,
-    avatar
+    avatar,
+    xDeviceId
 );
 ```
 
@@ -164,8 +223,8 @@ const { status, data } = await apiInstance.userChangeAvatar(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **avatar** | [**File**] | Non-empty image. GOWA crops a centered square and scales it down to at most 640 pixels per side. | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
-| **avatar** | [**File**] | Avatar to send | (optional) defaults to undefined|
 
 
 ### Return type
@@ -192,7 +251,7 @@ const { status, data } = await apiInstance.userChangeAvatar(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **userChangePushName**
-> GenericResponse userChangePushName()
+> GenericResponse userChangePushName(userChangePushNameRequest)
 
 Update the display name (push name) shown to others in WhatsApp
 
@@ -208,12 +267,12 @@ import {
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
+let userChangePushNameRequest: UserChangePushNameRequest; //
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
-let userChangePushNameRequest: UserChangePushNameRequest; // (optional)
 
 const { status, data } = await apiInstance.userChangePushName(
-    xDeviceId,
-    userChangePushNameRequest
+    userChangePushNameRequest,
+    xDeviceId
 );
 ```
 
@@ -318,12 +377,12 @@ import {
 const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
+let phone: string; //International phone number, phone JID or contact LID (default to undefined)
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
-let phone: string; //Phone number with country code (optional) (default to undefined)
 
 const { status, data } = await apiInstance.userInfo(
-    xDeviceId,
-    phone
+    phone,
+    xDeviceId
 );
 ```
 
@@ -331,8 +390,8 @@ const { status, data } = await apiInstance.userInfo(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **phone** | [**string**] | International phone number, phone JID or contact LID | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
-| **phone** | [**string**] | Phone number with country code | (optional) defaults to undefined|
 
 
 ### Return type
@@ -358,9 +417,10 @@ const { status, data } = await apiInstance.userInfo(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **userMyContacts**
-> MyListContactsResponse userMyContacts()
+# **userMyBlocklist**
+> MyBlocklistResponse userMyBlocklist()
 
+Returns the selected account\'s blocklist, ordered by the normalized entry JID (lid). A separate phone JID is folded into its LID entry only when WhatsApp supplies an unambiguous active link. Unlinked entries stay separate. Pagination applies after deduplication. 
 
 ### Example
 
@@ -374,9 +434,13 @@ const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let limit: number; //Maximum number of matching items to return. Omit it or send 0 to return every item from `offset` onwards. (optional) (default to 0)
+let offset: number; //Number of matching items to skip. (optional) (default to 0)
 
-const { status, data } = await apiInstance.userMyContacts(
-    xDeviceId
+const { status, data } = await apiInstance.userMyBlocklist(
+    xDeviceId,
+    limit,
+    offset
 );
 ```
 
@@ -385,6 +449,67 @@ const { status, data } = await apiInstance.userMyContacts(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **limit** | [**number**] | Maximum number of matching items to return. Omit it or send 0 to return every item from &#x60;offset&#x60; onwards. | (optional) defaults to 0|
+| **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
+
+
+### Return type
+
+**MyBlocklistResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Invalid pagination parameters |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **userMyContacts**
+> MyListContactsResponse userMyContacts()
+
+Returns contacts in ascending JID order with one preferred display name per row. Confirmed phone-number (PN) and local identifier (LID) aliases count as one contact before pagination. Use the detailed listing for separate name fields. 
+
+### Example
+
+```typescript
+import {
+    UserApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new UserApi(configuration);
+
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let limit: number; //Maximum number of matching items to return. Omit it or send 0 to return every item from `offset` onwards. (optional) (default to 0)
+let offset: number; //Number of matching items to skip. (optional) (default to 0)
+
+const { status, data } = await apiInstance.userMyContacts(
+    xDeviceId,
+    limit,
+    offset
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **limit** | [**number**] | Maximum number of matching items to return. Omit it or send 0 to return every item from &#x60;offset&#x60; onwards. | (optional) defaults to 0|
+| **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
 
 
 ### Return type
@@ -405,6 +530,7 @@ const { status, data } = await apiInstance.userMyContacts(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**400** | Invalid pagination parameters |  -  |
 |**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -412,7 +538,7 @@ const { status, data } = await apiInstance.userMyContacts(
 # **userMyContactsDetailed**
 > MyListContactsDetailedResponse userMyContactsDetailed()
 
-Lists the person contacts in the device\'s contact store. Unlike `/user/my/contacts`, which returns one preferred display name, each name (`full_name`, `first_name`, `push_name`, `business_name`) is returned as stored in its own field and omitted when blank. `lid` is set only when the device\'s LID store maps the contact\'s phone-number JID. Groups, broadcast lists and newsletters are excluded. Rows are sorted by `jid`. 
+Lists person contacts in ascending JID order. Groups, broadcast lists, newsletters and bots are excluded. The selected device\'s identity mapping determines which PN and LID entries represent one person. Linked rows are combined before the total and page are calculated. Each name is kept in its own field; fields with blank values are omitted. 
 
 ### Example
 
@@ -426,9 +552,13 @@ const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let limit: number; //Maximum number of matching items to return. Omit it or send 0 to return every item from `offset` onwards. (optional) (default to 0)
+let offset: number; //Number of matching items to skip. (optional) (default to 0)
 
 const { status, data } = await apiInstance.userMyContactsDetailed(
-    xDeviceId
+    xDeviceId,
+    limit,
+    offset
 );
 ```
 
@@ -437,6 +567,8 @@ const { status, data } = await apiInstance.userMyContactsDetailed(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **limit** | [**number**] | Maximum number of matching items to return. Omit it or send 0 to return every item from &#x60;offset&#x60; onwards. | (optional) defaults to 0|
+| **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
 
 
 ### Return type
@@ -457,6 +589,7 @@ const { status, data } = await apiInstance.userMyContactsDetailed(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**400** | Invalid pagination parameters |  -  |
 |**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -464,7 +597,7 @@ const { status, data } = await apiInstance.userMyContactsDetailed(
 # **userMyGroups**
 > UserGroupResponse userMyGroups()
 
-Get all groups that the authenticated user has joined.  ⚠️ **Known Limitation**: This endpoint returns a maximum of 500 groups due to a WhatsApp protocol limitation. The underlying whatsmeow library\'s `GetJoinedGroups()` function sends a single query to WhatsApp servers, which enforces this limit. This is not a bug in this API - it\'s a constraint imposed by WhatsApp\'s multi-device protocol. Users with more than 500 groups will only receive the first 500 groups.  For more details, see: https://github.com/tulir/whatsmeow/blob/main/group.go 
+Read group summaries for the selected account. Groups are ordered by case-insensitive name, then JID. Use GET /group/participants to read the members of one group. WhatsApp returns the joined groups in a single upstream query; GOWA filters those results and returns all of them unless `limit` is set. 
 
 ### Example
 
@@ -478,9 +611,15 @@ const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let search: string; //Case-insensitive substring of the group name or JID. (optional) (default to undefined)
+let limit: number; //Maximum number of matching items to return. Omit it or send 0 to return every item from `offset` onwards. (optional) (default to 0)
+let offset: number; //Number of matching items to skip. (optional) (default to 0)
 
 const { status, data } = await apiInstance.userMyGroups(
-    xDeviceId
+    xDeviceId,
+    search,
+    limit,
+    offset
 );
 ```
 
@@ -489,6 +628,9 @@ const { status, data } = await apiInstance.userMyGroups(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **search** | [**string**] | Case-insensitive substring of the group name or JID. | (optional) defaults to undefined|
+| **limit** | [**number**] | Maximum number of matching items to return. Omit it or send 0 to return every item from &#x60;offset&#x60; onwards. | (optional) defaults to 0|
+| **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
 
 
 ### Return type
@@ -509,6 +651,7 @@ const { status, data } = await apiInstance.userMyGroups(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**400** | Bad Request |  -  |
 |**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -516,6 +659,7 @@ const { status, data } = await apiInstance.userMyGroups(
 # **userMyNewsletter**
 > NewsletterResponse userMyNewsletter()
 
+Returns newsletters followed by the selected device, ordered by channel JID. GOWA selects the requested rows before requesting missing subscriber counts. If a detail lookup fails, the response keeps the count from the original list. 
 
 ### Example
 
@@ -529,9 +673,13 @@ const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let limit: number; //Maximum number of matching items to return. Omit it or send 0 to return every item from `offset` onwards. (optional) (default to 0)
+let offset: number; //Number of matching items to skip. (optional) (default to 0)
 
 const { status, data } = await apiInstance.userMyNewsletter(
-    xDeviceId
+    xDeviceId,
+    limit,
+    offset
 );
 ```
 
@@ -540,6 +688,8 @@ const { status, data } = await apiInstance.userMyNewsletter(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **limit** | [**number**] | Maximum number of matching items to return. Omit it or send 0 to return every item from &#x60;offset&#x60; onwards. | (optional) defaults to 0|
+| **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
 
 
 ### Return type
@@ -560,6 +710,7 @@ const { status, data } = await apiInstance.userMyNewsletter(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**400** | Invalid pagination parameters |  -  |
 |**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -667,6 +818,62 @@ const { status, data } = await apiInstance.userSubscribePresence(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Subscription accepted. This does not guarantee contact presence delivery. |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **userUnblock**
+> BlocklistResponse userUnblock(blockRequest)
+
+
+### Example
+
+```typescript
+import {
+    UserApi,
+    Configuration,
+    BlockRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new UserApi(configuration);
+
+let blockRequest: BlockRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.userUnblock(
+    blockRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **blockRequest** | **BlockRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**BlocklistResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Blocklist entries returned by WhatsApp for this unblock request. |  -  |
 |**400** | Bad Request |  -  |
 |**500** | Internal Server Error |  -  |
 

@@ -5,7 +5,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **number** |  | [optional] [default to undefined]
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
 **results** | [**SetDisappearingTimerResponseResults**](SetDisappearingTimerResponseResults.md) |  | [optional] [default to undefined]
@@ -16,7 +15,6 @@ Name | Type | Description | Notes
 import { SetDisappearingTimerResponse } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: SetDisappearingTimerResponse = {
-    status,
     code,
     message,
     results,

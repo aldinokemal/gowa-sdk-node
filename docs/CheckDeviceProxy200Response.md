@@ -1,4 +1,4 @@
-# LoginWithCodeResponse
+# CheckDeviceProxy200Response
 
 
 ## Properties
@@ -7,14 +7,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
-**results** | [**LoginWithCodeResponseResults**](LoginWithCodeResponseResults.md) |  | [optional] [default to undefined]
+**results** | [**CheckDeviceProxy200ResponseResults**](CheckDeviceProxy200ResponseResults.md) |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { LoginWithCodeResponse } from '@aldinokemal2104/gowa-sdk-node';
+import { CheckDeviceProxy200Response } from '@aldinokemal2104/gowa-sdk-node';
 
-const instance: LoginWithCodeResponse = {
+const instance: CheckDeviceProxy200Response = {
     code,
     message,
     results,

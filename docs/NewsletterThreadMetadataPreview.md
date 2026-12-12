@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **id** | **string** |  | [optional] [default to undefined]
 **type** | **string** |  | [optional] [default to undefined]
 **direct_path** | **string** |  | [optional] [default to undefined]
+**hash** | **string** | Base64-encoded image hash, an empty string for zero bytes, or null when unavailable. | [optional] [default to undefined]
 
 ## Example
 
@@ -20,6 +21,7 @@ const instance: NewsletterThreadMetadataPreview = {
     id,
     type,
     direct_path,
+    hash,
 };
 ```
 

@@ -24,8 +24,8 @@ const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
-let limit: number; //Maximum number of call logs to return (optional) (default to 25)
-let offset: number; //Number of call logs to skip (for pagination) (optional) (default to 0)
+let limit: number; //Maximum number of matching items to return. (optional) (default to 25)
+let offset: number; //Number of matching items to skip. (optional) (default to 0)
 let chatJid: string; //Only return calls belonging to this chat JID (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listCallLogs(
@@ -41,8 +41,8 @@ const { status, data } = await apiInstance.listCallLogs(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
-| **limit** | [**number**] | Maximum number of call logs to return | (optional) defaults to 25|
-| **offset** | [**number**] | Number of call logs to skip (for pagination) | (optional) defaults to 0|
+| **limit** | [**number**] | Maximum number of matching items to return. | (optional) defaults to 25|
+| **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
 | **chatJid** | [**string**] | Only return calls belonging to this chat JID | (optional) defaults to undefined|
 
 

@@ -5,7 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**Array&lt;NewsletterMessage&gt;**](NewsletterMessage.md) |  | [optional] [default to undefined]
+**data** | [**Array&lt;NewsletterMessage&gt;**](NewsletterMessage.md) |  | [default to undefined]
+**next_before** | **number** | Smallest server_id in this nonempty page. Pass as before to continue. Omitted on an empty page. | [optional] [default to undefined]
 
 ## Example
 
@@ -14,6 +15,7 @@ import { NewsletterMessagesResponseResults } from '@aldinokemal2104/gowa-sdk-nod
 
 const instance: NewsletterMessagesResponseResults = {
     data,
+    next_before,
 };
 ```
 

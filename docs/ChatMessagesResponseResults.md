@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**Array&lt;ChatMessage&gt;**](ChatMessage.md) |  | [optional] [default to undefined]
-**pagination** | [**ChatMessagesResponseResultsPagination**](ChatMessagesResponseResultsPagination.md) |  | [optional] [default to undefined]
-**chat_info** | [**Chat**](Chat.md) |  | [optional] [default to undefined]
+**data** | [**Array&lt;ChatMessage&gt;**](ChatMessage.md) |  | [default to undefined]
+**pagination** | [**OffsetPagination**](OffsetPagination.md) |  | [default to undefined]
+**chat_info** | [**Chat**](Chat.md) |  | [default to undefined]
 
 ## Example
 

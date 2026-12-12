@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**Array&lt;Newsletter&gt;**](Newsletter.md) |  | [optional] [default to undefined]
-**next_cursor** | **string** |  | [optional] [default to undefined]
-**has_more** | **boolean** |  | [optional] [default to undefined]
+**data** | [**Array&lt;Newsletter&gt;**](Newsletter.md) |  | [default to undefined]
+**next_cursor** | **string** | Present when has_more is true. Pass this token unchanged to the next request. | [optional] [default to undefined]
+**has_more** | **boolean** |  | [default to undefined]
 
 ## Example
 

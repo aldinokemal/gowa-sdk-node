@@ -5,10 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **number** |  | [optional] [default to undefined]
 **code** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
-**results** | **{ [key: string]: any; }** | Group information object (structure may vary) | [optional] [default to undefined]
+**results** | [**GroupInfoResponseResults**](GroupInfoResponseResults.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -16,7 +15,6 @@ Name | Type | Description | Notes
 import { GroupInfoResponse } from '@aldinokemal2104/gowa-sdk-node';
 
 const instance: GroupInfoResponse = {
-    status,
     code,
     message,
     results,

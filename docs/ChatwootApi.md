@@ -175,7 +175,7 @@ const { status, data } = await apiInstance.chatwootGetDeviceConfig(
 # **chatwootListConfigs**
 > ChatwootListConfigs200Response chatwootListConfigs()
 
-Returns every per-device Chatwoot routing config. API tokens are masked.
+Lists stored per-device Chatwoot routing configurations in device ID order. This management route is available when CHATWOOT_ENABLED is true and requires no device selector. Each row includes a masked API token and a boolean indicating whether a per-device webhook secret is set. 
 
 ### Example
 
@@ -188,11 +188,21 @@ import {
 const configuration = new Configuration();
 const apiInstance = new ChatwootApi(configuration);
 
-const { status, data } = await apiInstance.chatwootListConfigs();
+let limit: number; //Maximum number of matching items to return. Omit it or send 0 to return every item from `offset` onwards. (optional) (default to 0)
+let offset: number; //Number of matching items to skip. (optional) (default to 0)
+
+const { status, data } = await apiInstance.chatwootListConfigs(
+    limit,
+    offset
+);
 ```
 
 ### Parameters
-This endpoint does not have any parameters.
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **limit** | [**number**] | Maximum number of matching items to return. Omit it or send 0 to return every item from &#x60;offset&#x60; onwards. | (optional) defaults to 0|
+| **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
 
 
 ### Return type
@@ -213,6 +223,7 @@ This endpoint does not have any parameters.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Configs retrieved |  -  |
+|**400** | Invalid pagination parameters |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -1,21 +1,19 @@
-# LoginResponseResults
+# DeleteMessageRequest
 
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**qr_duration** | **number** |  | [optional] [default to undefined]
-**qr_link** | **string** |  | [optional] [default to undefined]
+**phone** | **string** | Phone number or group JID of the chat containing the message | [default to undefined]
 
 ## Example
 
 ```typescript
-import { LoginResponseResults } from '@aldinokemal2104/gowa-sdk-node';
+import { DeleteMessageRequest } from '@aldinokemal2104/gowa-sdk-node';
 
-const instance: LoginResponseResults = {
-    qr_duration,
-    qr_link,
+const instance: DeleteMessageRequest = {
+    phone,
 };
 ```
 

@@ -11,7 +11,9 @@ Name | Type | Description | Notes
 **jid** | **string** |  | [optional] [default to undefined]
 **created_at** | **string** |  | [optional] [default to undefined]
 **webhook_url** | **string** | Device-specific webhook URL echoed when provided on create | [optional] [default to undefined]
-**webhook_secret** | **string** | Device-specific webhook secret echoed when provided on create | [optional] [default to undefined]
+**proxy_url** | **string** | Device proxy URL with credentials masked, when configured. | [optional] [default to undefined]
+**webhook_secret_set** | **boolean** | Whether a device signing secret is configured. | [optional] [default to undefined]
+**webhook_headers_set** | **boolean** | Whether device-specific headers are configured. | [optional] [default to undefined]
 **webhook_events** | **string** | Device-specific event whitelist echoed when provided on create | [optional] [default to undefined]
 **webhook_insecure_skip_verify** | **boolean** | Device-specific TLS verification setting echoed when provided on create | [optional] [default to undefined]
 
@@ -27,7 +29,9 @@ const instance: DeviceAddResponseResults = {
     jid,
     created_at,
     webhook_url,
-    webhook_secret,
+    proxy_url,
+    webhook_secret_set,
+    webhook_headers_set,
     webhook_events,
     webhook_insecure_skip_verify,
 };

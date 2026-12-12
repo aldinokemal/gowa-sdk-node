@@ -8,16 +8,19 @@ All URIs are relative to *http://localhost:3000*
 |[**downloadMessageMedia**](#downloadmessagemedia) | **GET** /message/{message_id}/download | Download media from message|
 |[**forwardMessage**](#forwardmessage) | **POST** /message/{message_id}/forward | Forward Message|
 |[**markMessagePlayed**](#markmessageplayed) | **POST** /message/{message_id}/played | Mark an audio message as played|
+|[**pinMessage**](#pinmessage) | **POST** /message/{message_id}/pin | Pin message|
 |[**reactMessage**](#reactmessage) | **POST** /message/{message_id}/reaction | Send reaction to message|
 |[**readMessage**](#readmessage) | **POST** /message/{message_id}/read | Mark as read message|
 |[**revokeMessage**](#revokemessage) | **POST** /message/{message_id}/revoke | Revoke Message|
 |[**starMessage**](#starmessage) | **POST** /message/{message_id}/star | Star message|
+|[**unpinMessage**](#unpinmessage) | **POST** /message/{message_id}/unpin | Unpin message|
 |[**unstarMessage**](#unstarmessage) | **POST** /message/{message_id}/unstar | Unstar message|
 |[**updateMessage**](#updatemessage) | **POST** /message/{message_id}/update | Edit message by message ID before 15 minutes|
 
 # **deleteMessage**
-> SendResponse deleteMessage()
+> GenericResponse deleteMessage(deleteMessageRequest)
 
+Delete the message for the selected account only. The message must exist in the selected device’s storage for the specified chat.
 
 ### Example
 
@@ -25,20 +28,20 @@ All URIs are relative to *http://localhost:3000*
 import {
     MessageApi,
     Configuration,
-    RevokeMessageRequest
+    DeleteMessageRequest
 } from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new MessageApi(configuration);
 
 let messageId: string; //Message ID (default to undefined)
+let deleteMessageRequest: DeleteMessageRequest; //
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
-let revokeMessageRequest: RevokeMessageRequest; // (optional)
 
 const { status, data } = await apiInstance.deleteMessage(
     messageId,
-    xDeviceId,
-    revokeMessageRequest
+    deleteMessageRequest,
+    xDeviceId
 );
 ```
 
@@ -46,14 +49,14 @@ const { status, data } = await apiInstance.deleteMessage(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **revokeMessageRequest** | **RevokeMessageRequest**|  | |
+| **deleteMessageRequest** | **DeleteMessageRequest**|  | |
 | **messageId** | [**string**] | Message ID | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
 
 ### Return type
 
-**SendResponse**
+**GenericResponse**
 
 ### Authorization
 
@@ -137,7 +140,7 @@ const { status, data } = await apiInstance.downloadMessageMedia(
 # **forwardMessage**
 > SendResponse forwardMessage()
 
-Forward a message that exists in local chat storage to another chat by message ID. Text and standard media types (image, video, video note, audio, document, sticker) are supported. Media references are reused when possible; stale refs trigger an automatic re-upload fallback. If the source media has expired on WhatsApp\'s servers, the re-upload first asks the phone for the file, which needs the phone online and can take up to 30 seconds. 
+Forward a message that exists in local chat storage to another chat by message ID. Text and standard media types (image, video, video note, audio, document, sticker) are supported. Media references are reused by default. Set `force_reupload` before sending if the references are stale. Forwarding media to a newsletter always re-uploads it. The forward handler does not retry with a new message ID after a missing acknowledgement. If the source media has expired on WhatsApp\'s servers, the re-upload first asks the phone for the file, which needs the phone online and can take up to 30 seconds. 
 
 ### Example
 
@@ -153,11 +156,13 @@ const apiInstance = new MessageApi(configuration);
 
 let messageId: string; //Source message ID from chat storage (default to undefined)
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let idempotencyKey: string; //Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\'s `message_id` without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original `schedule_id` and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  (optional) (default to undefined)
 let forwardMessageRequest: ForwardMessageRequest; // (optional)
 
 const { status, data } = await apiInstance.forwardMessage(
     messageId,
     xDeviceId,
+    idempotencyKey,
     forwardMessageRequest
 );
 ```
@@ -169,6 +174,7 @@ const { status, data } = await apiInstance.forwardMessage(
 | **forwardMessageRequest** | **ForwardMessageRequest**|  | |
 | **messageId** | [**string**] | Source message ID from chat storage | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **idempotencyKey** | [**string**] | Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\&#39;s &#x60;message_id&#x60; without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original &#x60;schedule_id&#x60; and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -249,6 +255,66 @@ const { status, data } = await apiInstance.markMessagePlayed(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Played receipt sent |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **pinMessage**
+> SendResponse pinMessage(pinMessageRequest)
+
+Request that WhatsApp pin a message for everyone in the chat. The target must exist in the selected device’s chat storage. Group permissions may restrict pinning.
+
+### Example
+
+```typescript
+import {
+    MessageApi,
+    Configuration,
+    PinMessageRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new MessageApi(configuration);
+
+let messageId: string; //Message ID (default to undefined)
+let pinMessageRequest: PinMessageRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.pinMessage(
+    messageId,
+    pinMessageRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **pinMessageRequest** | **PinMessageRequest**|  | |
+| **messageId** | [**string**] | Message ID | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Request sent to WhatsApp |  -  |
 |**400** | Bad Request |  -  |
 |**500** | Internal Server Error |  -  |
 
@@ -433,8 +499,9 @@ const { status, data } = await apiInstance.revokeMessage(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starMessage**
-> GenericResponse starMessage()
+> GenericResponse starMessage(starMessageRequest)
 
+Star a message. The message must exist in the selected device’s storage for the specified chat.
 
 ### Example
 
@@ -442,20 +509,20 @@ const { status, data } = await apiInstance.revokeMessage(
 import {
     MessageApi,
     Configuration,
-    ReadMessageRequest
+    StarMessageRequest
 } from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new MessageApi(configuration);
 
 let messageId: string; //Message ID (default to undefined)
+let starMessageRequest: StarMessageRequest; //
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
-let readMessageRequest: ReadMessageRequest; // (optional)
 
 const { status, data } = await apiInstance.starMessage(
     messageId,
-    xDeviceId,
-    readMessageRequest
+    starMessageRequest,
+    xDeviceId
 );
 ```
 
@@ -463,7 +530,7 @@ const { status, data } = await apiInstance.starMessage(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **readMessageRequest** | **ReadMessageRequest**|  | |
+| **starMessageRequest** | **StarMessageRequest**|  | |
 | **messageId** | [**string**] | Message ID | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 
@@ -491,9 +558,10 @@ const { status, data } = await apiInstance.starMessage(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **unstarMessage**
-> GenericResponse unstarMessage()
+# **unpinMessage**
+> SendResponse unpinMessage(starMessageRequest)
 
+Request that WhatsApp unpin a message for everyone in the chat. The target must exist in the selected device’s chat storage.
 
 ### Example
 
@@ -501,20 +569,20 @@ const { status, data } = await apiInstance.starMessage(
 import {
     MessageApi,
     Configuration,
-    ReadMessageRequest
+    StarMessageRequest
 } from '@aldinokemal2104/gowa-sdk-node';
 
 const configuration = new Configuration();
 const apiInstance = new MessageApi(configuration);
 
 let messageId: string; //Message ID (default to undefined)
+let starMessageRequest: StarMessageRequest; //
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
-let readMessageRequest: ReadMessageRequest; // (optional)
 
-const { status, data } = await apiInstance.unstarMessage(
+const { status, data } = await apiInstance.unpinMessage(
     messageId,
-    xDeviceId,
-    readMessageRequest
+    starMessageRequest,
+    xDeviceId
 );
 ```
 
@@ -522,7 +590,67 @@ const { status, data } = await apiInstance.unstarMessage(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **readMessageRequest** | **ReadMessageRequest**|  | |
+| **starMessageRequest** | **StarMessageRequest**|  | |
+| **messageId** | [**string**] | Message ID | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Request sent to WhatsApp |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **unstarMessage**
+> GenericResponse unstarMessage(starMessageRequest)
+
+Remove the star from a message. The message must exist in the selected device’s storage for the specified chat.
+
+### Example
+
+```typescript
+import {
+    MessageApi,
+    Configuration,
+    StarMessageRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new MessageApi(configuration);
+
+let messageId: string; //Message ID (default to undefined)
+let starMessageRequest: StarMessageRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.unstarMessage(
+    messageId,
+    starMessageRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **starMessageRequest** | **StarMessageRequest**|  | |
 | **messageId** | [**string**] | Message ID | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
 

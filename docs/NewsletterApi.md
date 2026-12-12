@@ -9,7 +9,7 @@ All URIs are relative to *http://localhost:3000*
 |[**getNewsletterInfo**](#getnewsletterinfo) | **GET** /newsletter/info | Get newsletter (channel) metadata|
 |[**getNewsletterMessageUpdates**](#getnewslettermessageupdates) | **GET** /newsletter/message-updates | Get newsletter message counters|
 |[**getNewsletterMessages**](#getnewslettermessages) | **GET** /newsletter/messages | Get latest newsletter (channel) messages|
-|[**listNewsletterLiveUpdates**](#listnewsletterliveupdates) | **GET** /newsletter/live-updates | List live updates subscriptions of the device|
+|[**listNewsletterLiveUpdates**](#listnewsletterliveupdates) | **GET** /newsletter/live-updates | List newsletter live-update subscriptions|
 |[**searchNewsletterDirectory**](#searchnewsletterdirectory) | **GET** /newsletter/directory | Browse or search the public channel directory|
 |[**subscribeNewsletterLiveUpdates**](#subscribenewsletterliveupdates) | **POST** /newsletter/live-updates | Subscribe to newsletter live updates|
 |[**unfollowNewsletter**](#unfollownewsletter) | **POST** /newsletter/unfollow | Unfollow newsletter|
@@ -190,9 +190,9 @@ const { status, data } = await apiInstance.getNewsletterInfo(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getNewsletterMessageUpdates**
-> NewsletterMessagesResponse getNewsletterMessageUpdates()
+> NewsletterMessageUpdatesResponse getNewsletterMessageUpdates()
 
-Returns only the counters (forwards and reactions per emoji) of the messages after `after`, without message content. Cheaper than re-fetching messages to refresh engagement. Does not require following. 
+Returns only the counters (forwards and reactions per emoji) of the messages after `after`, without message content. Cheaper than re-fetching messages to refresh engagement. Does not require following. Pass `next_after` to `after` and keep `since` unchanged across pages. Continue until an empty page. 
 
 ### Example
 
@@ -206,10 +206,10 @@ const configuration = new Configuration();
 const apiInstance = new NewsletterApi(configuration);
 
 let newsletterId: string; // (default to undefined)
-let after: number; //Return updates for messages with a server ID greater than this one (default to undefined)
+let after: number; //Exclusive lower bound on message server ID. Start with a known positive server ID. (default to undefined)
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
-let count: number; // (optional) (default to 50)
-let since: number; //Unix timestamp (seconds); only messages updated after it (optional) (default to undefined)
+let count: number; // (optional) (default to 25)
+let since: number; //Unix timestamp in seconds for the update filter. Keep this value fixed during traversal. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getNewsletterMessageUpdates(
     newsletterId,
@@ -225,15 +225,15 @@ const { status, data } = await apiInstance.getNewsletterMessageUpdates(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **newsletterId** | [**string**] |  | defaults to undefined|
-| **after** | [**number**] | Return updates for messages with a server ID greater than this one | defaults to undefined|
+| **after** | [**number**] | Exclusive lower bound on message server ID. Start with a known positive server ID. | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
-| **count** | [**number**] |  | (optional) defaults to 50|
-| **since** | [**number**] | Unix timestamp (seconds); only messages updated after it | (optional) defaults to undefined|
+| **count** | [**number**] |  | (optional) defaults to 25|
+| **since** | [**number**] | Unix timestamp in seconds for the update filter. Keep this value fixed during traversal. | (optional) defaults to undefined|
 
 
 ### Return type
 
-**NewsletterMessagesResponse**
+**NewsletterMessageUpdatesResponse**
 
 ### Authorization
 
@@ -257,7 +257,7 @@ const { status, data } = await apiInstance.getNewsletterMessageUpdates(
 # **getNewsletterMessages**
 > NewsletterMessagesResponse getNewsletterMessages()
 
-Fetches the latest messages posted in a newsletter (channel) directly from WhatsApp servers. Following the channel is not required. The server keeps roughly the last 30 days of posts; `views_count` is only reported to channel admins and is 0 otherwise. 
+Fetches the latest messages posted in a newsletter (channel) directly from WhatsApp servers. Following the channel is not required. The server keeps roughly the last 30 days of posts; `views_count` is only reported to channel admins and is 0 otherwise. For older messages, use `next_before` as the next request\'s `before`. Continue after a short page. An empty page ends the traversal. 
 
 ### Example
 
@@ -272,8 +272,8 @@ const apiInstance = new NewsletterApi(configuration);
 
 let newsletterId: string; // (default to undefined)
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
-let count: number; //Number of messages to return (default 50, max 100) (optional) (default to 50)
-let before: number; //Fetch messages older than this message server ID, used for pagination (optional) (default to undefined)
+let count: number; //Maximum number of messages in one page. (optional) (default to 25)
+let before: number; //Exclusive upper bound on message server ID. Omit on the first page. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getNewsletterMessages(
     newsletterId,
@@ -289,8 +289,8 @@ const { status, data } = await apiInstance.getNewsletterMessages(
 |------------- | ------------- | ------------- | -------------|
 | **newsletterId** | [**string**] |  | defaults to undefined|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
-| **count** | [**number**] | Number of messages to return (default 50, max 100) | (optional) defaults to 50|
-| **before** | [**number**] | Fetch messages older than this message server ID, used for pagination | (optional) defaults to undefined|
+| **count** | [**number**] | Maximum number of messages in one page. | (optional) defaults to 25|
+| **before** | [**number**] | Exclusive upper bound on message server ID. Omit on the first page. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -319,6 +319,7 @@ const { status, data } = await apiInstance.getNewsletterMessages(
 # **listNewsletterLiveUpdates**
 > NewsletterLiveUpdatesListResponse listNewsletterLiveUpdates()
 
+Returns subscriptions registered for renewal on the selected device, ordered by channel JID. A subscription remains listed while renewal is retried, even if its previous grant has expired. The total counts these registrations. 
 
 ### Example
 
@@ -332,9 +333,13 @@ const configuration = new Configuration();
 const apiInstance = new NewsletterApi(configuration);
 
 let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let limit: number; //Maximum number of matching items to return. Omit it or send 0 to return every item from `offset` onwards. (optional) (default to 0)
+let offset: number; //Number of matching items to skip. (optional) (default to 0)
 
 const { status, data } = await apiInstance.listNewsletterLiveUpdates(
-    xDeviceId
+    xDeviceId,
+    limit,
+    offset
 );
 ```
 
@@ -343,6 +348,8 @@ const { status, data } = await apiInstance.listNewsletterLiveUpdates(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **limit** | [**number**] | Maximum number of matching items to return. Omit it or send 0 to return every item from &#x60;offset&#x60; onwards. | (optional) defaults to 0|
+| **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
 
 
 ### Return type
@@ -371,7 +378,7 @@ const { status, data } = await apiInstance.listNewsletterLiveUpdates(
 # **searchNewsletterDirectory**
 > NewsletterDirectoryResponse searchNewsletterDirectory()
 
-Mirrors the \"Find channels\" screen of the official clients. Without `search_text` it browses a `view` and requires at least one country code; with `search_text` it searches channels by name (country codes are not supported by the search). Paginate with `cursor` while `has_more` is true. Uses undocumented WhatsApp queries captured from WhatsApp Web, which may change without notice. 
+Mirrors the \"Find channels\" screen of the official clients. Without `search_text` it browses a `view` and requires at least one country code; with `search_text` it searches channels by name (country codes are not supported by the search). While `has_more` is true, pass the opaque `next_cursor` back unchanged as `cursor`, preserving the device and all filters. Stop when `has_more` is false. Uses undocumented WhatsApp queries captured from WhatsApp Web, which may change without notice. 
 
 ### Example
 
@@ -389,8 +396,8 @@ let view: 'RECOMMENDED' | 'TRENDING' | 'POPULAR' | 'NEW' | 'FEATURED'; // (optio
 let searchText: string; // (optional) (default to undefined)
 let countryCodes: Array<string>; //ISO 3166-1 alpha-2 codes, repeated or comma separated. Required when browsing a view. (optional) (default to undefined)
 let categories: Array<'BUSINESS' | 'ENTERTAINMENT' | 'LIFESTYLE' | 'NEWS' | 'ORGANIZATIONS' | 'PEOPLE' | 'SPORTS'>; // (optional) (default to undefined)
-let limit: number; // (optional) (default to 20)
-let cursor: string; //next_cursor from the previous page (optional) (default to undefined)
+let limit: number; // (optional) (default to 25)
+let cursor: string; //Opaque next_cursor from the previous page, URL-encoded as a query value. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.searchNewsletterDirectory(
     xDeviceId,
@@ -412,8 +419,8 @@ const { status, data } = await apiInstance.searchNewsletterDirectory(
 | **searchText** | [**string**] |  | (optional) defaults to undefined|
 | **countryCodes** | **Array&lt;string&gt;** | ISO 3166-1 alpha-2 codes, repeated or comma separated. Required when browsing a view. | (optional) defaults to undefined|
 | **categories** | **Array<&#39;BUSINESS&#39; &#124; &#39;ENTERTAINMENT&#39; &#124; &#39;LIFESTYLE&#39; &#124; &#39;NEWS&#39; &#124; &#39;ORGANIZATIONS&#39; &#124; &#39;PEOPLE&#39; &#124; &#39;SPORTS&#39;>** |  | (optional) defaults to undefined|
-| **limit** | [**number**] |  | (optional) defaults to 20|
-| **cursor** | [**string**] | next_cursor from the previous page | (optional) defaults to undefined|
+| **limit** | [**number**] |  | (optional) defaults to 25|
+| **cursor** | [**string**] | Opaque next_cursor from the previous page, URL-encoded as a query value. | (optional) defaults to undefined|
 
 
 ### Return type
