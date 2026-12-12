@@ -14,19 +14,21 @@ once that dist-tag exists. An OpenAPI version that collides with an immutable
 package from the old versioning policy must advance to an unused version.
 
 ```ts
-import { AppApi, Configuration } from "@aldinokemal2104/gowa-sdk-node";
+import { DeviceApi, Configuration } from "@aldinokemal2104/gowa-sdk-node";
 
-const app = new AppApi(new Configuration({ basePath: "http://localhost:3000" }));
-const { data } = await app.appStatus("your-device-id");
+const devices = new DeviceApi(new Configuration({ basePath: "http://localhost:3000" }));
+const { data } = await devices.getDeviceStatus("your-device-id");
 ```
 
 Set `username` and `password` in `Configuration` if your GOWA server uses HTTP
-Basic authentication. See the [REST API contract](https://github.com/aldinokemal/go-whatsapp-web-multidevice/blob/v9.11.0/docs/openapi.yaml)
+Basic authentication. See the [REST API contract](https://github.com/aldinokemal/go-whatsapp-web-multidevice/blob/v10.0.0/docs/openapi.yaml)
 for device-scoped routes and request fields.
 
 The GitHub Packages SDK remains under `@aldinokemal/sdk-node-whatsapp-web-multidevice`.
 Use the new import above when upgrading. Review positional method arguments
-against the generated TypeScript signatures when upgrading from the 8.x SDK.
+against the generated TypeScript signatures. In v10, send methods such as
+`sendAudio` accept an optional idempotency key after the device ID. Pass
+`undefined` in that position to omit the key when supplying later arguments.
 
 ## Releases
 
