@@ -21,7 +21,7 @@ const { data } = await devices.getDeviceStatus("your-device-id");
 ```
 
 Set `username` and `password` in `Configuration` if your GOWA server uses HTTP
-Basic authentication. See the [REST API contract](https://github.com/aldinokemal/go-whatsapp-web-multidevice/blob/v10.0.0/docs/openapi.yaml)
+Basic authentication. See the [REST API contract](https://github.com/aldinokemal/go-whatsapp-web-multidevice/blob/v10.2.0/docs/openapi.yaml)
 for device-scoped routes and request fields.
 
 The GitHub Packages SDK remains under `@aldinokemal/sdk-node-whatsapp-web-multidevice`.
@@ -29,6 +29,14 @@ Use the new import above when upgrading. Review positional method arguments
 against the generated TypeScript signatures. In v10, send methods such as
 `sendAudio` accept an optional idempotency key after the device ID. Pass
 `undefined` in that position to omit the key when supplying later arguments.
+
+## Voice calls in v10.2.0
+
+Use the v10.2.0 client with a compatible server. Check the selected device
+with `await new CallApi(config).getVoiceCallStatus("desk")`. The server must have
+`WHATSAPP_VOIP_ENABLED=true` for voice control. Send the media token only
+with commands for the originating call and device. Real-time audio needs a
+WebSocket client. See the [voice guide](https://docs.gowaoss.dev/examples/voice-calls).
 
 ## Releases
 
