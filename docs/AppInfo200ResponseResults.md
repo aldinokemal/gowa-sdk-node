@@ -16,6 +16,9 @@ Name | Type | Description | Notes
 **scheduled_sends** | **boolean** | Whether send endpoints accept schedule fields and the /send/schedules routes exist | [optional] [default to undefined]
 **device_proxy** | **boolean** | Whether devices accept their own proxy (proxy_url on POST /devices and the /devices/{device_id}/proxy routes). Absent before v10. | [optional] [default to undefined]
 **login_code_body** | **boolean** | Whether the pairing phone number can be sent in the request body. | [optional] [default to undefined]
+**voip** | [**AppInfo200ResponseResultsVoip**](AppInfo200ResponseResultsVoip.md) |  | [optional] [default to undefined]
+**voice_calls** | **boolean** | Direct voice controls and browser audio are available on this server. Each device must also meet the proxy and login requirements. | [optional] [default to false]
+**call_media** | **boolean** | Playback and recording are available for opted-in calls. | [optional] [default to false]
 **webhook_headers** | **boolean** | Whether device webhooks accept webhook_headers and several comma-separated URLs. Absent before v10. | [optional] [default to undefined]
 
 ## Example
@@ -35,6 +38,9 @@ const instance: AppInfo200ResponseResults = {
     scheduled_sends,
     device_proxy,
     login_code_body,
+    voip,
+    voice_calls,
+    call_media,
     webhook_headers,
 };
 ```

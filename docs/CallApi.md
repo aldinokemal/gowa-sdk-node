@@ -4,8 +4,316 @@ All URIs are relative to *http://localhost:3000*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**answerVoiceCall**](#answervoicecall) | **POST** /call/answer | Answer a ringing 1:1 voice call (beta)|
+|[**controlCallMedia**](#controlcallmedia) | **POST** /call/media | Play audio or control recording on an opted-in call (beta)|
+|[**downloadCallRecording**](#downloadcallrecording) | **GET** /call/recording | Download the completed recording as stereo WAV (beta)|
+|[**getVoiceCallStatus**](#getvoicecallstatus) | **GET** /call/status | Inspect the current or last ended voice call (beta)|
+|[**hangupVoiceCall**](#hangupvoicecall) | **POST** /call/hangup | End an answered call or cancel an outgoing call (beta)|
 |[**listCallLogs**](#listcalllogs) | **GET** /call/logs | Get list of call logs|
+|[**openVoiceCallAudio**](#openvoicecallaudio) | **GET** /call/audio | Upgrade to a bidirectional voice WebSocket (beta)|
 |[**rejectCall**](#rejectcall) | **POST** /call/reject | Reject an incoming call|
+|[**startVoiceCall**](#startvoicecall) | **POST** /call/start | Start a 1:1 voice call (beta)|
+
+# **answerVoiceCall**
+> VoiceCallResponse answerVoiceCall(answerVoiceCallRequest)
+
+Requires WHATSAPP_VOIP_ENABLED=true. Use the call_id from the selected device\'s call.offer webhook or ringing status. Auto-reject takes precedence when enabled. 
+
+### Example
+
+```typescript
+import {
+    CallApi,
+    Configuration,
+    AnswerVoiceCallRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new CallApi(configuration);
+
+let answerVoiceCallRequest: AnswerVoiceCallRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.answerVoiceCall(
+    answerVoiceCallRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **answerVoiceCallRequest** | **AnswerVoiceCallRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**VoiceCallResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Voice call status for the selected device |  -  |
+|**400** | Invalid call ID or missing device selection |  -  |
+|**404** | No matching call on this device |  -  |
+|**409** | Device unavailable or call is no longer ringing |  -  |
+|**500** | Could not send the answer |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **controlCallMedia**
+> VoiceCallResponse controlCallMedia()
+
+Use the media_token from start or answer with media_control=true. Send play as multipart with one audio upload. Other actions accept JSON or multipart. Recording requires consent=true and starts after acceptance. A completed recording can be discarded even after hangup. 
+
+### Example
+
+```typescript
+import {
+    CallApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new CallApi(configuration);
+
+let xCallToken: string; //Private media_token issued to this call\'s controller (default to undefined)
+let callId: string; // (default to undefined)
+let action: string; // (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let audio: File; //Required for play. WAV or MP3, up to 8 MiB and 120 seconds. (optional) (default to undefined)
+let consent: boolean; //Must be true for start_recording after everyone agrees. (optional) (default to undefined)
+
+const { status, data } = await apiInstance.controlCallMedia(
+    xCallToken,
+    callId,
+    action,
+    xDeviceId,
+    audio,
+    consent
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **xCallToken** | [**string**] | Private media_token issued to this call\&#39;s controller | defaults to undefined|
+| **callId** | [**string**] |  | defaults to undefined|
+| **action** | [**string**]**Array<&#39;play&#39; &#124; &#39;stop_playback&#39; &#124; &#39;start_recording&#39; &#124; &#39;stop_recording&#39; &#124; &#39;discard_recording&#39;>** |  | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **audio** | [**File**] | Required for play. WAV or MP3, up to 8 MiB and 120 seconds. | (optional) defaults to undefined|
+| **consent** | [**boolean**] | Must be true for start_recording after everyone agrees. | (optional) defaults to undefined|
+
+
+### Return type
+
+**VoiceCallResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: multipart/form-data, application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Voice call status for the selected device |  -  |
+|**400** | Invalid action, upload or consent |  -  |
+|**404** | No matching call or media token |  -  |
+|**409** | Device or call unavailable for this action |  -  |
+|**500** | FFmpeg unavailable for playback |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **downloadCallRecording**
+> File downloadCallRecording()
+
+The left channel is local audio and the right channel is the peer. One completed recording is held in memory per client for up to 10 minutes. 
+
+### Example
+
+```typescript
+import {
+    CallApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new CallApi(configuration);
+
+let xCallToken: string; //Private media_token issued to this call\'s controller (default to undefined)
+let callId: string; // (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.downloadCallRecording(
+    xCallToken,
+    callId,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **xCallToken** | [**string**] | Private media_token issued to this call\&#39;s controller | defaults to undefined|
+| **callId** | [**string**] |  | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**File**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: audio/wav
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | 16 kHz PCM16 stereo WAV |  -  |
+|**400** | Invalid call ID or missing device selection |  -  |
+|**404** | Recording unavailable or wrong token |  -  |
+|**409** | Device unavailable |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getVoiceCallStatus**
+> VoiceCallResponse getVoiceCallStatus()
+
+Requires WHATSAPP_VOIP_ENABLED=true. Returns idle when no call is known. Call state and audio counters are cleared on disconnect. 
+
+### Example
+
+```typescript
+import {
+    CallApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new CallApi(configuration);
+
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.getVoiceCallStatus(
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**VoiceCallResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Voice call status for the selected device |  -  |
+|**400** | Missing device selection |  -  |
+|**409** | Device unavailable for calls |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **hangupVoiceCall**
+> VoiceCallResponse hangupVoiceCall(hangupVoiceCallRequest)
+
+Requires WHATSAPP_VOIP_ENABLED=true. Use /call/reject for an unanswered incoming call.
+
+### Example
+
+```typescript
+import {
+    CallApi,
+    Configuration,
+    HangupVoiceCallRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new CallApi(configuration);
+
+let hangupVoiceCallRequest: HangupVoiceCallRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.hangupVoiceCall(
+    hangupVoiceCallRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **hangupVoiceCallRequest** | **HangupVoiceCallRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**VoiceCallResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Voice call status for the selected device |  -  |
+|**400** | Invalid call ID or missing device selection |  -  |
+|**404** | No matching call on this device |  -  |
+|**409** | Device unavailable or call cannot be ended in its current state |  -  |
+|**500** | Local media stopped but the termination signal failed |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listCallLogs**
 > CallLogListResponse listCallLogs()
@@ -70,6 +378,64 @@ const { status, data } = await apiInstance.listCallLogs(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **openVoiceCallAudio**
+> openVoiceCallAudio()
+
+Requires a start or answer response with browser_audio enabled. Use the dashboard WebSocket authentication and trusted origin rules. Send the one-use audio_token as the first text frame within 5 seconds. After the server replies ready, exchange binary mono PCM at 16 kHz, signed 16-bit little-endian. Send 960 samples (1920 bytes) per message. Closing the audio socket ends the call. See docs/voice-calls.md. 
+
+### Example
+
+```typescript
+import {
+    CallApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new CallApi(configuration);
+
+let deviceId: string; //Exact device slot that started or answered this call (default to undefined)
+let callId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.openVoiceCallAudio(
+    deviceId,
+    callId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **deviceId** | [**string**] | Exact device slot that started or answered this call | defaults to undefined|
+| **callId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**101** | WebSocket upgraded, waiting for the one-use token |  -  |
+|**400** | Missing call or mismatched device selection |  -  |
+|**401** | Authentication required |  -  |
+|**403** | Browser origin is not trusted |  -  |
+|**426** | A WebSocket upgrade is required |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **rejectCall**
 > GenericResponse rejectCall(rejectCallRequest)
 
@@ -124,6 +490,64 @@ const { status, data } = await apiInstance.rejectCall(
 |**200** | Call rejected successfully |  -  |
 |**400** | Bad Request (missing or invalid fields) |  -  |
 |**500** | Internal Server Error (call already ended, not connected, etc.) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **startVoiceCall**
+> VoiceCallResponse startVoiceCall(startVoiceCallRequest)
+
+Requires WHATSAPP_VOIP_ENABLED=true and a direct connection. Only one call can run per device. A successful response does not guarantee acceptance or two-way audio. Check /call/status before retrying. 
+
+### Example
+
+```typescript
+import {
+    CallApi,
+    Configuration,
+    StartVoiceCallRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new CallApi(configuration);
+
+let startVoiceCallRequest: StartVoiceCallRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.startVoiceCall(
+    startVoiceCallRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **startVoiceCallRequest** | **StartVoiceCallRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**VoiceCallResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Voice call status for the selected device |  -  |
+|**400** | Invalid target or missing device selection |  -  |
+|**409** | Device busy or unavailable for calls |  -  |
+|**500** | Could not send the offer |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
