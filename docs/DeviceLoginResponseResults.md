@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **device_id** | **string** |  | [optional] [default to undefined]
-**qr_link** | **string** |  | [optional] [default to undefined]
+**qr_link** | **string** | QR image URL. Send Basic Auth when /app/info reports statics_require_auth as true. | [optional] [default to undefined]
 **qr_duration** | **number** |  | [optional] [default to undefined]
 
 ## Example

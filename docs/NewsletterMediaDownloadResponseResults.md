@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **mime_type** | **string** |  | [optional] [default to undefined]
 **filename** | **string** |  | [optional] [default to undefined]
 **file_path** | **string** | Local server path where the downloaded media was saved | [optional] [default to undefined]
-**file_url** | **string** | Public URL for the saved media file | [optional] [default to undefined]
+**file_url** | **string** | URL for the saved file under /statics. Send Basic Auth when /app/info reports statics_require_auth as true. | [optional] [default to undefined]
 **file_size** | **number** |  | [optional] [default to undefined]
 
 ## Example

@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **version** | **string** |  | [optional] [default to undefined]
 **os** | **string** |  | [optional] [default to undefined]
 **base_path** | **string** |  | [optional] [default to undefined]
+**statics_require_auth** | **boolean** | When true, GET and HEAD requests for QR images and files under /statics require the same Basic Auth credentials as the API. Older servers omit this field. | [optional] [default to false]
 **max_file_size** | **number** | Max document upload size in bytes | [optional] [default to undefined]
 **max_video_size** | **number** | Max video upload size in bytes | [optional] [default to undefined]
 **max_image_size** | **number** | Max image upload size in bytes | [optional] [default to undefined]
@@ -26,6 +27,7 @@ const instance: AppInfo200ResponseResults = {
     version,
     os,
     base_path,
+    statics_require_auth,
     max_file_size,
     max_video_size,
     max_image_size,

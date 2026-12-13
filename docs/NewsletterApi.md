@@ -18,7 +18,7 @@ All URIs are relative to *http://localhost:3000*
 # **downloadNewsletterMessageMedia**
 > NewsletterMediaDownloadResponse downloadNewsletterMessageMedia()
 
-Fetches one newsletter message directly from WhatsApp by server ID, downloads its media to the server\'s statics directory, and returns the saved file metadata and public URL. Supported media types are images, videos, video notes, audio, documents, and stickers. 
+Fetches one newsletter message directly from WhatsApp by server ID, downloads its media to the server\'s statics directory, and returns the saved file metadata and download URL. Supported media types are images, videos, video notes, audio, documents, and stickers. 
 
 ### Example
 
