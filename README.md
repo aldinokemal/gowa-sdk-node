@@ -37,8 +37,9 @@ Clients generated from this contract include Blast operations on `SendApi`.
 Check `GET /app/info` for `results.blast_sends` before using them.
 Call `previewBlast(csv, deviceId)` with a CSV `File` to discover column names.
 For a full preview, also pass the campaign name, message type, template and
-any attachment. Match the returned `results.sender_ref` to the selected
-device's `sender_ref` before confirming recipient consent. If either is missing
+any attachment. Compare `results.sender_ref` with `GET /devices/{device_id}`
+before confirming recipient consent. The default device list omits this
+field for compatibility with older clients. If either value is missing
 or they differ, refresh the device and preview again.
 
 Pass the device ID, idempotency key and matching sender reference as the fourth,
