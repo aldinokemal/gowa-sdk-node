@@ -32,7 +32,7 @@ const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
 let answerVoiceCallRequest: AnswerVoiceCallRequest; //
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.answerVoiceCall(
     answerVoiceCallRequest,
@@ -45,7 +45,7 @@ const { status, data } = await apiInstance.answerVoiceCall(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **answerVoiceCallRequest** | **AnswerVoiceCallRequest**|  | |
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -92,7 +92,7 @@ const apiInstance = new CallApi(configuration);
 let xCallToken: string; //Private media_token issued to this call\'s controller (default to undefined)
 let callId: string; // (default to undefined)
 let action: string; // (default to undefined)
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 let audio: File; //Required for play. WAV or MP3, up to 8 MiB and 120 seconds. (optional) (default to undefined)
 let consent: boolean; //Must be true for start_recording after everyone agrees. (optional) (default to undefined)
 
@@ -113,7 +113,7 @@ const { status, data } = await apiInstance.controlCallMedia(
 | **xCallToken** | [**string**] | Private media_token issued to this call\&#39;s controller | defaults to undefined|
 | **callId** | [**string**] |  | defaults to undefined|
 | **action** | [**string**]**Array<&#39;play&#39; &#124; &#39;stop_playback&#39; &#124; &#39;start_recording&#39; &#124; &#39;stop_recording&#39; &#124; &#39;discard_recording&#39;>** |  | defaults to undefined|
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 | **audio** | [**File**] | Required for play. WAV or MP3, up to 8 MiB and 120 seconds. | (optional) defaults to undefined|
 | **consent** | [**boolean**] | Must be true for start_recording after everyone agrees. | (optional) defaults to undefined|
 
@@ -161,7 +161,7 @@ const apiInstance = new CallApi(configuration);
 
 let xCallToken: string; //Private media_token issued to this call\'s controller (default to undefined)
 let callId: string; // (default to undefined)
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.downloadCallRecording(
     xCallToken,
@@ -176,7 +176,7 @@ const { status, data } = await apiInstance.downloadCallRecording(
 |------------- | ------------- | ------------- | -------------|
 | **xCallToken** | [**string**] | Private media_token issued to this call\&#39;s controller | defaults to undefined|
 | **callId** | [**string**] |  | defaults to undefined|
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -219,7 +219,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getVoiceCallStatus(
     xDeviceId
@@ -230,7 +230,7 @@ const { status, data } = await apiInstance.getVoiceCallStatus(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -274,7 +274,7 @@ const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
 let hangupVoiceCallRequest: HangupVoiceCallRequest; //
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.hangupVoiceCall(
     hangupVoiceCallRequest,
@@ -287,7 +287,7 @@ const { status, data } = await apiInstance.hangupVoiceCall(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **hangupVoiceCallRequest** | **HangupVoiceCallRequest**|  | |
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -331,7 +331,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 let limit: number; //Maximum number of matching items to return. (optional) (default to 25)
 let offset: number; //Number of matching items to skip. (optional) (default to 0)
 let chatJid: string; //Only return calls belonging to this chat JID (optional) (default to undefined)
@@ -348,7 +348,7 @@ const { status, data } = await apiInstance.listCallLogs(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 | **limit** | [**number**] | Maximum number of matching items to return. | (optional) defaults to 25|
 | **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
 | **chatJid** | [**string**] | Only return calls belonging to this chat JID | (optional) defaults to undefined|
@@ -454,7 +454,7 @@ const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
 let rejectCallRequest: RejectCallRequest; //
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.rejectCall(
     rejectCallRequest,
@@ -467,7 +467,7 @@ const { status, data } = await apiInstance.rejectCall(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **rejectCallRequest** | **RejectCallRequest**|  | |
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -511,7 +511,7 @@ const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
 let startVoiceCallRequest: StartVoiceCallRequest; //
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as `device_id` query parameter.  (optional) (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.startVoiceCall(
     startVoiceCallRequest,
@@ -524,7 +524,7 @@ const { status, data } = await apiInstance.startVoiceCall(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **startVoiceCallRequest** | **StartVoiceCallRequest**|  | |
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. Can also be provided as &#x60;device_id&#x60; query parameter.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 
 
 ### Return type

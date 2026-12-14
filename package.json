@@ -1,6 +1,6 @@
 {
   "name": "@aldinokemal2104/gowa-sdk-node",
-  "version": "10.2.0",
+  "version": "10.3.0",
   "description": "Official TypeScript SDK for GOWA",
   "author": "OpenAPI-Generator Contributors",
   "repository": {
@@ -37,8 +37,8 @@
     "registry": "https://registry.npmjs.org"
   },
   "gowaSource": {
-    "tag": "v10.2.0",
-    "commit": "dda4ef2c69873e674444544c77573e9e5b25eaf4",
-    "openapiVersion": "10.2.0"
+    "tag": "v10.3.0",
+    "commit": "ba7fad1df2909254ca9e81fc891a0e0ac8c9a5ae",
+    "openapiVersion": "10.3.0"
   }
 }

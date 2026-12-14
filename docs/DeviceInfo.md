@@ -10,7 +10,8 @@ Name | Type | Description | Notes
 **display_name** | **string** |  | [optional] [default to undefined]
 **state** | **string** |  | [optional] [default to undefined]
 **jid** | **string** |  | [optional] [default to undefined]
-**created_at** | **string** |  | [optional] [default to undefined]
+**sender_ref** | **string** | Opaque reference to the confirmed sending account in this slot. Matches the full Blast preview and survives restarts. Omitted when the sender is unconfirmed. Deleting the slot invalidates the reference.  | [optional] [default to undefined]
+**created_at** | **string** | Slot creation time, preserved across server restarts. | [optional] [default to undefined]
 
 ## Example
 
@@ -23,6 +24,7 @@ const instance: DeviceInfo = {
     display_name,
     state,
     jid,
+    sender_ref,
     created_at,
 };
 ```

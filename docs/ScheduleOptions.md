@@ -1,6 +1,6 @@
 # ScheduleOptions
 
-Optional fields that schedule the message instead of sending it now. Set `scheduled_at` to schedule; without it the message is sent immediately. A background worker sends it at the scheduled time, retrying while the device is offline or not logged in. Uploaded media is stored on the server until the schedule finishes. In multipart/form-data bodies, send `weekdays` as a repeated field (`weekdays=1`, `weekdays=3`). 
+After conversion to UTC, the year of `scheduled_at` and `end_at` must not exceed 9999. Optional fields that schedule the message instead of sending it now. Set `scheduled_at` to schedule; without it the message is sent immediately. A background worker sends it at the scheduled time, retrying while the device is offline or not logged in. Uploaded media is stored on the server until the schedule finishes. In multipart/form-data bodies, send `weekdays` as a repeated field (`weekdays=1`, `weekdays=3`). 
 
 ## Properties
 

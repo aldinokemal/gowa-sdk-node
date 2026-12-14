@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **max_video_size** | **number** | Max video upload size in bytes | [optional] [default to undefined]
 **max_image_size** | **number** | Max image upload size in bytes | [optional] [default to undefined]
 **chatwoot_enabled** | **boolean** | Whether Chatwoot integration routes are registered | [optional] [default to undefined]
+**blast_sends** | **boolean** | Whether the REST Blast endpoints are available. Use this to enable Blast in the dashboard. | [optional] [default to undefined]
 **scheduled_sends** | **boolean** | Whether send endpoints accept schedule fields and the /send/schedules routes exist | [optional] [default to undefined]
 **device_proxy** | **boolean** | Whether devices accept their own proxy (proxy_url on POST /devices and the /devices/{device_id}/proxy routes). Absent before v10. | [optional] [default to undefined]
 **login_code_body** | **boolean** | Whether the pairing phone number can be sent in the request body. | [optional] [default to undefined]
@@ -35,6 +36,7 @@ const instance: AppInfo200ResponseResults = {
     max_video_size,
     max_image_size,
     chatwoot_enabled,
+    blast_sends,
     scheduled_sends,
     device_proxy,
     login_code_body,
