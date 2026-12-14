@@ -21,14 +21,29 @@ const { data } = await devices.getDeviceStatus("your-device-id");
 ```
 
 Set `username` and `password` in `Configuration` if your GOWA server uses HTTP
-Basic authentication. See the [REST API contract](https://github.com/aldinokemal/go-whatsapp-web-multidevice/blob/v10.2.0/docs/openapi.yaml)
-for device-scoped routes and request fields.
+Basic authentication. The package manifest records the matching GOWA tag in
+`gowaSource.tag`. Use that tag's `docs/openapi.yaml` for device-scoped routes
+and request fields.
 
 The GitHub Packages SDK remains under `@aldinokemal/sdk-node-whatsapp-web-multidevice`.
 Use the new import above when upgrading. Review positional method arguments
 against the generated TypeScript signatures. In v10, send methods such as
 `sendAudio` accept an optional idempotency key after the device ID. Pass
 `undefined` in that position to omit the key when supplying later arguments.
+
+## CSV Blast with OpenAPI 10.3.0 or later
+
+Clients generated from this contract include Blast operations on `SendApi`.
+Check `GET /app/info` for `results.blast_sends` before using them.
+Call `previewBlast(csv, deviceId)` with a CSV `File` to discover column names.
+For a full preview, also pass the campaign name, message type, template and
+any attachment. Match the returned `results.sender_ref` to the selected
+device's `sender_ref` before confirming recipient consent. If either is missing
+or they differ, refresh the device and preview again.
+
+Pass the device ID, idempotency key and matching sender reference as the fourth,
+fifth and sixth arguments to `createBlast`. Reuse the key only when retrying
+the identical request. Use `listBlastRecipients` to check individual outcomes.
 
 ## Voice calls in v10.2.0
 
