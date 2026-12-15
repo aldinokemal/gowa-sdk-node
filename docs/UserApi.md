@@ -614,12 +614,14 @@ let xDeviceId: string; //Device identifier for multi-device support. Required wh
 let search: string; //Case-insensitive substring of the group name or JID. (optional) (default to undefined)
 let limit: number; //Maximum number of matching items to return. Omit it or send 0 to return every item from `offset` onwards. (optional) (default to 0)
 let offset: number; //Number of matching items to skip. (optional) (default to 0)
+let participants: boolean; //Add each group\'s `participants` (`jid`, `phone_number`, `lid`, `is_admin`, `is_super_admin`). They come from the same WhatsApp query, so this costs no request per group. `display_name` is left out.  (optional) (default to false)
 
 const { status, data } = await apiInstance.userMyGroups(
     xDeviceId,
     search,
     limit,
-    offset
+    offset,
+    participants
 );
 ```
 
@@ -631,6 +633,7 @@ const { status, data } = await apiInstance.userMyGroups(
 | **search** | [**string**] | Case-insensitive substring of the group name or JID. | (optional) defaults to undefined|
 | **limit** | [**number**] | Maximum number of matching items to return. Omit it or send 0 to return every item from &#x60;offset&#x60; onwards. | (optional) defaults to 0|
 | **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
+| **participants** | [**boolean**] | Add each group\&#39;s &#x60;participants&#x60; (&#x60;jid&#x60;, &#x60;phone_number&#x60;, &#x60;lid&#x60;, &#x60;is_admin&#x60;, &#x60;is_super_admin&#x60;). They come from the same WhatsApp query, so this costs no request per group. &#x60;display_name&#x60; is left out.  | (optional) defaults to false|
 
 
 ### Return type

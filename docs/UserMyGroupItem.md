@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **name** | **string** |  | [default to undefined]
 **participant_count** | **number** |  | [default to undefined]
 **created_at** | **string** |  | [default to undefined]
+**participants** | [**Array&lt;GroupParticipantItem&gt;**](GroupParticipantItem.md) | Only with &#x60;participants&#x3D;true&#x60;. Omits &#x60;display_name&#x60;. | [optional] [default to undefined]
 
 ## Example
 
@@ -20,6 +21,7 @@ const instance: UserMyGroupItem = {
     name,
     participant_count,
     created_at,
+    participants,
 };
 ```
 
