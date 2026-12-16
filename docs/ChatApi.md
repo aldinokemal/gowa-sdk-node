@@ -5,6 +5,7 @@ All URIs are relative to *http://localhost:3000*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**archiveChat**](#archivechat) | **POST** /chat/{chat_jid}/archive | Archive or unarchive a chat|
+|[**deleteChat**](#deletechat) | **POST** /chat/{chat_jid}/delete | Delete a chat|
 |[**getChatMessages**](#getchatmessages) | **GET** /chat/{chat_jid}/messages | Get messages from a specific chat|
 |[**listChats**](#listchats) | **GET** /chats | Get list of chats|
 |[**markChatAsRead**](#markchatasread) | **POST** /chat/{chat_jid}/read | Mark a chat as read or unread|
@@ -70,6 +71,62 @@ const { status, data } = await apiInstance.archiveChat(
 |**400** | Bad Request |  -  |
 |**401** | Unauthorized |  -  |
 |**404** | Chat Not Found |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deleteChat**
+> GenericResponse deleteChat()
+
+Delete this chat for the selected account across linked devices. After WhatsApp accepts the request, GOWA removes local history through the last stored message. Downloaded files, call records and scheduled sends remain. Other participants keep their copies.
+
+### Example
+
+```typescript
+import {
+    ChatApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new ChatApi(configuration);
+
+let chatJid: string; //User, LID or group JID. Percent encoding is accepted. (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.deleteChat(
+    chatJid,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **chatJid** | [**string**] | User, LID or group JID. Percent encoding is accepted. | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**GenericResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
 |**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

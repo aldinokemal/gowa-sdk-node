@@ -13,6 +13,12 @@ Name | Type | Description | Notes
 **max_video_size** | **number** | Max video upload size in bytes | [optional] [default to undefined]
 **max_image_size** | **number** | Max image upload size in bytes | [optional] [default to undefined]
 **chatwoot_enabled** | **boolean** | Whether Chatwoot integration routes are registered | [optional] [default to undefined]
+**profile_about** | **boolean** | Supports editing profile About text. | [optional] [default to undefined]
+**group_membership_settings** | **boolean** | Supports member add mode and join approval changes. | [optional] [default to undefined]
+**poll_vote** | **boolean** | Supports voting on stored polls. | [optional] [default to undefined]
+**delete_chat** | **boolean** | Supports deleting a chat and its local history. | [optional] [default to undefined]
+**status_styling** | **boolean** | Supports colors and fonts for text statuses. | [optional] [default to undefined]
+**custom_link_preview** | **boolean** | Supports custom titles, descriptions and thumbnail URLs. | [optional] [default to undefined]
 **blast_sends** | **boolean** | Whether the REST Blast endpoints are available. Use this to enable Blast in the dashboard. | [optional] [default to undefined]
 **scheduled_sends** | **boolean** | Whether send endpoints accept schedule fields and the /send/schedules routes exist | [optional] [default to undefined]
 **device_proxy** | **boolean** | Whether devices accept their own proxy (proxy_url on POST /devices and the /devices/{device_id}/proxy routes). Absent before v10. | [optional] [default to undefined]
@@ -36,6 +42,12 @@ const instance: AppInfo200ResponseResults = {
     max_video_size,
     max_image_size,
     chatwoot_enabled,
+    profile_about,
+    group_membership_settings,
+    poll_vote,
+    delete_chat,
+    status_styling,
+    custom_link_preview,
     blast_sends,
     scheduled_sends,
     device_proxy,

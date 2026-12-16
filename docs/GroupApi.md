@@ -20,7 +20,9 @@ All URIs are relative to *http://localhost:3000*
 |[**rejectGroupParticipantRequest**](#rejectgroupparticipantrequest) | **POST** /group/participant-requests/reject | Reject participant request to join group|
 |[**removeParticipantFromGroup**](#removeparticipantfromgroup) | **POST** /group/participants/remove | Remove participants from group|
 |[**setGroupAnnounce**](#setgroupannounce) | **POST** /group/announce | Set group announce mode|
+|[**setGroupJoinApproval**](#setgroupjoinapproval) | **POST** /group/join-approval | Set group join approval|
 |[**setGroupLocked**](#setgrouplocked) | **POST** /group/locked | Set group locked status|
+|[**setGroupMemberAddMode**](#setgroupmemberaddmode) | **POST** /group/member-add-mode | Set group member add mode|
 |[**setGroupName**](#setgroupname) | **POST** /group/name | Set group name|
 |[**setGroupPhoto**](#setgroupphoto) | **POST** /group/photo | Set group photo|
 |[**setGroupTopic**](#setgrouptopic) | **POST** /group/topic | Set group topic|
@@ -935,6 +937,63 @@ const { status, data } = await apiInstance.setGroupAnnounce(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **setGroupJoinApproval**
+> GenericResponse setGroupJoinApproval(setGroupJoinApprovalRequest)
+
+Require administrator approval for new members or turn it off. This setting does not act on pending requests.
+
+### Example
+
+```typescript
+import {
+    GroupApi,
+    Configuration,
+    SetGroupJoinApprovalRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new GroupApi(configuration);
+
+let setGroupJoinApprovalRequest: SetGroupJoinApprovalRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.setGroupJoinApproval(
+    setGroupJoinApprovalRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **setGroupJoinApprovalRequest** | **SetGroupJoinApprovalRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**GenericResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **setGroupLocked**
 > GenericResponse setGroupLocked()
 
@@ -966,6 +1025,63 @@ const { status, data } = await apiInstance.setGroupLocked(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **setGroupLockedRequest** | **SetGroupLockedRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**GenericResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setGroupMemberAddMode**
+> GenericResponse setGroupMemberAddMode(setGroupMemberAddModeRequest)
+
+Choose who can add members to this group. Requires group administrator permissions.
+
+### Example
+
+```typescript
+import {
+    GroupApi,
+    Configuration,
+    SetGroupMemberAddModeRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new GroupApi(configuration);
+
+let setGroupMemberAddModeRequest: SetGroupMemberAddModeRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.setGroupMemberAddMode(
+    setGroupMemberAddModeRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **setGroupMemberAddModeRequest** | **SetGroupMemberAddModeRequest**|  | |
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 
 

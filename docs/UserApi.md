@@ -7,6 +7,7 @@ All URIs are relative to *http://localhost:3000*
 |[**userAvatar**](#useravatar) | **GET** /user/avatar | User Avatar|
 |[**userBlock**](#userblock) | **POST** /user/block | Block a user|
 |[**userBusinessProfile**](#userbusinessprofile) | **GET** /user/business-profile | Get Business Profile Information|
+|[**userChangeAbout**](#userchangeabout) | **POST** /user/about | Update profile About|
 |[**userChangeAvatar**](#userchangeavatar) | **POST** /user/avatar | User Change Avatar|
 |[**userChangePushName**](#userchangepushname) | **POST** /user/pushname | User Change Push Name|
 |[**userCheck**](#usercheck) | **GET** /user/check | Check if user is on WhatsApp|
@@ -183,6 +184,63 @@ const { status, data } = await apiInstance.userBusinessProfile(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **userChangeAbout**
+> GenericResponse userChangeAbout(userChangeAboutRequest)
+
+Change the profile text for the selected account. This does not post a status update.
+
+### Example
+
+```typescript
+import {
+    UserApi,
+    Configuration,
+    UserChangeAboutRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new UserApi(configuration);
+
+let userChangeAboutRequest: UserChangeAboutRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.userChangeAbout(
+    userChangeAboutRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **userChangeAboutRequest** | **UserChangeAboutRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**GenericResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

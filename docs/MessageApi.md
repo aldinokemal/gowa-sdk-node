@@ -16,6 +16,7 @@ All URIs are relative to *http://localhost:3000*
 |[**unpinMessage**](#unpinmessage) | **POST** /message/{message_id}/unpin | Unpin message|
 |[**unstarMessage**](#unstarmessage) | **POST** /message/{message_id}/unstar | Unstar message|
 |[**updateMessage**](#updatemessage) | **POST** /message/{message_id}/update | Edit message by message ID before 15 minutes|
+|[**voteInPoll**](#voteinpoll) | **POST** /message/{message_id}/poll-vote | Vote in a poll|
 
 # **deleteMessage**
 > GenericResponse deleteMessage(deleteMessageRequest)
@@ -717,6 +718,66 @@ const { status, data } = await apiInstance.updateMessage(
 ### Return type
 
 **SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **voteInPoll**
+> PollVoteResponse voteInPoll(voteInPollRequest)
+
+Use the original poll ID and the same chat. The selected account needs the stored poll, its options and its encryption secret. For a group poll created with a phone number, GOWA checks the current group addressing mode before voting. The response contains the new vote message ID.
+
+### Example
+
+```typescript
+import {
+    MessageApi,
+    Configuration,
+    VoteInPollRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new MessageApi(configuration);
+
+let messageId: string; //Poll creation message ID (default to undefined)
+let voteInPollRequest: VoteInPollRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.voteInPoll(
+    messageId,
+    voteInPollRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **voteInPollRequest** | **VoteInPollRequest**|  | |
+| **messageId** | [**string**] | Poll creation message ID | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**PollVoteResponse**
 
 ### Authorization
 

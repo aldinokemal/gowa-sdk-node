@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **is_connected** | **boolean** |  | [optional] [default to undefined]
 **is_logged_in** | **boolean** |  | [optional] [default to undefined]
 **jid** | **string** | WhatsApp JID of the paired account; empty until the device is paired | [optional] [default to undefined]
+**is_business** | **boolean** | True when the logged-in account has a WhatsApp Business platform identifier or a non-blank business name from pairing. False before login or when neither signal is available. A false value alone does not prove the account is personal. | [optional] [default to undefined]
 
 ## Example
 
@@ -20,6 +21,7 @@ const instance: DeviceStatusResponseResults = {
     is_connected,
     is_logged_in,
     jid,
+    is_business,
 };
 ```
 

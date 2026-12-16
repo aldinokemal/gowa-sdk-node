@@ -14,6 +14,9 @@ Name | Type | Description | Notes
 **occurrence_limit** | **number** | Recurring only. Stop after this many sends. | [optional] [default to undefined]
 **phone** | **string** | Phone number with country code | [optional] [default to undefined]
 **link** | **string** | Link to send | [optional] [default to undefined]
+**preview_title** | **string** | A nonempty preview field replaces automatic metadata. Leave all three empty or omit them for automatic previews. | [optional] [default to undefined]
+**preview_description** | **string** | Description for a custom link preview. | [optional] [default to undefined]
+**preview_thumbnail_url** | **string** | Public HTTP or HTTPS URL for a JPEG, PNG or WebP thumbnail. URLs with user information require HTTPS. | [optional] [default to undefined]
 **caption** | **string** | Caption to send | [optional] [default to undefined]
 **is_forwarded** | **boolean** | Whether this is a forwarded message | [optional] [default to undefined]
 **duration** | **number** | Disappearing message duration in seconds. Allowed values: 0 (no expiry), 86400 (24h), 604800 (7d), 7776000 (90d). | [optional] [default to undefined]
@@ -33,6 +36,9 @@ const instance: SendLinkRequest = {
     occurrence_limit,
     phone,
     link,
+    preview_title,
+    preview_description,
+    preview_thumbnail_url,
     caption,
     is_forwarded,
     duration,

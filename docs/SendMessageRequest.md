@@ -18,6 +18,9 @@ Name | Type | Description | Notes
 **is_forwarded** | **boolean** | Whether this is a forwarded message | [optional] [default to undefined]
 **duration** | **number** | Disappearing message duration in seconds. Allowed values: 0 (no expiry), 86400 (24h), 604800 (7d), 7776000 (90d). | [optional] [default to undefined]
 **mentions** | **Array&lt;string&gt;** | List of phone numbers to mention (ghost mentions - no @ required in message text). Use special keyword \&quot;@everyone\&quot; to mention all group participants.  | [optional] [default to undefined]
+**background_color** | **string** | Background color for text sent to status@broadcast only. | [optional] [default to undefined]
+**text_color** | **string** | Text color for status@broadcast only. | [optional] [default to undefined]
+**font** | **string** | Text status font. Only valid for status@broadcast. | [optional] [default to undefined]
 **allow_reshare** | **boolean** | Show the reshare button to status viewers. Requires &#x60;phone&#x60; to be &#x60;status@broadcast&#x60;; GOWA rejects the field for any other recipient. | [optional] [default to undefined]
 
 ## Example
@@ -39,6 +42,9 @@ const instance: SendMessageRequest = {
     is_forwarded,
     duration,
     mentions,
+    background_color,
+    text_color,
+    font,
     allow_reshare,
 };
 ```

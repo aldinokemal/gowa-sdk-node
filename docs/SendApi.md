@@ -26,7 +26,7 @@ All URIs are relative to *http://localhost:3000*
 |[**sendLink**](#sendlink) | **POST** /send/link | Send Link|
 |[**sendLocation**](#sendlocation) | **POST** /send/location | Send Location|
 |[**sendMessage**](#sendmessage) | **POST** /send/message | Send Message|
-|[**sendPoll**](#sendpoll) | **POST** /send/poll | Send Poll / Vote|
+|[**sendPoll**](#sendpoll) | **POST** /send/poll | Create a poll|
 |[**sendPresence**](#sendpresence) | **POST** /send/presence | Send presence status|
 |[**sendSticker**](#sendsticker) | **POST** /send/sticker | Send Sticker|
 |[**sendVideo**](#sendvideo) | **POST** /send/video | Send Video|
@@ -1355,6 +1355,7 @@ const { status, data } = await apiInstance.sendInteractive(
 # **sendLink**
 > SendResponse sendLink()
 
+Supply phone, link and caption. GOWA fetches page metadata when all three preview fields are empty or omitted. Any nonempty preview field skips page lookup and uses only the supplied preview values.
 
 ### Example
 
@@ -1473,6 +1474,7 @@ const { status, data } = await apiInstance.sendLocation(
 # **sendMessage**
 > SendResponse sendMessage()
 
+Send text to a phone or chat. Only text sent to status@broadcast accepts background_color, text_color and font.
 
 ### Example
 
@@ -1532,6 +1534,7 @@ const { status, data } = await apiInstance.sendMessage(
 # **sendPoll**
 > SendResponse sendPoll(sendPollRequest)
 
+Create a new poll. To vote on an existing poll or withdraw a vote, use POST /message/{message_id}/poll-vote with the original poll ID.
 
 ### Example
 
