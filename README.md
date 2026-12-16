@@ -31,6 +31,28 @@ against the generated TypeScript signatures. In v10, send methods such as
 `sendAudio` accept an optional idempotency key after the device ID. Pass
 `undefined` in that position to omit the key when supplying later arguments.
 
+## Account and messaging methods in OpenAPI 10.5.0
+
+Use a client generated from OpenAPI 10.5.0 or later. The 10.4.0
+package predates these methods. With a configured `MessageApi` instance, pass
+the original poll ID, the body and the device ID in that order.
+
+```ts
+const { data: vote } = await messages.voteInPoll(
+  pollID, { phone: "120363025246125486@g.us", options: ["Sushi"] }, "sales",
+);
+```
+
+Use `options: []` to withdraw. Read the vote ID from `vote.results?.message_id`.
+The device status example above now exposes `data.results?.is_business`.
+False can mean missing metadata or no login.
+
+The [v10 guide](https://docs.gowaoss.dev/advanced/migrate-to-v10) covers
+profile About, group member permissions, status colors and fonts, custom
+link previews and chat deletion. For `sendMessage` and `sendLink`, pass
+the device ID first, then the idempotency key or `undefined`, then the body.
+`ChatApi.deleteChat` removes the account's conversation and local chat history.
+
 ## CSV Blast with OpenAPI 10.3.0 or later
 
 Clients generated from this contract include Blast operations on `SendApi`.
