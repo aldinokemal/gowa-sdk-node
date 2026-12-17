@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **max_video_size** | **number** | Max video upload size in bytes | [optional] [default to undefined]
 **max_image_size** | **number** | Max image upload size in bytes | [optional] [default to undefined]
 **chatwoot_enabled** | **boolean** | Whether Chatwoot integration routes are registered | [optional] [default to undefined]
+**remove_avatar** | **boolean** | Supports removing the selected account\&#39;s profile photo. | [optional] [default to undefined]
+**newsletter_management** | **boolean** | Supports creating channels and muting or unmuting their notifications. | [optional] [default to undefined]
 **profile_about** | **boolean** | Supports editing profile About text. | [optional] [default to undefined]
 **group_membership_settings** | **boolean** | Supports member add mode and join approval changes. | [optional] [default to undefined]
 **poll_vote** | **boolean** | Supports voting on stored polls. | [optional] [default to undefined]
@@ -25,6 +27,7 @@ Name | Type | Description | Notes
 **login_code_body** | **boolean** | Whether the pairing phone number can be sent in the request body. | [optional] [default to undefined]
 **voip** | [**AppInfo200ResponseResultsVoip**](AppInfo200ResponseResultsVoip.md) |  | [optional] [default to undefined]
 **voice_calls** | **boolean** | Direct voice controls and browser audio are available on this server. Each device must also meet the proxy and login requirements. | [optional] [default to false]
+**video_calls** | **boolean** | The server and verified worker support experimental 1:1 browser video. A missing or false flag means video is unavailable. | [optional] [default to false]
 **call_media** | **boolean** | Playback and recording are available for opted-in calls. | [optional] [default to false]
 **webhook_headers** | **boolean** | Whether device webhooks accept webhook_headers and several comma-separated URLs. Absent before v10. | [optional] [default to undefined]
 
@@ -42,6 +45,8 @@ const instance: AppInfo200ResponseResults = {
     max_video_size,
     max_image_size,
     chatwoot_enabled,
+    remove_avatar,
+    newsletter_management,
     profile_about,
     group_membership_settings,
     poll_vote,
@@ -54,6 +59,7 @@ const instance: AppInfo200ResponseResults = {
     login_code_body,
     voip,
     voice_calls,
+    video_calls,
     call_media,
     webhook_headers,
 };

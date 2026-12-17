@@ -18,6 +18,7 @@ All URIs are relative to *http://localhost:3000*
 |[**userMyGroups**](#usermygroups) | **GET** /user/my/groups | List joined groups|
 |[**userMyNewsletter**](#usermynewsletter) | **GET** /user/my/newsletters | List followed newsletters|
 |[**userMyPrivacy**](#usermyprivacy) | **GET** /user/my/privacy | User My Privacy Setting|
+|[**userRemoveAvatar**](#userremoveavatar) | **DELETE** /user/avatar | Remove profile photo|
 |[**userSubscribePresence**](#usersubscribepresence) | **POST** /user/presence/subscribe | Subscribe to contact presence|
 |[**userUnblock**](#userunblock) | **POST** /user/unblock | Unblock a user|
 
@@ -823,6 +824,59 @@ const { status, data } = await apiInstance.userMyPrivacy(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **userRemoveAvatar**
+> GenericResponse userRemoveAvatar()
+
+Delete the profile photo of the selected account.
+
+### Example
+
+```typescript
+import {
+    UserApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new UserApi(configuration);
+
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.userRemoveAvatar(
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**GenericResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
 |**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

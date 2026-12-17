@@ -1167,6 +1167,7 @@ const { status, data } = await apiInstance.setGroupName(
 # **setGroupPhoto**
 > SetGroupPhotoResponse setGroupPhoto()
 
+Upload `photo` to replace the group photo. Send only `group_id` to remove the current photo.
 
 ### Example
 

@@ -4,16 +4,76 @@ All URIs are relative to *http://localhost:3000*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**createNewsletter**](#createnewsletter) | **POST** /newsletter/create | Create newsletter|
 |[**downloadNewsletterMessageMedia**](#downloadnewslettermessagemedia) | **GET** /newsletter/messages/{server_id}/download | Download media from a newsletter message|
 |[**followNewsletter**](#follownewsletter) | **POST** /newsletter/follow | Follow newsletter|
 |[**getNewsletterInfo**](#getnewsletterinfo) | **GET** /newsletter/info | Get newsletter (channel) metadata|
 |[**getNewsletterMessageUpdates**](#getnewslettermessageupdates) | **GET** /newsletter/message-updates | Get newsletter message counters|
 |[**getNewsletterMessages**](#getnewslettermessages) | **GET** /newsletter/messages | Get latest newsletter (channel) messages|
 |[**listNewsletterLiveUpdates**](#listnewsletterliveupdates) | **GET** /newsletter/live-updates | List newsletter live-update subscriptions|
+|[**muteNewsletter**](#mutenewsletter) | **POST** /newsletter/mute | Mute newsletter|
 |[**searchNewsletterDirectory**](#searchnewsletterdirectory) | **GET** /newsletter/directory | Browse or search the public channel directory|
 |[**subscribeNewsletterLiveUpdates**](#subscribenewsletterliveupdates) | **POST** /newsletter/live-updates | Subscribe to newsletter live updates|
 |[**unfollowNewsletter**](#unfollownewsletter) | **POST** /newsletter/unfollow | Unfollow newsletter|
+|[**unmuteNewsletter**](#unmutenewsletter) | **POST** /newsletter/unmute | Unmute newsletter|
 |[**unsubscribeNewsletterLiveUpdates**](#unsubscribenewsletterliveupdates) | **DELETE** /newsletter/live-updates | Stop renewing newsletter live updates|
+
+# **createNewsletter**
+> NewsletterInfoResponse createNewsletter(createNewsletterRequest)
+
+Create a channel owned by the selected account. The name cannot be blank. If WhatsApp requires acceptance of the channel terms, accept them in the WhatsApp app first. 
+
+### Example
+
+```typescript
+import {
+    NewsletterApi,
+    Configuration,
+    CreateNewsletterRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new NewsletterApi(configuration);
+
+let createNewsletterRequest: CreateNewsletterRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.createNewsletter(
+    createNewsletterRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **createNewsletterRequest** | **CreateNewsletterRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**NewsletterInfoResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | The new channel. Use results.id as newsletter_id for subsequent requests. |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **downloadNewsletterMessageMedia**
 > NewsletterMediaDownloadResponse downloadNewsletterMessageMedia()
@@ -375,6 +435,63 @@ const { status, data } = await apiInstance.listNewsletterLiveUpdates(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **muteNewsletter**
+> GenericResponse muteNewsletter(followNewsletterRequest)
+
+Mute notifications from a followed or owned channel.
+
+### Example
+
+```typescript
+import {
+    NewsletterApi,
+    Configuration,
+    FollowNewsletterRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new NewsletterApi(configuration);
+
+let followNewsletterRequest: FollowNewsletterRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.muteNewsletter(
+    followNewsletterRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **followNewsletterRequest** | **FollowNewsletterRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**GenericResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **searchNewsletterDirectory**
 > NewsletterDirectoryResponse searchNewsletterDirectory()
 
@@ -533,6 +650,63 @@ const { status, data } = await apiInstance.unfollowNewsletter(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **unfollowNewsletterRequest** | **UnfollowNewsletterRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**GenericResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **unmuteNewsletter**
+> GenericResponse unmuteNewsletter(followNewsletterRequest)
+
+Turn notifications from a followed or owned channel back on.
+
+### Example
+
+```typescript
+import {
+    NewsletterApi,
+    Configuration,
+    FollowNewsletterRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new NewsletterApi(configuration);
+
+let followNewsletterRequest: FollowNewsletterRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.unmuteNewsletter(
+    followNewsletterRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **followNewsletterRequest** | **FollowNewsletterRequest**|  | |
 | **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 
 

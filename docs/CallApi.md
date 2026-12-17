@@ -10,6 +10,7 @@ All URIs are relative to *http://localhost:3000*
 |[**getVoiceCallStatus**](#getvoicecallstatus) | **GET** /call/status | Inspect the current or last ended voice call (beta)|
 |[**hangupVoiceCall**](#hangupvoicecall) | **POST** /call/hangup | End an answered call or cancel an outgoing call (beta)|
 |[**listCallLogs**](#listcalllogs) | **GET** /call/logs | Get list of call logs|
+|[**openCallVideo**](#opencallvideo) | **GET** /call/video | Upgrade to a bidirectional video WebSocket (experimental)|
 |[**openVoiceCallAudio**](#openvoicecallaudio) | **GET** /call/audio | Upgrade to a bidirectional voice WebSocket (beta)|
 |[**rejectCall**](#rejectcall) | **POST** /call/reject | Reject an incoming call|
 |[**startVoiceCall**](#startvoicecall) | **POST** /call/start | Start a 1:1 voice call (beta)|
@@ -17,7 +18,7 @@ All URIs are relative to *http://localhost:3000*
 # **answerVoiceCall**
 > VoiceCallResponse answerVoiceCall(answerVoiceCallRequest)
 
-Requires WHATSAPP_VOIP_ENABLED=true. Use the call_id from the selected device\'s call.offer webhook or ringing status. Auto-reject takes precedence when enabled. 
+Requires WHATSAPP_VOIP_ENABLED=true. Use the call_id from the selected device\'s call.offer webhook or ringing status. Auto-reject takes precedence when enabled. Match video to the ringing call\'s video flag in /call/status. For a video offer, explicitly set video=true and browser_audio=true and attach both /call/audio and /call/video. 
 
 ### Example
 
@@ -65,10 +66,10 @@ const { status, data } = await apiInstance.answerVoiceCall(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Voice call status for the selected device |  -  |
-|**400** | Invalid call ID or missing device selection |  -  |
+|**200** | Direct voice or video call status for the selected device |  -  |
+|**400** | Invalid call ID, incompatible media options or missing device selection |  -  |
 |**404** | No matching call on this device |  -  |
-|**409** | Device unavailable or call is no longer ringing |  -  |
+|**409** | Device unavailable, call no longer ringing or requested mode does not match the offer |  -  |
 |**500** | Could not send the answer |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -76,7 +77,7 @@ const { status, data } = await apiInstance.answerVoiceCall(
 # **controlCallMedia**
 > VoiceCallResponse controlCallMedia()
 
-Use the media_token from start or answer with media_control=true. Send play as multipart with one audio upload. Other actions accept JSON or multipart. Recording requires consent=true and starts after acceptance. A completed recording can be discarded even after hangup. 
+Use the media_token from start or answer with media_control=true. Playback and recording only handle audio, including on video calls. Send play as multipart with one audio upload. Other actions accept JSON or multipart. Recording requires consent=true and starts after acceptance. A completed recording can be discarded even after hangup. 
 
 ### Example
 
@@ -135,7 +136,7 @@ const { status, data } = await apiInstance.controlCallMedia(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Voice call status for the selected device |  -  |
+|**200** | Direct voice or video call status for the selected device |  -  |
 |**400** | Invalid action, upload or consent |  -  |
 |**404** | No matching call or media token |  -  |
 |**409** | Device or call unavailable for this action |  -  |
@@ -206,7 +207,7 @@ const { status, data } = await apiInstance.downloadCallRecording(
 # **getVoiceCallStatus**
 > VoiceCallResponse getVoiceCallStatus()
 
-Requires WHATSAPP_VOIP_ENABLED=true. Returns idle when no call is known. Call state and audio counters are cleared on disconnect. 
+Requires WHATSAPP_VOIP_ENABLED=true. Returns idle when no call is known. Check video before answering. Call state and media counters are cleared on device disconnect. Status never includes attach tokens. 
 
 ### Example
 
@@ -250,7 +251,7 @@ const { status, data } = await apiInstance.getVoiceCallStatus(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Voice call status for the selected device |  -  |
+|**200** | Direct voice or video call status for the selected device |  -  |
 |**400** | Missing device selection |  -  |
 |**409** | Device unavailable for calls |  -  |
 
@@ -307,7 +308,7 @@ const { status, data } = await apiInstance.hangupVoiceCall(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Voice call status for the selected device |  -  |
+|**200** | Direct voice or video call status for the selected device |  -  |
 |**400** | Invalid call ID or missing device selection |  -  |
 |**404** | No matching call on this device |  -  |
 |**409** | Device unavailable or call cannot be ended in its current state |  -  |
@@ -375,6 +376,64 @@ const { status, data } = await apiInstance.listCallLogs(
 |**400** | Bad Request |  -  |
 |**401** | Unauthorized |  -  |
 |**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **openCallVideo**
+> openCallVideo()
+
+Use a WebSocket client. Generated HTTP methods only describe the upgrade request and cannot stream video. Requires a start or answer response with video=true and browser_audio=true. Attach within 15 seconds using the same device, call, authentication and trusted origin as /call/audio. Keep the audio socket open. Send the one-use video_token as the first text message within 5 seconds of upgrade. Wait for ready. When GOWA sends the text message keyframe, send a new IDR. After acceptance, send keyframe as text to request a new IDR from the peer. These requests are rate-limited. In both directions each binary message contains one orientation byte (0 to 3 clockwise quarter turns) followed by one H.264 Annex B access unit of at most 184320 bytes. Send at 15 fps after acceptance. Keep the socket open while the camera is paused and respond to WebSocket pings. Closing either socket ends the call. 
+
+### Example
+
+```typescript
+import {
+    CallApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new CallApi(configuration);
+
+let deviceId: string; //Exact device slot that started or answered this call (default to undefined)
+let callId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.openCallVideo(
+    deviceId,
+    callId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **deviceId** | [**string**] | Exact device slot that started or answered this call | defaults to undefined|
+| **callId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**101** | WebSocket upgraded, waiting for the one-use video token |  -  |
+|**400** | Missing call or mismatched device selection |  -  |
+|**401** | Authentication required |  -  |
+|**403** | Browser origin is not trusted |  -  |
+|**426** | A WebSocket upgrade is required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -496,7 +555,7 @@ const { status, data } = await apiInstance.rejectCall(
 # **startVoiceCall**
 > VoiceCallResponse startVoiceCall(startVoiceCallRequest)
 
-Requires WHATSAPP_VOIP_ENABLED=true and a direct connection. Only one call can run per device. A successful response does not guarantee acceptance or two-way audio. Check /call/status before retrying. 
+Requires WHATSAPP_VOIP_ENABLED=true and a direct connection. Only one call can run per device. A successful response does not guarantee acceptance or two-way audio. Check /call/status before retrying. When /app/info reports video_calls=true, set video=true and browser_audio=true to start with video. Attach both /call/audio and /call/video. A voice call cannot switch to video later. 
 
 ### Example
 
@@ -544,9 +603,9 @@ const { status, data } = await apiInstance.startVoiceCall(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Voice call status for the selected device |  -  |
-|**400** | Invalid target or missing device selection |  -  |
-|**409** | Device busy or unavailable for calls |  -  |
+|**200** | Direct voice or video call status for the selected device |  -  |
+|**400** | Invalid target, incompatible media options or missing device selection |  -  |
+|**409** | Device busy or requested call mode unavailable |  -  |
 |**500** | Could not send the offer |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

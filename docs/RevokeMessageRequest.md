@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**phone** | **string** | Phone number with country code | [optional] [default to undefined]
+**phone** | **string** | Phone number with country code, group JID, or &#x60;status@broadcast&#x60; to delete a status post | [optional] [default to undefined]
 
 ## Example
 

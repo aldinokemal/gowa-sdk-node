@@ -336,7 +336,7 @@ const { status, data } = await apiInstance.chatwootSyncStatus(
 # **chatwootUpsertDeviceConfig**
 > ChatwootUpsertDeviceConfig200Response chatwootUpsertDeviceConfig(chatwootUpsertDeviceConfigRequest)
 
-Routes this device\'s messages to its own Chatwoot destination (URL + account + inbox + token) instead of the global CHATWOOT_* env config. The URL is canonicalized and validated (http/https only, no embedded credentials, hosts resolving to private/loopback/link-local/metadata addresses are rejected unless allowlisted via CHATWOOT_ALLOWED_HOSTS). On update, an empty `api_token` — or the masked value echoed back from a GET — keeps the stored token. Changing the routing identity (url/account/inbox) is rejected with 409 once the config has linked conversations; delete and recreate the config to rebind. 
+Routes this device\'s messages to its own Chatwoot destination (URL + account + inbox + token) instead of the global CHATWOOT_* env config. The URL is canonicalized and validated (http/https only, no embedded credentials, hosts resolving to private/loopback/link-local/metadata addresses are rejected unless allowlisted via CHATWOOT_ALLOWED_HOSTS). On update, an empty `api_token` — or the masked value echoed back from a GET — keeps the stored token. Changing the routing identity (url/account/inbox) is rejected with 409 once the config has linked conversations; delete and recreate the config to rebind. With `auto_create` and no `inbox_id`, GOWA reuses the API-channel inbox whose webhook points at this device\'s webhook URL or creates one, then stores its id and signing secret. Set CHATWOOT_WEBHOOK_URL to a public HTTP(S) URL. Supply a new token when provisioning on a different server. An explicit `inbox_id` always selects manual setup. 
 
 ### Example
 
@@ -385,9 +385,10 @@ const { status, data } = await apiInstance.chatwootUpsertDeviceConfig(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Config saved |  -  |
-|**400** | Invalid request (INVALID_REQUEST) or rejected URL (INVALID_CHATWOOT_URL) |  -  |
+|**400** | Invalid request (INVALID_REQUEST), rejected URL (INVALID_CHATWOOT_URL), or an &#x60;auto_create&#x60; refusal (WEBHOOK_URL_REQUIRED, CHATWOOT_UNAUTHORIZED) |  -  |
 |**404** | Device not found |  -  |
 |**409** | Routing identity change rejected while linked conversations exist (CONFIG_HAS_LINKED_CONVERSATIONS) |  -  |
+|**502** | Chatwoot failed to resolve the inbox (CHATWOOT_UNAVAILABLE) |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
