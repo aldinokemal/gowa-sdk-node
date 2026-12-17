@@ -29,6 +29,7 @@ jobs:
       version: ${{ steps.openapi.outputs.version }}
       sha: ${{ steps.commit.outputs.sha }}
       skip_release: ${{ steps.openapi.outputs.skip_release }}
+      video: ${{ steps.openapi.outputs.video }}
     steps:
       - name: Validate the published GOWA release
         id: source
@@ -88,6 +89,9 @@ jobs:
           PUBLISH: ${{ github.event_name == 'repository_dispatch' || github.event_name == 'schedule' || inputs.publish }}
         run: |
           version=$(ruby scripts/openapi-version.rb upstream/docs/openapi.yaml)
+          if grep -q '^  /call/video:' upstream/docs/openapi.yaml; then
+            echo "video=true" >> "$GITHUB_OUTPUT"
+          fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           current=$(jq -er '.gowaSource.openapiVersion // .version' package.json)
           if [[ "$PUBLISH" == true && "$(printf '%s\n' "$current" "$version" | sort -V | tail -n1)" == "$current" ]]; then
@@ -124,7 +128,7 @@ jobs:
 
       - name: Check a fresh Node and TypeScript consumer
         if: steps.openapi.outputs.skip_release != 'true'
-        run: scripts/smoke-package.sh "$RUNNER_TEMP/gowa-sdk-node.tgz"
+        run: scripts/smoke-package.sh "$RUNNER_TEMP/gowa-sdk-node.tgz" "${{ steps.openapi.outputs.video }}"
 
       - uses: actions/upload-artifact@v7
         if: steps.openapi.outputs.skip_release != 'true'
@@ -234,7 +238,7 @@ jobs:
       - name: Verify anonymous install and TypeScript import
         env:
           VERSION: ${{ needs.build.outputs.version }}
-        run: scripts/smoke-package.sh "@aldinokemal2104/gowa-sdk-node@$VERSION"
+        run: scripts/smoke-package.sh "@aldinokemal2104/gowa-sdk-node@$VERSION" "${{ needs.build.outputs.video }}"
 
   sync-source:
     needs: [build, verify-public]
