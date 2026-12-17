@@ -31,6 +31,27 @@ against the generated TypeScript signatures. In v10, send methods such as
 `sendAudio` accept an optional idempotency key after the device ID. Pass
 `undefined` in that position to omit the key when supplying later arguments.
 
+## Profile photos and channels in v10.6.0
+
+Check `GET /app/info` for `results.newsletter_management` before creating a
+channel or changing its notifications. Use the same device for each request.
+If WhatsApp requires channel terms, accept them in the WhatsApp app first.
+
+```ts
+import { Configuration, NewsletterApi } from "@aldinokemal2104/gowa-sdk-node";
+
+const channels = new NewsletterApi(new Configuration({ basePath: "http://localhost:3000" }));
+const { data } = await channels.createNewsletter({ name: "Store updates" }, "sales");
+const newsletter_id = data.results?.id;
+if (newsletter_id) {
+  await channels.muteNewsletter({ newsletter_id }, "sales");
+}
+```
+
+Use `channels.unmuteNewsletter({ newsletter_id }, "sales")` to restore notifications.
+If `results.remove_avatar` is true, call `users.userRemoveAvatar("sales")` on
+a configured `UserApi` instance to delete that account's profile photo.
+
 ## Account and messaging methods in OpenAPI 10.5.0
 
 Use a client generated from OpenAPI 10.5.0 or later. The 10.4.0
@@ -67,6 +88,31 @@ or they differ, refresh the device and preview again.
 Pass the device ID, idempotency key and matching sender reference as the fourth,
 fifth and sixth arguments to `createBlast`. Reuse the key only when retrying
 the identical request. Use `listBlastRecipients` to check individual outcomes.
+
+## Chatwoot configuration in v10.6.0
+
+To find or create an inbox for a device, set `auto_create` to true and omit
+`inbox_id` in `chatwootUpsertDeviceConfig`. An explicit inbox ID keeps
+manual setup. See the [Chatwoot guide](https://docs.gowaoss.dev/integrations/chatwoot#one-inbox-per-device).
+
+## Experimental video calls
+
+Use the SDK for OpenAPI 10.6.0 with a video-capable worker.
+Check `results.video_calls` in `GET /app/info` first. Before answering, check
+`results.video` and `results.call_id` in `GET /call/status` on the same device.
+Leave the test tone off.
+
+For a ringing video offer, call
+`calls.answerVoiceCall({ call_id, browser_audio: true, video: true }, deviceId)`.
+For outgoing video, use
+`calls.startVoiceCall({ target, browser_audio: true, video: true }, deviceId)`.
+
+The SDK handles REST control. Use a separate WebSocket client for
+`/call/audio` and `/call/video`. Attach both within 15 seconds using the same
+device and call ID. Send each single-use token (`audio_token` or `video_token`)
+as its socket's first text message within 5 seconds of opening. Keep the
+tokens out of URLs and logs. The optional `received_video_frames` counter
+tracks incoming H.264 frames at the server.
 
 ## Voice calls in v10.2.0
 
