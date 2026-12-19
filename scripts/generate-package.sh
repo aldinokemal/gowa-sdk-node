@@ -49,10 +49,39 @@ writeFileSync(tsconfigPath, JSON.stringify(tsconfig, null, 2) + "\n");
 const apiPath = join(directory, "api.ts");
 const api = readFileSync(apiPath, "utf8");
 // The server's multipart binder expects separate entries for array fields.
-const corrected = api.replace(
+let corrected = api.replace(
   /localVarFormParams\.append\('(weekdays|mentions)', \1\.join\(COLLECTION_FORMATS\.csv\)\);/g,
   (_, field) => `for (const item of ${field}) localVarFormParams.append('${field}', String(item));`,
 );
+
+// OpenAPI 10.7 added label parameters where existing clients pass Axios options.
+// Widen all five signatures, then move legacy options once in the request builder.
+const [major, minor] = openapiVersion.split(".").map(Number);
+if (major > 10 || (major === 10 && minor >= 7)) {
+  for (const [method, slot, field, type] of [
+    ["listChats", 7, "labelId", "string"],
+    ["getChatMessages", 10, "includeLabels", "boolean"],
+  ]) {
+    const signature = new RegExp(`^ +(?:public |async )?${method}(?:: async )?\\(.*$`, "gm");
+    const parameter = `${field}?: ${type}`;
+    let signatures = 0, builders = 0;
+    corrected = corrected.replace(signature, line => {
+      if (line.split("(")[1].split(", ")[slot - 1] !== parameter) {
+        throw new Error(`Unexpected argument ${slot} for ${method}`);
+      }
+      signatures++;
+      line = line.replace(parameter, `${parameter} | RawAxiosRequestConfig`);
+      if (!line.endsWith("): Promise<RequestArgs> => {")) return line;
+      builders++;
+      return `${line}
+            if (typeof ${field} === 'object' && ${field} !== null) {
+                options = ${field};
+                ${field} = undefined;
+            }`;
+    });
+    if (signatures !== 5 || builders !== 1) throw new Error(`Unexpected generated API for ${method}`);
+  }
+}
 writeFileSync(apiPath, corrected);
 JS
 

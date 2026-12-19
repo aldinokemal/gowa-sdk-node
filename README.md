@@ -31,6 +31,21 @@ against the generated TypeScript signatures. In v10, send methods such as
 `sendAudio` accept an optional idempotency key after the device ID. Pass
 `undefined` in that position to omit the key when supplying later arguments.
 
+## Chat labels in OpenAPI 10.7.0
+
+Check `results.labels` in `GET /app/info`. With a configured `ChatApi`, filter
+by the label ID from `listLabels` and request label IDs on each returned chat.
+
+```ts
+const { data } = await chats.listChats("sales", 25, 0, undefined, false, undefined, "5", true);
+```
+
+Filtering by ID and including labels are independent. Set argument 8 of
+`listChats` or argument 10 of `getChatMessages` to `true` to include label IDs.
+Pass Axios options last (argument 9 or 11 respectively). Existing calls
+that pass options in argument 7 of `listChats` or argument 10 of
+`getChatMessages` still work when you omit the new arguments.
+
 ## Profile photos and channels in v10.6.0
 
 Check `GET /app/info` for `results.newsletter_management` before creating a
