@@ -26,6 +26,9 @@ fi
 if (( major > 10 || (major == 10 && minor >= 6) )); then
   cp "$root/scripts/smoke-account.cts" .
 fi
+if (( major > 10 || (major == 10 && minor >= 7) )); then
+  cp "$root/scripts/smoke-chat.cts" .
+fi
 # The source OpenAPI decides which methods the generator must provide.
 if [[ "${2:-}" == true ]]; then
   cp "$root/scripts/smoke-video.cts" .
