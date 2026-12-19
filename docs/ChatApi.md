@@ -5,13 +5,19 @@ All URIs are relative to *http://localhost:3000*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**archiveChat**](#archivechat) | **POST** /chat/{chat_jid}/archive | Archive or unarchive a chat|
+|[**createLabel**](#createlabel) | **POST** /labels | Create a label|
 |[**deleteChat**](#deletechat) | **POST** /chat/{chat_jid}/delete | Delete a chat|
+|[**deleteLabel**](#deletelabel) | **DELETE** /labels/{label_id} | Delete a label|
 |[**getChatMessages**](#getchatmessages) | **GET** /chat/{chat_jid}/messages | Get messages from a specific chat|
+|[**labelChat**](#labelchat) | **POST** /chat/{chat_jid}/label | Add or remove a label on a chat|
 |[**listChats**](#listchats) | **GET** /chats | Get list of chats|
+|[**listLabels**](#listlabels) | **GET** /labels | List labels|
 |[**markChatAsRead**](#markchatasread) | **POST** /chat/{chat_jid}/read | Mark a chat as read or unread|
+|[**muteChat**](#mutechat) | **POST** /chat/{chat_jid}/mute | Mute or unmute a chat|
 |[**pinChat**](#pinchat) | **POST** /chat/{chat_jid}/pin | Pin or unpin a chat|
 |[**requestChatHistory**](#requestchathistory) | **POST** /chat/{chat_jid}/history | Request older chat history from the phone|
 |[**setDisappearingTimer**](#setdisappearingtimer) | **POST** /chat/{chat_jid}/disappearing | Set disappearing messages timer|
+|[**updateLabel**](#updatelabel) | **PATCH** /labels/{label_id} | Rename or recolor a label|
 
 # **archiveChat**
 > ArchiveChatResponse archiveChat()
@@ -75,6 +81,63 @@ const { status, data } = await apiInstance.archiveChat(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **createLabel**
+> LabelResponse createLabel(createLabelRequest)
+
+Creates a label after fetching newer label changes from WhatsApp. Its ID follows the highest label ID WhatsApp knows, deleted labels included. A label created on another device at the same moment can receive the same ID. Labels are a WhatsApp Business feature; WhatsApp may reject them on other accounts. 
+
+### Example
+
+```typescript
+import {
+    ChatApi,
+    Configuration,
+    CreateLabelRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new ChatApi(configuration);
+
+let createLabelRequest: CreateLabelRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.createLabel(
+    createLabelRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **createLabelRequest** | **CreateLabelRequest**|  | |
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**LabelResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **deleteChat**
 > GenericResponse deleteChat()
 
@@ -131,6 +194,62 @@ const { status, data } = await apiInstance.deleteChat(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **deleteLabel**
+> GenericResponse deleteLabel()
+
+Deletes the label in WhatsApp and removes it and its chat associations from the lists. Built-in lists such as UNREAD, and lists that WhatsApp marks as immutable, return 400.
+
+### Example
+
+```typescript
+import {
+    ChatApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new ChatApi(configuration);
+
+let labelId: string; //Label ID from GET /labels. (default to undefined)
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.deleteLabel(
+    labelId,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **labelId** | [**string**] | Label ID from GET /labels. | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**GenericResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**404** | Label Not Found |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getChatMessages**
 > ChatMessagesResponse getChatMessages()
 
@@ -156,6 +275,7 @@ let endTime: string; //Filter messages until this timestamp (ISO 8601 format) (o
 let mediaOnly: boolean; //Only return messages with media content (optional) (default to false)
 let isFromMe: boolean; //Filter messages by sender (true for messages sent by you, false for received messages). When both media_only=true and isFromMe=false are provided, media_only takes precedence and will return all media messages regardless of sender. (optional) (default to undefined)
 let search: string; //Search messages by content text (optional) (default to undefined)
+let includeLabels: boolean; //Include label IDs in each chat or in chat_info. Off by default. Filtering by label_id does not enable this option. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getChatMessages(
     chatJid,
@@ -166,7 +286,8 @@ const { status, data } = await apiInstance.getChatMessages(
     endTime,
     mediaOnly,
     isFromMe,
-    search
+    search,
+    includeLabels
 );
 ```
 
@@ -183,6 +304,7 @@ const { status, data } = await apiInstance.getChatMessages(
 | **mediaOnly** | [**boolean**] | Only return messages with media content | (optional) defaults to false|
 | **isFromMe** | [**boolean**] | Filter messages by sender (true for messages sent by you, false for received messages). When both media_only&#x3D;true and isFromMe&#x3D;false are provided, media_only takes precedence and will return all media messages regardless of sender. | (optional) defaults to undefined|
 | **search** | [**string**] | Search messages by content text | (optional) defaults to undefined|
+| **includeLabels** | [**boolean**] | Include label IDs in each chat or in chat_info. Off by default. Filtering by label_id does not enable this option. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -210,6 +332,67 @@ const { status, data } = await apiInstance.getChatMessages(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **labelChat**
+> LabelChatResponse labelChat(labelChatRequest)
+
+Adds a label to a chat or removes it through an app state update, so the change reaches the phone and the other linked devices. Removal clears both the phone number and LID form of the chat, since the phone may have labeled either one. The label must be in GET /labels with type NONE, CUSTOM or PREDEFINED; built-in lists such as UNREAD return 400. 
+
+### Example
+
+```typescript
+import {
+    ChatApi,
+    Configuration,
+    LabelChatRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new ChatApi(configuration);
+
+let chatJid: string; //Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. (default to undefined)
+let labelChatRequest: LabelChatRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.labelChat(
+    chatJid,
+    labelChatRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **labelChatRequest** | **LabelChatRequest**|  | |
+| **chatJid** | [**string**] | Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**LabelChatResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**404** | Label Not Found |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **listChats**
 > ChatListResponse listChats()
 
@@ -232,6 +415,8 @@ let offset: number; //Number of matching items to skip. (optional) (default to 0
 let search: string; //Search chats by name (optional) (default to undefined)
 let hasMedia: boolean; //Filter chats that contain media messages (optional) (default to false)
 let archived: boolean; //Filter by archived status. true = archived only, false = non-archived only. Omit to return all chats. (optional) (default to undefined)
+let labelId: string; //Only chats carrying this label (see GET /labels). Only chats already in chat storage are listed. (optional) (default to undefined)
+let includeLabels: boolean; //Include label IDs in each chat or in chat_info. Off by default. Filtering by label_id does not enable this option. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listChats(
     xDeviceId,
@@ -239,7 +424,9 @@ const { status, data } = await apiInstance.listChats(
     offset,
     search,
     hasMedia,
-    archived
+    archived,
+    labelId,
+    includeLabels
 );
 ```
 
@@ -253,6 +440,8 @@ const { status, data } = await apiInstance.listChats(
 | **search** | [**string**] | Search chats by name | (optional) defaults to undefined|
 | **hasMedia** | [**boolean**] | Filter chats that contain media messages | (optional) defaults to false|
 | **archived** | [**boolean**] | Filter by archived status. true &#x3D; archived only, false &#x3D; non-archived only. Omit to return all chats. | (optional) defaults to undefined|
+| **labelId** | [**string**] | Only chats carrying this label (see GET /labels). Only chats already in chat storage are listed. | (optional) defaults to undefined|
+| **includeLabels** | [**boolean**] | Include label IDs in each chat or in chat_info. Off by default. Filtering by label_id does not enable this option. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -276,6 +465,65 @@ const { status, data } = await apiInstance.listChats(
 |**400** | Bad Request |  -  |
 |**500** | Internal Server Error |  -  |
 |**401** | Unauthorized |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **listLabels**
+> LabelListResponse listLabels()
+
+Lists the account\'s labels from local storage. GOWA reads them from WhatsApp once after each start and after full app state syncs, and keeps them current from label events. WhatsApp keeps its chat lists (Unread, Favorites, Groups, ...) in the same place, so they are listed too; `type` tells them apart. 
+
+### Example
+
+```typescript
+import {
+    ChatApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new ChatApi(configuration);
+
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+let limit: number; //Maximum number of matching items to return. Omit it or send 0 to return every item from `offset` onwards. (optional) (default to 0)
+let offset: number; //Number of matching items to skip. (optional) (default to 0)
+
+const { status, data } = await apiInstance.listLabels(
+    xDeviceId,
+    limit,
+    offset
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+| **limit** | [**number**] | Maximum number of matching items to return. Omit it or send 0 to return every item from &#x60;offset&#x60; onwards. | (optional) defaults to 0|
+| **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
+
+
+### Return type
+
+**LabelListResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Invalid pagination parameters |  -  |
+|**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -319,6 +567,67 @@ const { status, data } = await apiInstance.markChatAsRead(
 ### Return type
 
 **MarkChatAsReadResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**401** | Unauthorized |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **muteChat**
+> MuteChatResponse muteChat(muteChatRequest)
+
+Mute a chat for 8 hours, 1 week or always, or unmute it. The change is sent as an app state update, so it reaches the phone and the other linked devices.
+
+### Example
+
+```typescript
+import {
+    ChatApi,
+    Configuration,
+    MuteChatRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new ChatApi(configuration);
+
+let chatJid: string; //Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. (default to undefined)
+let muteChatRequest: MuteChatRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.muteChat(
+    chatJid,
+    muteChatRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **muteChatRequest** | **MuteChatRequest**|  | |
+| **chatJid** | [**string**] | Chat JID (e.g., phone@s.whatsapp.net for individual or groupid@g.us for group). Percent-encoded values (e.g., groupid%40g.us) are accepted. | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**MuteChatResponse**
 
 ### Authorization
 
@@ -519,6 +828,67 @@ const { status, data } = await apiInstance.setDisappearingTimer(
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
 |**400** | Bad Request |  -  |
+|**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **updateLabel**
+> LabelResponse updateLabel(updateLabelRequest)
+
+Changes the fields that are sent and keeps the label\'s other WhatsApp settings. Built-in lists such as UNREAD, and lists that WhatsApp marks as immutable, return 400.
+
+### Example
+
+```typescript
+import {
+    ChatApi,
+    Configuration,
+    UpdateLabelRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new ChatApi(configuration);
+
+let labelId: string; //Label ID from GET /labels. (default to undefined)
+let updateLabelRequest: UpdateLabelRequest; //
+let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.updateLabel(
+    labelId,
+    updateLabelRequest,
+    xDeviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **updateLabelRequest** | **UpdateLabelRequest**|  | |
+| **labelId** | [**string**] | Label ID from GET /labels. | defaults to undefined|
+| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**LabelResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**400** | Bad Request |  -  |
+|**404** | Label Not Found |  -  |
 |**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

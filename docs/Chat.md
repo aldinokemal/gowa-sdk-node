@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **created_at** | **string** | Chat creation timestamp | [optional] [default to undefined]
 **updated_at** | **string** | Chat last update timestamp | [optional] [default to undefined]
 **archived** | **boolean** | Whether the chat is archived | [optional] [default to undefined]
+**labels** | **Array&lt;string&gt;** | IDs from GET /labels. Omitted unless include_labels&#x3D;true and the chat has labels. | [optional] [default to undefined]
 
 ## Example
 
@@ -26,6 +27,7 @@ const instance: Chat = {
     created_at,
     updated_at,
     archived,
+    labels,
 };
 ```
 
