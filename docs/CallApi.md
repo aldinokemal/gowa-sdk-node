@@ -548,7 +548,8 @@ const { status, data } = await apiInstance.rejectCall(
 |-------------|-------------|------------------|
 |**200** | Call rejected successfully |  -  |
 |**400** | Bad Request (missing or invalid fields) |  -  |
-|**500** | Internal Server Error (call already ended, not connected, etc.) |  -  |
+|**409** | The device is disconnected or not paired (DEVICE_NOT_READY), or the call can no longer be rejected (CALL_STATE_CONFLICT). |  -  |
+|**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

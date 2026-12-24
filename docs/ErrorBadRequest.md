@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**code** | **string** | HTTP Status Code | [optional] [default to undefined]
+**code** | **string** | SYSTEM_CODE_ERROR | [optional] [default to undefined]
 **message** | **string** | Detail error message | [optional] [default to undefined]
 **results** | **object** | additional data | [optional] [default to undefined]
 

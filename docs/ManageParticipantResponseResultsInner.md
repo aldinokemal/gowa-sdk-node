@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **participant** | **string** |  | [optional] [default to undefined]
 **status** | **string** |  | [optional] [default to undefined]
 **message** | **string** |  | [optional] [default to undefined]
+**add_request** | [**ParticipantAddRequest**](ParticipantAddRequest.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -18,6 +19,7 @@ const instance: ManageParticipantResponseResultsInner = {
     participant,
     status,
     message,
+    add_request,
 };
 ```
 

@@ -385,7 +385,7 @@ const { status, data } = await apiInstance.chatwootUpsertDeviceConfig(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Config saved |  -  |
-|**400** | Invalid request (INVALID_REQUEST), rejected URL (INVALID_CHATWOOT_URL), or an &#x60;auto_create&#x60; refusal (WEBHOOK_URL_REQUIRED, CHATWOOT_UNAUTHORIZED) |  -  |
+|**400** | Invalid request (VALIDATION_ERROR), rejected URL (INVALID_CHATWOOT_URL), or an &#x60;auto_create&#x60; refusal (WEBHOOK_URL_REQUIRED, CHATWOOT_UNAUTHORIZED) |  -  |
 |**404** | Device not found |  -  |
 |**409** | Routing identity change rejected while linked conversations exist (CONFIG_HAS_LINKED_CONVERSATIONS) |  -  |
 |**502** | Chatwoot failed to resolve the inbox (CHATWOOT_UNAVAILABLE) |  -  |

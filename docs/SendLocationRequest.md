@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **phone** | **string** | Phone number with country code | [optional] [default to undefined]
 **latitude** | **string** | Latitude coordinate | [optional] [default to undefined]
 **longitude** | **string** | Longitude coordinate | [optional] [default to undefined]
+**name** | **string** | Optional place name | [optional] [default to undefined]
+**address** | **string** | Optional place address | [optional] [default to undefined]
 **is_forwarded** | **boolean** | Whether this is a forwarded message | [optional] [default to undefined]
 **duration** | **number** | Disappearing message duration in seconds. Allowed values: 0 (no expiry), 86400 (24h), 604800 (7d), 7776000 (90d). | [optional] [default to undefined]
 
@@ -34,6 +36,8 @@ const instance: SendLocationRequest = {
     phone,
     latitude,
     longitude,
+    name,
+    address,
     is_forwarded,
     duration,
 };

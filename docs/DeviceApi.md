@@ -182,6 +182,7 @@ const { status, data } = await apiInstance.devicePasskeyConfirm(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+|**409** | No passkey confirmation is pending, or the device is disconnected (DEVICE_NOT_READY). |  -  |
 |**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -239,6 +240,7 @@ const { status, data } = await apiInstance.devicePasskeyResponse(
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
 |**400** | Bad Request |  -  |
+|**409** | No passkey request is pending, or the device is disconnected (DEVICE_NOT_READY). |  -  |
 |**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -611,6 +613,7 @@ const { status, data } = await apiInstance.loginDevice(
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
 |**404** | Device not found |  -  |
+|**409** | The server could not connect to WhatsApp to start pairing (DEVICE_NOT_READY). |  -  |
 |**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -775,6 +778,7 @@ const { status, data } = await apiInstance.reconnectDevice(
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
 |**404** | Device not found |  -  |
+|**409** | The device has no paired session to reconnect (DEVICE_NOT_READY). Pair it first. |  -  |
 |**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
