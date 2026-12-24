@@ -82,6 +82,26 @@ if (major > 10 || (major === 10 && minor >= 7)) {
     if (signatures !== 5 || builders !== 1) throw new Error(`Unexpected generated API for ${method}`);
   }
 }
+
+// OpenAPI 10.9 inserted the idempotency key before the body when adding members.
+// Accept the old (device, body, options) order too and shift it in the request builder.
+if (major > 10 || (major === 10 && minor >= 9)) {
+  const signature = /^( +(?:public |async )?addParticipantToGroup(?:: async )?\(xDeviceId\?: string, idempotencyKey\?: string)(, manageParticipantRequest\?: ManageParticipantRequest)(, options.*)$/gm;
+  let signatures = 0, builders = 0;
+  corrected = corrected.replace(signature, (_, key, body, rest) => {
+    signatures++;
+    const line = `${key} | ManageParticipantRequest${body} | RawAxiosRequestConfig${rest}`;
+    if (!line.endsWith("): Promise<RequestArgs> => {")) return line;
+    builders++;
+    return `${line}
+            if (typeof idempotencyKey === 'object' && idempotencyKey !== null) {
+                options = manageParticipantRequest as RawAxiosRequestConfig ?? options;
+                manageParticipantRequest = idempotencyKey;
+                idempotencyKey = undefined;
+            }`;
+  });
+  if (signatures !== 5 || builders !== 1) throw new Error("Unexpected generated API for addParticipantToGroup");
+}
 writeFileSync(apiPath, corrected);
 JS
 

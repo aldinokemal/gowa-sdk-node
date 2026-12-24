@@ -30,6 +30,8 @@ Use the new import above when upgrading. Review positional method arguments
 against the generated TypeScript signatures. In v10, send methods such as
 `sendAudio` accept an optional idempotency key after the device ID. Pass
 `undefined` in that position to omit the key when supplying later arguments.
+From OpenAPI 10.9.0, `addParticipantToGroup` takes the same key before the body.
+Calls in the old order still work.
 
 ## Chat labels in OpenAPI 10.7.0
 
