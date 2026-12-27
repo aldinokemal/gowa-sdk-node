@@ -32,6 +32,9 @@ fi
 if (( major > 10 || (major == 10 && minor >= 9) )); then
   cp "$root/scripts/smoke-group.cts" .
 fi
+if (( major > 10 || (major == 10 && minor >= 10) )); then
+  cp "$root/scripts/smoke-device.cts" .
+fi
 # The source OpenAPI decides which methods the generator must provide.
 if [[ "${2:-}" == true ]]; then
   cp "$root/scripts/smoke-video.cts" .

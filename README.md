@@ -33,6 +33,26 @@ against the generated TypeScript signatures. In v10, send methods such as
 From OpenAPI 10.9.0, `addParticipantToGroup` takes the same key before the body.
 Calls in the old order still work.
 
+## Device API keys and video notes in OpenAPI 10.10.0
+
+Once published, install this version with `npm install @aldinokemal2104/gowa-sdk-node@10.10.0`.
+
+Set `accessToken` to the raw Device API key in `Configuration`. When you also
+set `username` and `password`, device routes use the key and admin routes use
+Basic Auth. Call `devices.listDevices(20, 0, true)` to include active scopes.
+`devices.rotateDeviceApiKey("sales")` keeps them. To replace them, pass the
+full `{ scopes: [...] }` as argument 2. Save the new key from the response.
+
+`openVoiceCallAudio(deviceId, callId)` and `openCallVideo(deviceId, callId)`
+keep the same argument order. With a key, pass `undefined` for `deviceId`
+to use its slot.
+
+Use administrator Basic Auth for `GET /app/info`. Device keys cannot access
+this route. Check `results.video_note` before passing `true` for
+`asNote` after `allowReshare` in `sendVideo`. Axios options go last.
+Existing calls with options in argument 23 of `sendVideo` or argument 3
+of `listDevices` still work.
+
 ## Chat labels in OpenAPI 10.7.0
 
 Check `results.labels` in `GET /app/info`. With a configured `ChatApi`, filter
