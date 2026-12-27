@@ -54,14 +54,17 @@ let corrected = api.replace(
   (_, field) => `for (const item of ${field}) localVarFormParams.append('${field}', String(item));`,
 );
 
-// OpenAPI 10.7 added label parameters where existing clients pass Axios options.
+// Some contracts add a new argument where existing callers pass Axios options.
 // Widen all five signatures, then move legacy options once in the request builder.
 const [major, minor] = openapiVersion.split(".").map(Number);
-if (major > 10 || (major === 10 && minor >= 7)) {
-  for (const [method, slot, field, type] of [
-    ["listChats", 7, "labelId", "string"],
-    ["getChatMessages", 10, "includeLabels", "boolean"],
+if (major >= 10) {
+  for (const [since, method, slot, field, type] of [
+    [7, "listChats", 7, "labelId", "string"],
+    [7, "getChatMessages", 10, "includeLabels", "boolean"],
+    [10, "listDevices", 3, "includeApiKeyScopes", "boolean"],
+    [10, "sendVideo", 23, "asNote", "boolean"],
   ]) {
+    if (major === 10 && minor < since) continue;
     const signature = new RegExp(`^ +(?:public |async )?${method}(?:: async )?\\(.*$`, "gm");
     const parameter = `${field}?: ${type}`;
     let signatures = 0, builders = 0;
@@ -101,6 +104,24 @@ if (major > 10 || (major === 10 && minor >= 9)) {
             }`;
   });
   if (signatures !== 5 || builders !== 1) throw new Error("Unexpected generated API for addParticipantToGroup");
+}
+
+if (major > 10 || (major === 10 && minor >= 10)) {
+  // Required parameters sort first. Keep the existing (deviceId, callId) order
+  // and let a Device API key supply the slot when callers pass undefined.
+  corrected = corrected
+    .replace(/(openCallVideo|openVoiceCallAudio)(: async )?\(callId: string, deviceId\?: string,/g,
+      "$1$2(deviceId: string | undefined, callId: string,")
+    .replace(/(openCallVideo|openVoiceCallAudio)\(callId, deviceId, options\)/g, "$1(deviceId, callId, options)");
+  const calls = join(directory, "docs/CallApi.md");
+  writeFileSync(calls, readFileSync(calls, "utf8").replaceAll("    callId,\n    deviceId\n", "    deviceId,\n    callId\n"));
+
+  // Axios replaces the Authorization header whenever its Basic auth option is set.
+  corrected = corrected.replaceAll("await setBearerAuthToObject(localVarHeaderParameter, configuration)",
+    "$&\n            if (localVarHeaderParameter.Authorization) delete localVarRequestOptions.auth");
+  // Rotation preserves scopes only for a zero-byte body. The serializer turns undefined into {}.
+  corrected = corrected.replaceAll("localVarRequestOptions.data = serializeDataIfNeeded(deviceApiKeyRequest,",
+    "if (deviceApiKeyRequest !== undefined) $&");
 }
 writeFileSync(apiPath, corrected);
 JS
