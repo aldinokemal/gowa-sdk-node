@@ -9,6 +9,7 @@ All URIs are relative to *http://localhost:3000*
 |[**devicePasskeyConfirm**](#devicepasskeyconfirm) | **POST** /devices/{device_id}/passkey/confirm | Confirm the passkey pairing code|
 |[**devicePasskeyResponse**](#devicepasskeyresponse) | **POST** /devices/{device_id}/passkey/response | Submit the WebAuthn assertion for passkey pairing|
 |[**devicePasskeyStatus**](#devicepasskeystatus) | **GET** /devices/{device_id}/passkey | Get pending passkey pairing state|
+|[**generateDeviceApiKey**](#generatedeviceapikey) | **POST** /devices/{device_id}/api-key | Generate the first API key for a registered device|
 |[**getDevice**](#getdevice) | **GET** /devices/{device_id} | Get device info|
 |[**getDeviceProxy**](#getdeviceproxy) | **GET** /devices/{device_id}/proxy | Get device proxy|
 |[**getDeviceStatus**](#getdevicestatus) | **GET** /devices/{device_id}/status | Get device connection status|
@@ -17,8 +18,11 @@ All URIs are relative to *http://localhost:3000*
 |[**loginDevice**](#logindevice) | **GET** /devices/{device_id}/login | Login a device with QR code|
 |[**loginDeviceWithCode**](#logindevicewithcode) | **POST** /devices/{device_id}/login/code | Login a device with pairing code|
 |[**logoutDevice**](#logoutdevice) | **POST** /devices/{device_id}/logout | Logout device|
+|[**openDeviceWebSocket**](#opendevicewebsocket) | **GET** /ws | Subscribe to one device\&#39;s events over WebSocket|
 |[**reconnectDevice**](#reconnectdevice) | **POST** /devices/{device_id}/reconnect | Reconnect device|
 |[**removeDevice**](#removedevice) | **DELETE** /devices/{device_id} | Remove a device|
+|[**revokeDeviceApiKey**](#revokedeviceapikey) | **DELETE** /devices/{device_id}/api-key | Revoke the device\&#39;s API key and restore Basic Auth|
+|[**rotateDeviceApiKey**](#rotatedeviceapikey) | **POST** /devices/{device_id}/api-key/rotate | Replace an active Device API key|
 |[**setDeviceProxy**](#setdeviceproxy) | **PUT** /devices/{device_id}/proxy | Set device proxy|
 |[**updateDeviceWebhook**](#updatedevicewebhook) | **PATCH** /devices/{device_id}/webhook | Set device webhook configuration|
 
@@ -170,7 +174,7 @@ const { status, data } = await apiInstance.devicePasskeyConfirm(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -227,7 +231,7 @@ const { status, data } = await apiInstance.devicePasskeyResponse(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -281,7 +285,7 @@ const { status, data } = await apiInstance.devicePasskeyStatus(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -294,6 +298,67 @@ const { status, data } = await apiInstance.devicePasskeyStatus(
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
 |**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **generateDeviceApiKey**
+> GenerateDeviceApiKey200Response generateDeviceApiKey(deviceApiKeyRequest)
+
+Requires a nonempty username and password for every APP_BASIC_AUTH account and APP_STATICS_REQUIRE_AUTH=true. One key can be active per device. GOWA stores the key hash and scopes in the application database. Generation disconnects existing WebSockets for this slot and requires signed /statics URLs across the server. Logout keeps the key. Deleting the slot removes it. 
+
+### Example
+
+```typescript
+import {
+    DeviceApi,
+    Configuration,
+    DeviceApiKeyRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new DeviceApi(configuration);
+
+let deviceId: string; //Exact registered device ID. (default to undefined)
+let deviceApiKeyRequest: DeviceApiKeyRequest; //
+
+const { status, data } = await apiInstance.generateDeviceApiKey(
+    deviceId,
+    deviceApiKeyRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **deviceApiKeyRequest** | **DeviceApiKeyRequest**|  | |
+| **deviceId** | [**string**] | Exact registered device ID. | defaults to undefined|
+
+
+### Return type
+
+**GenerateDeviceApiKey200Response**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Save results.api_key securely. This is the only response containing the secret. |  -  |
+|**400** | INVALID_DEVICE_API_SCOPES for malformed input or empty, duplicate or unsupported scopes. |  -  |
+|**401** | Missing or invalid administrator credentials. |  -  |
+|**403** | DEVICE_API_NOT_CONFIGURED if required settings are missing, ACCESS_DENIED for a Device API credential, or CROSS_SITE_REQUEST_BLOCKED for an untrusted browser origin. |  -  |
+|**404** | The device slot does not exist (DEVICE_NOT_FOUND). |  -  |
+|**409** | DEVICE_API_KEY_CONFLICT if a key already exists on generation, no key exists on rotation or revocation, or the device or key changed concurrently. |  -  |
+|**503** | Device authorization storage is unavailable (DEVICE_API_UNAVAILABLE). |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -333,7 +398,7 @@ const { status, data } = await apiInstance.getDevice(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -438,7 +503,7 @@ const { status, data } = await apiInstance.getDeviceStatus(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -526,10 +591,12 @@ const apiInstance = new DeviceApi(configuration);
 
 let limit: number; //Maximum number of matching items to return. Omit it or send 0 to return every item from `offset` onwards. (optional) (default to 0)
 let offset: number; //Number of matching items to skip. (optional) (default to 0)
+let includeApiKeyScopes: boolean; //Set to true to include `api_key_scopes` for slots with an active key. Other device responses omit this field. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listDevices(
     limit,
-    offset
+    offset,
+    includeApiKeyScopes
 );
 ```
 
@@ -539,6 +606,7 @@ const { status, data } = await apiInstance.listDevices(
 |------------- | ------------- | ------------- | -------------|
 | **limit** | [**number**] | Maximum number of matching items to return. Omit it or send 0 to return every item from &#x60;offset&#x60; onwards. | (optional) defaults to 0|
 | **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
+| **includeApiKeyScopes** | [**boolean**] | Set to true to include &#x60;api_key_scopes&#x60; for slots with an active key. Other device responses omit this field. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -561,13 +629,14 @@ const { status, data } = await apiInstance.listDevices(
 |**200** | OK |  -  |
 |**400** | Invalid pagination parameters |  -  |
 |**500** | Internal Server Error |  -  |
+|**503** | Device authorization storage is unavailable (DEVICE_API_UNAVAILABLE). |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **loginDevice**
 > DeviceLoginResponse loginDevice()
 
-Start QR pairing for a specific device slot and return a link to the QR image to scan.
+Start QR pairing for a specific device slot and return a link to the QR image to scan. While any Device API key is active, fetch the signed qr_link using the same Authorization header. Treat it as a pairing credential.
 
 ### Example
 
@@ -600,7 +669,7 @@ const { status, data } = await apiInstance.loginDevice(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -658,7 +727,7 @@ const { status, data } = await apiInstance.loginDeviceWithCode(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -712,7 +781,7 @@ const { status, data } = await apiInstance.logoutDevice(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -726,6 +795,64 @@ const { status, data } = await apiInstance.logoutDevice(
 |**200** | OK |  -  |
 |**404** | Device not found |  -  |
 |**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **openDeviceWebSocket**
+> openDeviceWebSocket()
+
+Use a WebSocket client for this upgrade. A Device API key selects its own slot. With Basic Auth, include the exact device_id to receive events. FETCH_DEVICES replies only to the requester with the selected slot. For Device API keys, device.qr and passkey notifications also require whatsapp:session. GOWA omits payload.raw even with events=*. 
+
+### Example
+
+```typescript
+import {
+    DeviceApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new DeviceApi(configuration);
+
+let deviceId: string; //Exact slot ID for Basic Auth. A Device API key also accepts a JID resolving to its own slot. (optional) (default to undefined)
+let events: string; //Comma-separated webhook event names or * for all permitted WEBHOOK_EVENT frames. (optional) (default to undefined)
+
+const { status, data } = await apiInstance.openDeviceWebSocket(
+    deviceId,
+    events
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **deviceId** | [**string**] | Exact slot ID for Basic Auth. A Device API key also accepts a JID resolving to its own slot. | (optional) defaults to undefined|
+| **events** | [**string**] | Comma-separated webhook event names or * for all permitted WEBHOOK_EVENT frames. | (optional) defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**101** | WebSocket upgraded. |  -  |
+|**400** | Missing or mismatched device selection. |  -  |
+|**401** | Missing or invalid credentials. |  -  |
+|**403** | Browser origin, device or scopes are not allowed. |  -  |
+|**426** | A WebSocket upgrade is required. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -765,7 +892,7 @@ const { status, data } = await apiInstance.reconnectDevice(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -786,7 +913,7 @@ const { status, data } = await apiInstance.reconnectDevice(
 # **removeDevice**
 > GenericResponse removeDevice()
 
-Remove a device slot from the server. This also logs it out of WhatsApp and clears its session and chat data. To log out while keeping the slot, use the logout endpoint instead.
+Remove a device slot from the server. This also logs it out of WhatsApp and clears its session and the chat data of the account it is paired with. A device that was logged out first can keep that account\'s chat data. To log out while keeping the slot, use the logout endpoint instead.
 
 ### Example
 
@@ -833,6 +960,123 @@ const { status, data } = await apiInstance.removeDevice(
 |**200** | OK |  -  |
 |**404** | Device not found |  -  |
 |**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **revokeDeviceApiKey**
+> RevokeDeviceApiKey200Response revokeDeviceApiKey()
+
+Disconnects existing WebSockets for this device. Basic Auth and applicable MCP OAuth grants regain access immediately. To keep the device protected when replacing a leaked key, rotate it instead. 
+
+### Example
+
+```typescript
+import {
+    DeviceApi,
+    Configuration
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new DeviceApi(configuration);
+
+let deviceId: string; //Exact registered device ID. (default to undefined)
+
+const { status, data } = await apiInstance.revokeDeviceApiKey(
+    deviceId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **deviceId** | [**string**] | Exact registered device ID. | defaults to undefined|
+
+
+### Return type
+
+**RevokeDeviceApiKey200Response**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Key revoked. |  -  |
+|**401** | Missing or invalid administrator credentials. |  -  |
+|**403** | DEVICE_API_NOT_CONFIGURED if required settings are missing, ACCESS_DENIED for a Device API credential, or CROSS_SITE_REQUEST_BLOCKED for an untrusted browser origin. |  -  |
+|**404** | The device slot does not exist (DEVICE_NOT_FOUND). |  -  |
+|**409** | DEVICE_API_KEY_CONFLICT if a key already exists on generation, no key exists on rotation or revocation, or the device or key changed concurrently. |  -  |
+|**503** | Device authorization storage is unavailable (DEVICE_API_UNAVAILABLE). |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **rotateDeviceApiKey**
+> GenerateDeviceApiKey200Response rotateDeviceApiKey()
+
+Omit the body to keep the current scopes. Supply a complete scopes array to replace them. The old key becomes invalid immediately and existing WebSockets for this device disconnect. 
+
+### Example
+
+```typescript
+import {
+    DeviceApi,
+    Configuration,
+    DeviceApiKeyRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new DeviceApi(configuration);
+
+let deviceId: string; //Exact registered device ID. (default to undefined)
+let deviceApiKeyRequest: DeviceApiKeyRequest; // (optional)
+
+const { status, data } = await apiInstance.rotateDeviceApiKey(
+    deviceId,
+    deviceApiKeyRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **deviceApiKeyRequest** | **DeviceApiKeyRequest**|  | |
+| **deviceId** | [**string**] | Exact registered device ID. | defaults to undefined|
+
+
+### Return type
+
+**GenerateDeviceApiKey200Response**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Save results.api_key securely. This is the only response containing the secret. |  -  |
+|**400** | INVALID_DEVICE_API_SCOPES for malformed input or empty, duplicate or unsupported scopes. |  -  |
+|**401** | Missing or invalid administrator credentials. |  -  |
+|**403** | DEVICE_API_NOT_CONFIGURED if required settings are missing, ACCESS_DENIED for a Device API credential, or CROSS_SITE_REQUEST_BLOCKED for an untrusted browser origin. |  -  |
+|**404** | The device slot does not exist (DEVICE_NOT_FOUND). |  -  |
+|**409** | DEVICE_API_KEY_CONFLICT if a key already exists on generation, no key exists on rotation or revocation, or the device or key changed concurrently. |  -  |
+|**503** | Device authorization storage is unavailable (DEVICE_API_UNAVAILABLE). |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

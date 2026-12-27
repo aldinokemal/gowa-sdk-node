@@ -10,6 +10,11 @@ Name | Type | Description | Notes
 **status** | **string** |  | [optional] [default to undefined]
 **profile** | **string** |  | [optional] [default to undefined]
 **read_receipts** | **string** |  | [optional] [default to undefined]
+**online** | **string** |  | [optional] [default to undefined]
+**call_add** | **string** |  | [optional] [default to undefined]
+**messages** | **string** |  | [optional] [default to undefined]
+**defense** | **string** |  | [optional] [default to undefined]
+**stickers** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -22,6 +27,11 @@ const instance: UserPrivacyResponseResults = {
     status,
     profile,
     read_receipts,
+    online,
+    call_add,
+    messages,
+    defense,
+    stickers,
 };
 ```
 

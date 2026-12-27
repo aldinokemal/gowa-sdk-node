@@ -103,7 +103,7 @@ void (empty response body)
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -230,7 +230,7 @@ const { status, data } = await apiInstance.chatwootListConfigs(
 # **chatwootSyncHistory**
 > ChatwootSyncResponse chatwootSyncHistory()
 
-Initiates a background sync of WhatsApp message history to Chatwoot. Messages from the configured number of days will be imported. This endpoint requires CHATWOOT_ENABLED=true in configuration. 
+Initiates a background sync of WhatsApp message history to Chatwoot. Messages from the configured number of days will be imported. This endpoint requires CHATWOOT_ENABLED=true in configuration. A device with an active Device API key cannot be synced manually. 
 
 ### Example
 
@@ -277,6 +277,7 @@ const { status, data } = await apiInstance.chatwootSyncHistory(
 |-------------|-------------|------------------|
 |**200** | Sync initiated successfully |  -  |
 |**400** | Bad Request (device not found or Chatwoot not configured) |  -  |
+|**403** | The selected device is protected by a Device API key (ACCESS_DENIED). |  -  |
 |**409** | Sync already in progress |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -284,7 +285,7 @@ const { status, data } = await apiInstance.chatwootSyncHistory(
 # **chatwootSyncStatus**
 > ChatwootSyncStatusResponse chatwootSyncStatus()
 
-Returns the current sync progress for a device
+Returns the current sync progress for a device without a Device API key.
 
 ### Example
 
@@ -330,6 +331,7 @@ const { status, data } = await apiInstance.chatwootSyncStatus(
 |-------------|-------------|------------------|
 |**200** | Sync status retrieved |  -  |
 |**400** | Bad Request |  -  |
+|**403** | The selected device is protected by a Device API key (ACCESS_DENIED). |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -437,7 +439,7 @@ void (empty response body)
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+No authorization required
 
 ### HTTP request headers
 

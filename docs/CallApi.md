@@ -33,7 +33,7 @@ const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
 let answerVoiceCallRequest: AnswerVoiceCallRequest; //
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+let xDeviceId: string; //Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.answerVoiceCall(
     answerVoiceCallRequest,
@@ -46,7 +46,7 @@ const { status, data } = await apiInstance.answerVoiceCall(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **answerVoiceCallRequest** | **AnswerVoiceCallRequest**|  | |
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -55,7 +55,7 @@ const { status, data } = await apiInstance.answerVoiceCall(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -93,7 +93,7 @@ const apiInstance = new CallApi(configuration);
 let xCallToken: string; //Private media_token issued to this call\'s controller (default to undefined)
 let callId: string; // (default to undefined)
 let action: string; // (default to undefined)
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+let xDeviceId: string; //Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 let audio: File; //Required for play. WAV or MP3, up to 8 MiB and 120 seconds. (optional) (default to undefined)
 let consent: boolean; //Must be true for start_recording after everyone agrees. (optional) (default to undefined)
 
@@ -114,7 +114,7 @@ const { status, data } = await apiInstance.controlCallMedia(
 | **xCallToken** | [**string**] | Private media_token issued to this call\&#39;s controller | defaults to undefined|
 | **callId** | [**string**] |  | defaults to undefined|
 | **action** | [**string**]**Array<&#39;play&#39; &#124; &#39;stop_playback&#39; &#124; &#39;start_recording&#39; &#124; &#39;stop_recording&#39; &#124; &#39;discard_recording&#39;>** |  | defaults to undefined|
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 | **audio** | [**File**] | Required for play. WAV or MP3, up to 8 MiB and 120 seconds. | (optional) defaults to undefined|
 | **consent** | [**boolean**] | Must be true for start_recording after everyone agrees. | (optional) defaults to undefined|
 
@@ -125,7 +125,7 @@ const { status, data } = await apiInstance.controlCallMedia(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -162,7 +162,7 @@ const apiInstance = new CallApi(configuration);
 
 let xCallToken: string; //Private media_token issued to this call\'s controller (default to undefined)
 let callId: string; // (default to undefined)
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+let xDeviceId: string; //Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.downloadCallRecording(
     xCallToken,
@@ -177,7 +177,7 @@ const { status, data } = await apiInstance.downloadCallRecording(
 |------------- | ------------- | ------------- | -------------|
 | **xCallToken** | [**string**] | Private media_token issued to this call\&#39;s controller | defaults to undefined|
 | **callId** | [**string**] |  | defaults to undefined|
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -186,7 +186,7 @@ const { status, data } = await apiInstance.downloadCallRecording(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -207,7 +207,7 @@ const { status, data } = await apiInstance.downloadCallRecording(
 # **getVoiceCallStatus**
 > VoiceCallResponse getVoiceCallStatus()
 
-Requires WHATSAPP_VOIP_ENABLED=true. Returns idle when no call is known. Check video before answering. Call state and media counters are cleared on device disconnect. Status never includes attach tokens. 
+Requires WHATSAPP_VOIP_ENABLED=true. Returns idle when no call is known. Check video before answering. Call state and media counters are cleared on device disconnect. Status never includes attach tokens.  Add the optional query `?details=true` to receive `results.details` with the end reason and media counters. 
 
 ### Example
 
@@ -220,7 +220,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+let xDeviceId: string; //Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getVoiceCallStatus(
     xDeviceId
@@ -231,7 +231,7 @@ const { status, data } = await apiInstance.getVoiceCallStatus(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -240,7 +240,7 @@ const { status, data } = await apiInstance.getVoiceCallStatus(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -252,7 +252,7 @@ const { status, data } = await apiInstance.getVoiceCallStatus(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Direct voice or video call status for the selected device |  -  |
-|**400** | Missing device selection |  -  |
+|**400** | Missing device selection or an invalid details value |  -  |
 |**409** | Device unavailable for calls |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -275,7 +275,7 @@ const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
 let hangupVoiceCallRequest: HangupVoiceCallRequest; //
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+let xDeviceId: string; //Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.hangupVoiceCall(
     hangupVoiceCallRequest,
@@ -288,7 +288,7 @@ const { status, data } = await apiInstance.hangupVoiceCall(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **hangupVoiceCallRequest** | **HangupVoiceCallRequest**|  | |
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -297,7 +297,7 @@ const { status, data } = await apiInstance.hangupVoiceCall(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -332,7 +332,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+let xDeviceId: string; //Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 let limit: number; //Maximum number of matching items to return. (optional) (default to 25)
 let offset: number; //Number of matching items to skip. (optional) (default to 0)
 let chatJid: string; //Only return calls belonging to this chat JID (optional) (default to undefined)
@@ -349,7 +349,7 @@ const { status, data } = await apiInstance.listCallLogs(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 | **limit** | [**number**] | Maximum number of matching items to return. | (optional) defaults to 25|
 | **offset** | [**number**] | Number of matching items to skip. | (optional) defaults to 0|
 | **chatJid** | [**string**] | Only return calls belonging to this chat JID | (optional) defaults to undefined|
@@ -361,7 +361,7 @@ const { status, data } = await apiInstance.listCallLogs(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -395,8 +395,8 @@ import {
 const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
-let deviceId: string; //Exact device slot that started or answered this call (default to undefined)
 let callId: string; // (default to undefined)
+let deviceId: string; //Exact device slot that started or answered this call. With a Device API key, omit this parameter or supply the key\'s slot ID or a JID resolving to it. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.openCallVideo(
     deviceId,
@@ -408,8 +408,8 @@ const { status, data } = await apiInstance.openCallVideo(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deviceId** | [**string**] | Exact device slot that started or answered this call | defaults to undefined|
 | **callId** | [**string**] |  | defaults to undefined|
+| **deviceId** | [**string**] | Exact device slot that started or answered this call. With a Device API key, omit this parameter or supply the key\&#39;s slot ID or a JID resolving to it. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -418,7 +418,7 @@ void (empty response body)
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -432,7 +432,7 @@ void (empty response body)
 |**101** | WebSocket upgraded, waiting for the one-use video token |  -  |
 |**400** | Missing call or mismatched device selection |  -  |
 |**401** | Authentication required |  -  |
-|**403** | Browser origin is not trusted |  -  |
+|**403** | Browser origin, device or scopes are not allowed. |  -  |
 |**426** | A WebSocket upgrade is required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -453,8 +453,8 @@ import {
 const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
-let deviceId: string; //Exact device slot that started or answered this call (default to undefined)
 let callId: string; // (default to undefined)
+let deviceId: string; //Exact device slot that started or answered this call. With a Device API key, omit this parameter or supply the key\'s slot ID or a JID resolving to it. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.openVoiceCallAudio(
     deviceId,
@@ -466,8 +466,8 @@ const { status, data } = await apiInstance.openVoiceCallAudio(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **deviceId** | [**string**] | Exact device slot that started or answered this call | defaults to undefined|
 | **callId** | [**string**] |  | defaults to undefined|
+| **deviceId** | [**string**] | Exact device slot that started or answered this call. With a Device API key, omit this parameter or supply the key\&#39;s slot ID or a JID resolving to it. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -476,7 +476,7 @@ void (empty response body)
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -490,7 +490,7 @@ void (empty response body)
 |**101** | WebSocket upgraded, waiting for the one-use token |  -  |
 |**400** | Missing call or mismatched device selection |  -  |
 |**401** | Authentication required |  -  |
-|**403** | Browser origin is not trusted |  -  |
+|**403** | Browser origin, device or scopes are not allowed. |  -  |
 |**426** | A WebSocket upgrade is required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -498,7 +498,7 @@ void (empty response body)
 # **rejectCall**
 > GenericResponse rejectCall(rejectCallRequest)
 
-Programmatically reject a specific incoming call. This endpoint allows selective call rejection based on your application logic (e.g., time-of-day rules, caller whitelists, agent availability).  The call must still be ringing — rejection will fail if the call has already ended or been answered.  This is complementary to the auto-reject feature (`WHATSAPP_AUTO_REJECT_CALL=true`) which rejects all incoming calls globally. Use this API for fine-grained control.  **Required fields from webhook:** - `caller_jid`: Use `payload.from` from the `call.offer` webhook event - `call_id`: Use `payload.call_id` from the `call.offer` webhook event 
+Programmatically reject a specific incoming call. This endpoint allows selective call rejection based on your application logic (e.g., time-of-day rules, caller whitelists, agent availability).  The call must still be ringing — rejection will fail if the call has already ended or been answered. Skip a `call.offer` with `payload.is_call_ended`, because that call is already over.  This is complementary to the auto-reject feature (`WHATSAPP_AUTO_REJECT_CALL=true`) which rejects all ringing calls globally. Use this API for fine-grained control.  **Required fields from webhook:** - `caller_jid`: Use `payload.from` from the `call.offer` webhook event - `call_id`: Use `payload.call_id` from the `call.offer` webhook event 
 
 ### Example
 
@@ -513,7 +513,7 @@ const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
 let rejectCallRequest: RejectCallRequest; //
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+let xDeviceId: string; //Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.rejectCall(
     rejectCallRequest,
@@ -526,7 +526,7 @@ const { status, data } = await apiInstance.rejectCall(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **rejectCallRequest** | **RejectCallRequest**|  | |
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -535,7 +535,7 @@ const { status, data } = await apiInstance.rejectCall(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 
@@ -550,6 +550,7 @@ const { status, data } = await apiInstance.rejectCall(
 |**400** | Bad Request (missing or invalid fields) |  -  |
 |**409** | The device is disconnected or not paired (DEVICE_NOT_READY), or the call can no longer be rejected (CALL_STATE_CONFLICT). |  -  |
 |**500** | Internal Server Error |  -  |
+|**504** | Call rejection unconfirmed (GATEWAY_TIMEOUT). Check that the same call is still ringing before retrying. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -571,7 +572,7 @@ const configuration = new Configuration();
 const apiInstance = new CallApi(configuration);
 
 let startVoiceCallRequest: StartVoiceCallRequest; //
-let xDeviceId: string; //Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+let xDeviceId: string; //Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
 
 const { status, data } = await apiInstance.startVoiceCall(
     startVoiceCallRequest,
@@ -584,7 +585,7 @@ const { status, data } = await apiInstance.startVoiceCall(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **startVoiceCallRequest** | **StartVoiceCallRequest**|  | |
-| **xDeviceId** | [**string**] | Device identifier for multi-device support. Required when multiple devices are registered. If only one device is registered, it will be used as the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+| **xDeviceId** | [**string**] | Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -593,7 +594,7 @@ const { status, data } = await apiInstance.startVoiceCall(
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
 
 ### HTTP request headers
 

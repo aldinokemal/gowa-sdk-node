@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **version** | **string** |  | [optional] [default to undefined]
 **os** | **string** |  | [optional] [default to undefined]
 **base_path** | **string** |  | [optional] [default to undefined]
-**statics_require_auth** | **boolean** | When true, GET and HEAD requests for QR images and files under /statics require the same Basic Auth credentials as the API. Older servers omit this field. | [optional] [default to false]
+**statics_require_auth** | **boolean** | When true, /statics requires authentication. While any device has a key, use the signed URL from REST and send the same Authorization header. Older servers omit this field. | [optional] [default to false]
 **max_file_size** | **number** | Max document upload size in bytes | [optional] [default to undefined]
 **max_video_size** | **number** | Max video upload size in bytes | [optional] [default to undefined]
 **max_image_size** | **number** | Max image upload size in bytes | [optional] [default to undefined]
@@ -20,11 +20,14 @@ Name | Type | Description | Notes
 **poll_vote** | **boolean** | Supports voting on stored polls. | [optional] [default to undefined]
 **chat_mute** | **boolean** | Supports muting and unmuting chats. | [optional] [default to undefined]
 **delete_chat** | **boolean** | Supports deleting a chat and its local history. | [optional] [default to undefined]
+**privacy_update** | **boolean** | Supports changing privacy settings with POST /user/my/privacy. | [optional] [default to undefined]
+**video_note** | **boolean** | Supports &#x60;as_note&#x60; on POST /send/video. | [optional] [default to undefined]
 **status_styling** | **boolean** | Supports colors and fonts for text statuses. | [optional] [default to undefined]
 **custom_link_preview** | **boolean** | Supports custom titles, descriptions and thumbnail URLs. | [optional] [default to undefined]
 **blast_sends** | **boolean** | Whether the REST Blast endpoints are available. Use this to enable Blast in the dashboard. | [optional] [default to undefined]
 **scheduled_sends** | **boolean** | Whether send endpoints accept schedule fields and the /send/schedules routes exist | [optional] [default to undefined]
 **device_proxy** | **boolean** | Whether devices accept their own proxy (proxy_url on POST /devices and the /devices/{device_id}/proxy routes). Absent before v10. | [optional] [default to undefined]
+**device_api_keys** | **boolean** | Whether administrators can issue Device API keys. True only with complete APP_BASIC_AUTH credentials and APP_STATICS_REQUIRE_AUTH&#x3D;true. Older servers omit this field. | [optional] [default to undefined]
 **login_code_body** | **boolean** | Whether the pairing phone number can be sent in the request body. | [optional] [default to undefined]
 **ws_events** | **boolean** | Whether /ws accepts an events query parameter and sends the selected webhook events. Older servers omit this field. | [optional] [default to undefined]
 **chatwoot_device_auto_create** | **boolean** | Whether PUT /devices/{device_id}/chatwoot/config can use auto_create and inbox_name in place of inbox_id. True only when Chatwoot is enabled and CHATWOOT_WEBHOOK_URL gives an absolute HTTP(S) webhook URL. Unrelated to the CHATWOOT_AUTO_CREATE setting. | [optional] [default to undefined]
@@ -56,11 +59,14 @@ const instance: AppInfo200ResponseResults = {
     poll_vote,
     chat_mute,
     delete_chat,
+    privacy_update,
+    video_note,
     status_styling,
     custom_link_preview,
     blast_sends,
     scheduled_sends,
     device_proxy,
+    device_api_keys,
     login_code_body,
     ws_events,
     chatwoot_device_auto_create,

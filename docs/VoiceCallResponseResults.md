@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **received_frames** | **number** | Decoded audio frames delivered after acceptance | [default to undefined]
 **received_video_frames** | **number** | Received H.264 access units. This count does not confirm browser decoding or display. | [optional] [default to undefined]
 **audio_detected** | **boolean** | A sample exceeded 1% of full scale. Background noise can also trigger this. | [default to undefined]
+**details** | [**VoiceCallDetails**](VoiceCallDetails.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -40,6 +41,7 @@ const instance: VoiceCallResponseResults = {
     received_frames,
     received_video_frames,
     audio_detected,
+    details,
 };
 ```
 
