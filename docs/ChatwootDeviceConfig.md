@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **enabled** | **boolean** |  | [optional] [default to undefined]
 **webhook_url** | **string** | URL to set on this device\&#39;s Chatwoot inbox so agent replies route back to this device | [optional] [default to undefined]
 **webhook_secret_set** | **boolean** | Whether this device has its own webhook secret (the secret itself is never returned) | [optional] [default to undefined]
+**sign_msg** | **boolean** | This device\&#39;s agent signature setting, or null while CHATWOOT_SIGN_MSG applies | [optional] [default to undefined]
+**sign_delimiter** | **string** | This device\&#39;s signature delimiter, or null while CHATWOOT_SIGN_DELIMITER applies | [optional] [default to undefined]
 **inbox_created** | **boolean** | Only on a PUT with &#x60;auto_create&#x60; that resolved the inbox; true when a new inbox was created | [optional] [default to undefined]
 **created_at** | **string** |  | [optional] [default to undefined]
 **updated_at** | **string** |  | [optional] [default to undefined]
@@ -34,6 +36,8 @@ const instance: ChatwootDeviceConfig = {
     enabled,
     webhook_url,
     webhook_secret_set,
+    sign_msg,
+    sign_delimiter,
     inbox_created,
     created_at,
     updated_at,

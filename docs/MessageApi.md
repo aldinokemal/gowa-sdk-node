@@ -200,8 +200,9 @@ const { status, data } = await apiInstance.forwardMessage(
 |**200** | OK |  -  |
 |**400** | Bad Request |  -  |
 |**409** | DEVICE_NOT_READY if the selected device is disconnected or not paired. IDEMPOTENCY_KEY_REUSED if the key was already used for a different recipient.  |  -  |
-|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account\&#39;s daily allowance or new conversation allowance is used up, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
+|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account reached its per-minute, daily send or new conversation limit, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -330,6 +331,7 @@ const { status, data } = await apiInstance.pinMessage(
 # **reactMessage**
 > SendResponse reactMessage()
 
+Send an empty emoji to remove your reaction. In a channel, the message must be among its latest 100.
 
 ### Example
 
@@ -754,7 +756,7 @@ const { status, data } = await apiInstance.updateMessage(
 # **voteInPoll**
 > PollVoteResponse voteInPoll(voteInPollRequest)
 
-Use the original poll ID and the same chat. The selected account needs the stored poll, its options and its encryption secret. For a group poll created with a phone number, GOWA checks the current group addressing mode before voting. The response contains the new vote message ID.
+Use the original poll ID and the same chat. The selected account needs the stored poll, its options and its encryption secret. For a group poll created with a phone number, GOWA checks the current group addressing mode before voting. The response contains the new vote message ID. Voting in a channel poll is not supported.
 
 ### Example
 

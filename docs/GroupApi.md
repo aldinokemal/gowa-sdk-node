@@ -85,6 +85,7 @@ const { status, data } = await apiInstance.addParticipantToGroup(
 |**400** | Bad Request |  -  |
 |**409** | The selected device is not ready for this request, usually because it is disconnected or not paired (DEVICE_NOT_READY). |  -  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -142,6 +143,7 @@ const { status, data } = await apiInstance.approveGroupParticipantRequest(
 |**400** | Bad Request |  -  |
 |**409** | The selected device is not ready for this request, usually because it is disconnected or not paired (DEVICE_NOT_READY). |  -  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -199,6 +201,7 @@ const { status, data } = await apiInstance.createGroup(
 |**400** | Bad Request |  -  |
 |**409** | The selected device is not ready for this request, usually because it is disconnected or not paired (DEVICE_NOT_READY). |  -  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -256,6 +259,7 @@ const { status, data } = await apiInstance.demoteParticipantToMember(
 |**400** | Bad Request |  -  |
 |**409** | The selected device is not ready for this request, usually because it is disconnected or not paired (DEVICE_NOT_READY). |  -  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -782,6 +786,7 @@ const { status, data } = await apiInstance.promoteParticipantToAdmin(
 |**400** | Bad Request |  -  |
 |**409** | The selected device is not ready for this request, usually because it is disconnected or not paired (DEVICE_NOT_READY). |  -  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -839,6 +844,7 @@ const { status, data } = await apiInstance.rejectGroupParticipantRequest(
 |**400** | Bad Request |  -  |
 |**409** | The selected device is not ready for this request, usually because it is disconnected or not paired (DEVICE_NOT_READY). |  -  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -896,6 +902,7 @@ const { status, data } = await apiInstance.removeParticipantFromGroup(
 |**400** | Bad Request |  -  |
 |**409** | The selected device is not ready for this request, usually because it is disconnected or not paired (DEVICE_NOT_READY). |  -  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

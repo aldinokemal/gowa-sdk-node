@@ -143,7 +143,7 @@ const { status, data } = await apiInstance.createLabel(
 # **deleteChat**
 > GenericResponse deleteChat()
 
-Delete this chat for the selected account across linked devices. After WhatsApp accepts the request, GOWA removes local history through the last stored message. Downloaded files, call records and scheduled sends remain. Other participants keep their copies.
+Delete this chat for the selected account across linked devices. After WhatsApp accepts the request, GOWA removes local history through the last stored message. Downloaded files, call records and scheduled sends remain, as do the copies of sent messages that the session database keeps for resend requests. Other participants keep their copies.
 
 ### Example
 

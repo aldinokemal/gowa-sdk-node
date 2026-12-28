@@ -23,6 +23,7 @@ All URIs are relative to *http://localhost:3000*
 |[**sendFile**](#sendfile) | **POST** /send/file | Send File|
 |[**sendImage**](#sendimage) | **POST** /send/image | Send Image|
 |[**sendInteractive**](#sendinteractive) | **POST** /send/interactive | Send an experimental interactive message|
+|[**sendInteractiveReply**](#sendinteractivereply) | **POST** /send/interactive-reply | Answer a received list, buttons, template or native-flow message (experimental)|
 |[**sendLink**](#sendlink) | **POST** /send/link | Send Link|
 |[**sendLocation**](#sendlocation) | **POST** /send/location | Send Location|
 |[**sendMessage**](#sendmessage) | **POST** /send/message | Send Message|
@@ -961,8 +962,9 @@ const { status, data } = await apiInstance.sendAudio(
 |**200** | OK |  -  |
 |**400** | Bad Request |  -  |
 |**409** | DEVICE_NOT_READY if the selected device is disconnected or not paired. IDEMPOTENCY_KEY_REUSED if the key was already used for a different recipient.  |  -  |
-|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account\&#39;s daily allowance or new conversation allowance is used up, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
+|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account reached its per-minute, daily send or new conversation limit, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1080,8 +1082,9 @@ const { status, data } = await apiInstance.sendContact(
 |**200** | OK |  -  |
 |**400** | Bad Request |  -  |
 |**409** | DEVICE_NOT_READY if the selected device is disconnected or not paired. IDEMPOTENCY_KEY_REUSED if the key was already used for a different recipient.  |  -  |
-|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account\&#39;s daily allowance or new conversation allowance is used up, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
+|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account reached its per-minute, daily send or new conversation limit, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1182,8 +1185,9 @@ const { status, data } = await apiInstance.sendFile(
 |**200** | OK |  -  |
 |**400** | Bad Request |  -  |
 |**409** | DEVICE_NOT_READY if the selected device is disconnected or not paired. IDEMPOTENCY_KEY_REUSED if the key was already used for a different recipient.  |  -  |
-|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account\&#39;s daily allowance or new conversation allowance is used up, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
+|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account reached its per-minute, daily send or new conversation limit, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1296,15 +1300,16 @@ const { status, data } = await apiInstance.sendImage(
 |**200** | OK |  -  |
 |**400** | Bad Request |  -  |
 |**409** | DEVICE_NOT_READY if the selected device is disconnected or not paired. IDEMPOTENCY_KEY_REUSED if the key was already used for a different recipient.  |  -  |
-|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account\&#39;s daily allowance or new conversation allowance is used up, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
+|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account reached its per-minute, daily send or new conversation limit, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **sendInteractive**
 > SendResponse sendInteractive(interactiveSendRequest)
 
-Immediate-only REST send for native-flow buttons, selection lists, location requests, and carousels. Not supported by scheduled sends or MCP. Uses an unofficial protocol; API success does not guarantee recipient rendering or delivery. Accepts individual user or group recipients only. Provide either buttons or cards. Overall HTTP body limits also apply. 
+Send native-flow buttons, selection lists, location requests or carousels immediately over REST or with the MCP tool `whatsapp_send` and `type: \"interactive\"`. Scheduling is unsupported. This unofficial protocol does not guarantee delivery or rendering. Choose an individual or group recipient and supply either buttons or cards. The HTTP body size limit still applies. 
 
 ### Example
 
@@ -1358,8 +1363,72 @@ const { status, data } = await apiInstance.sendInteractive(
 |**200** | Accepted for send; recipient rendering is unverified |  -  |
 |**400** | Invalid recipient, text, button parameters, or image limits |  -  |
 |**409** | DEVICE_NOT_READY if the selected device is disconnected or not paired. IDEMPOTENCY_KEY_REUSED if the key was already used for a different recipient.  |  -  |
-|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account\&#39;s daily allowance or new conversation allowance is used up, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
+|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account reached its per-minute, daily send or new conversation limit, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
 |**500** | Media upload or WhatsApp send failure |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **sendInteractiveReply**
+> SendResponse sendInteractiveReply(sendInteractiveReplyRequest)
+
+Submit a selection to a WhatsApp bot. This experimental REST endpoint sends immediately. Scheduling and MCP are unsupported. A successful response confirms submission only. The bot may ignore the choice.  The original message must be stored for the sending device in the recipient\'s chat. The reply quotes its stored text and inherits the chat\'s disappearing-message timer. Retry with the same Idempotency-Key to retrieve a completed send even if the original menu has since been deleted.  For quick replies, use the webhook button’s reply_kind as kind. Use list for a row, buttons for a reply button, template for a template button or native_flow for a version 3 native-flow response. For quick_reply and single_select, a nonempty string in params_json.id takes precedence over selected_id. The final params_json object must fit within 8192 UTF-8 bytes.  The contributor verified list replies against a live bot. The buttons, template and native_flow replies have only been tested with local message fixtures. 
+
+### Example
+
+```typescript
+import {
+    SendApi,
+    Configuration,
+    SendInteractiveReplyRequest
+} from '@aldinokemal2104/gowa-sdk-node';
+
+const configuration = new Configuration();
+const apiInstance = new SendApi(configuration);
+
+let sendInteractiveReplyRequest: SendInteractiveReplyRequest; //
+let xDeviceId: string; //Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the `device_id` query parameter. Use `%20` for a space and `%2B` for a plus in both the header and query. A raw `+` in the header means a space on existing REST routes and a literal plus on `/send/blasts` and its subroutes. Query strings always interpret a raw `+` as a space.  (optional) (default to undefined)
+let idempotencyKey: string; //Omit this header or send it once. For compatibility, one empty value counts as omitted and identical nonempty values count as one key. Conflicting values or repeated empty headers return 400 INVALID_IDEMPOTENCY_KEY. Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\'s `message_id` without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original `schedule_id` and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  (optional) (default to undefined)
+
+const { status, data } = await apiInstance.sendInteractiveReply(
+    sendInteractiveReplyRequest,
+    xDeviceId,
+    idempotencyKey
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **sendInteractiveReplyRequest** | **SendInteractiveReplyRequest**|  | |
+| **xDeviceId** | [**string**] | Device API keys select their slot automatically. Explicit selectors must resolve to that slot. For Basic Auth, specify a device when multiple devices are registered. The only registered device is the default. The header takes precedence over the &#x60;device_id&#x60; query parameter. Use &#x60;%20&#x60; for a space and &#x60;%2B&#x60; for a plus in both the header and query. A raw &#x60;+&#x60; in the header means a space on existing REST routes and a literal plus on &#x60;/send/blasts&#x60; and its subroutes. Query strings always interpret a raw &#x60;+&#x60; as a space.  | (optional) defaults to undefined|
+| **idempotencyKey** | [**string**] | Omit this header or send it once. For compatibility, one empty value counts as omitted and identical nonempty values count as one key. Conflicting values or repeated empty headers return 400 INVALID_IDEMPOTENCY_KEY. Makes an immediate send safe to repeat. GOWA derives the WhatsApp message id from the key (1-255 printable ASCII characters) and the sending account, so a repeat with the same key returns the first send\&#39;s &#x60;message_id&#x60; without sending again. The id is not the key itself. Reusing a key for a send to a different recipient within the 24-hour memory window returns 409 IDEMPOTENCY_KEY_REUSED. Remembered in memory for 24 hours and, with chat storage on, in the message history. For scheduled sends, the key is scoped to the device slot. Repeating the key for the same recipient returns the original &#x60;schedule_id&#x60; and times while the schedule is retained, even after a restart or cancellation. Changing the recipient returns 409 IDEMPOTENCY_KEY_REUSED. Use a fresh key for each new schedule.  | (optional) defaults to undefined|
+
+
+### Return type
+
+**SendResponse**
+
+### Authorization
+
+[basicAuth](../README.md#basicAuth), [deviceBearer](../README.md#deviceBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | WhatsApp accepted the submission |  -  |
+|**400** | Invalid request or the quoted message is missing from this device or chat |  -  |
+|**409** | DEVICE_NOT_READY if the selected device is disconnected or not paired. IDEMPOTENCY_KEY_REUSED if the key was already used for a different recipient.  |  -  |
+|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account reached its per-minute, daily send or new conversation limit, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
+|**500** | Chat storage or WhatsApp send failure |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1420,8 +1489,9 @@ const { status, data } = await apiInstance.sendLink(
 |**200** | OK |  -  |
 |**400** | Bad Request |  -  |
 |**409** | DEVICE_NOT_READY if the selected device is disconnected or not paired. IDEMPOTENCY_KEY_REUSED if the key was already used for a different recipient.  |  -  |
-|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account\&#39;s daily allowance or new conversation allowance is used up, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
+|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account reached its per-minute, daily send or new conversation limit, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1481,8 +1551,9 @@ const { status, data } = await apiInstance.sendLocation(
 |**200** | OK |  -  |
 |**400** | Bad Request |  -  |
 |**409** | DEVICE_NOT_READY if the selected device is disconnected or not paired. IDEMPOTENCY_KEY_REUSED if the key was already used for a different recipient.  |  -  |
-|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account\&#39;s daily allowance or new conversation allowance is used up, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
+|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account reached its per-minute, daily send or new conversation limit, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1543,8 +1614,9 @@ const { status, data } = await apiInstance.sendMessage(
 |**200** | OK |  -  |
 |**400** | Bad Request |  -  |
 |**409** | DEVICE_NOT_READY if the selected device is disconnected or not paired. IDEMPOTENCY_KEY_REUSED if the key was already used for a different recipient.  |  -  |
-|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account\&#39;s daily allowance or new conversation allowance is used up, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
+|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account reached its per-minute, daily send or new conversation limit, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1605,8 +1677,9 @@ const { status, data } = await apiInstance.sendPoll(
 |**200** | OK |  -  |
 |**400** | Bad Request |  -  |
 |**409** | DEVICE_NOT_READY if the selected device is disconnected or not paired. IDEMPOTENCY_KEY_REUSED if the key was already used for a different recipient.  |  -  |
-|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account\&#39;s daily allowance or new conversation allowance is used up, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
+|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account reached its per-minute, daily send or new conversation limit, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1759,8 +1832,9 @@ const { status, data } = await apiInstance.sendSticker(
 |**200** | OK |  -  |
 |**400** | Bad Request |  -  |
 |**409** | DEVICE_NOT_READY if the selected device is disconnected or not paired. IDEMPOTENCY_KEY_REUSED if the key was already used for a different recipient.  |  -  |
-|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account\&#39;s daily allowance or new conversation allowance is used up, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
+|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account reached its per-minute, daily send or new conversation limit, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1879,8 +1953,9 @@ const { status, data } = await apiInstance.sendVideo(
 |**200** | OK |  -  |
 |**400** | Bad Request |  -  |
 |**409** | DEVICE_NOT_READY if the selected device is disconnected or not paired. IDEMPOTENCY_KEY_REUSED if the key was already used for a different recipient.  |  -  |
-|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account\&#39;s daily allowance or new conversation allowance is used up, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
+|**429** | The message was not sent. SEND_PACING_LIMITED: opt-in send pacing (&#x60;WHATSAPP_SEND_PACING_ENABLED&#x60;) refused it before it reached WhatsApp. The account reached its per-minute, daily send or new conversation limit, or WhatsApp refused several sends in a row. Retry after &#x60;results.retry_after&#x60; seconds. WA_REACHOUT_TIMELOCK: WhatsApp itself refused the send with error 463, and no retry time is known.  |  * Retry-After - Seconds until the send is admitted. Sent with SEND_PACING_LIMITED only. <br>  |
 |**500** | Internal Server Error |  -  |
+|**503** | A timeout, lost connection, rate limit or WhatsApp server error interrupted the phone number lookup. Retry with backoff. The operation stopped before dispatch. This can happen on sends, group participant changes, &#x60;/user/check&#x60; and &#x60;/user/lid&#x60;. A refused lookup returns 500.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
