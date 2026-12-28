@@ -33,9 +33,43 @@ against the generated TypeScript signatures. In v10, send methods such as
 From OpenAPI 10.9.0, `addParticipantToGroup` takes the same key before the body.
 Calls in the old order still work.
 
+## Interactive replies and Chatwoot signatures in OpenAPI 10.11.0
+
+Once published, install this version with `npm install @aldinokemal2104/gowa-sdk-node@10.11.0`.
+
+Use a configured `SendApi` to answer a menu stored for the same device and chat.
+Pass the body first, then the device ID and an optional idempotency key.
+A Device API key needs both `whatsapp:read` and `whatsapp:send`.
+
+```ts
+await send.sendInteractiveReply({
+  phone: "12025550101",
+  reply_message_id: menuId,
+  kind: "list",
+  selected_id: "sales",
+  title: "Sales",
+}, "desk", idempotencyKey);
+```
+
+Use the row ID and title from the received list. For a native-flow quick reply,
+set `kind: "native_flow"` and `name: "quick_reply"`. If you supply `params_json`,
+pass a JSON string such as `JSON.stringify({ id: "sales" })`. The final JSON
+object must fit in 8192 UTF-8 bytes.
+This experimental method sends immediately. The bot may ignore the selection.
+
+If Axios reports HTTP 503 with `error.response.data.code` set to
+`RECIPIENT_LOOKUP_FAILED`, GOWA stopped before sending. Retry with backoff
+and the same idempotency key.
+
+With administrator Basic Auth, include `sign_msg: true` and `sign_delimiter: ": "`
+in the config you pass to `ChatwootApi.chatwootUpsertDeviceConfig` to prefix
+replies with the agent's name. Set `sign_msg` to `false` to disable signatures.
+Omit either field to keep its device setting or pass `null` to inherit the
+global value.
+
 ## Device API keys and video notes in OpenAPI 10.10.0
 
-Once published, install this version with `npm install @aldinokemal2104/gowa-sdk-node@10.10.0`.
+Install this version with `npm install @aldinokemal2104/gowa-sdk-node@10.10.0`.
 
 Set `accessToken` to the raw Device API key in `Configuration`. When you also
 set `username` and `password`, device routes use the key and admin routes use
