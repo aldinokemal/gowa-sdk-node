@@ -63,6 +63,8 @@ if (major >= 10) {
     [7, "getChatMessages", 10, "includeLabels", "boolean"],
     [10, "listDevices", 3, "includeApiKeyScopes", "boolean"],
     [10, "sendVideo", 23, "asNote", "boolean"],
+    [12, "sendImage", 22, "asGroupStatus", "boolean"],
+    [12, "sendVideo", 24, "asGroupStatus", "boolean"],
   ]) {
     if (major === 10 && minor < since) continue;
     const signature = new RegExp(`^ +(?:public |async )?${method}(?:: async )?\\(.*$`, "gm");
