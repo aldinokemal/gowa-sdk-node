@@ -33,6 +33,15 @@ against the generated TypeScript signatures. In v10, send methods such as
 From OpenAPI 10.9.0, `addParticipantToGroup` takes the same key before the body.
 Calls in the old order still work.
 
+## Group statuses in OpenAPI 10.12.0
+
+Check `results.group_status` in `GET /app/info` before posting a group status.
+Older servers ignore `as_group_status` and send an ordinary group message.
+Use the group JID as `phone`. For text, set `as_group_status: true` in the
+`sendMessage` body. For media, pass `true` as argument 22 of `sendImage` or
+argument 24 of `sendVideo`. Leave `asNote` unset for a video status.
+Axios options still work in their previous positions.
+
 ## Interactive replies and Chatwoot signatures in OpenAPI 10.11.0
 
 Once published, install this version with `npm install @aldinokemal2104/gowa-sdk-node@10.11.0`.
